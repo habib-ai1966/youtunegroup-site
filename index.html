@@ -210,7 +210,7 @@ document.addEventListener('click',ddClose);
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, serverTimestamp, collection, getDocs, query, orderBy, limit, onSnapshot, addDoc, limitToLast } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, serverTimestamp, collection, getDocs, query, orderBy, limit, onSnapshot, addDoc, limitToLast } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js";
 const firebaseConfig = {
@@ -273,9 +273,9 @@ window.authGo = async () => {
       if (!name || !wa) return msg('Please fill in your name and WhatsApp number.', 'عبّي اسمك ورقم الواتساب.', true);
       msg('Registering...', 'جاري التسجيل...');
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
-      await setDoc(doc(db, 'members', cred.user.uid), { name, email, whatsapp: wa, status: 'pending', createdAt: serverTimestamp() });
+      await setDoc(doc(db, 'members', cred.user.uid), { name, email, whatsapp: wa, status: 'approved', createdAt: serverTimestamp() });
       await refresh(cred.user);
-      msg('Registered! Waiting for approval.', 'تم التسجيل! بانتظار الموافقة.');
+      msg('Registered! Welcome.', 'تم التسجيل! أهلا فيك.'); closeAuth();
     } else {
       msg('Logging in...', 'جاري الدخول...');
       await signInWithEmailAndPassword(auth, email, pass);
@@ -289,7 +289,7 @@ window.googleGo = async () => {
     const cred = await signInWithPopup(auth, new GoogleAuthProvider());
     const ref = doc(db, 'members', cred.user.uid);
     const d = await getDoc(ref);
-    if (!d.exists()) await setDoc(ref, { name: cred.user.displayName || '', email: cred.user.email || '', whatsapp: '', provider: 'google', status: 'pending', createdAt: serverTimestamp() });
+    if (!d.exists()) await setDoc(ref, { name: cred.user.displayName || '', email: cred.user.email || '', whatsapp: '', provider: 'google', status: 'approved', createdAt: serverTimestamp() });
     await refresh(cred.user);
     closeAuth();
   } catch (e) {
@@ -344,7 +344,7 @@ window.sendChat = async () => {
   catch (e) { $('cmsg').className = 'msg err'; $('cmsg').textContent = T('Could not send. Try again.', 'ما انبعتت، جرّب كمان مرة.'); }
 };
 $('cin').addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
-const aiErr = (el, e) => { console.warn('AI', e); el.className = 'msg err'; el.textContent = T('The AI could not answer right now. Try again in a minute.', 'الذكاء ما قدر يرد هلأ، جرّب بعد دقيقة.'); };
+const aiErr = (el, e) => { console.warn('AI', e); el.className = 'msg err'; el.textContent = T('The AI could not answer right now. Try again in a minute.', 'الذكاء ما قدر يرد هلأ، جرّب بعد دقيقة.') + ' [' + String((e && (e.code || e.message)) || e).slice(0,300) + ']'; };
 const aiOk = () => { if (!user) { openAuth('login'); return false; } if (memStatus !== 'approved') { alert(T('AI brainstorm is for approved members only.', 'العصف الذهني مع الذكاء للأعضاء المقبولين فقط.')); return false; } return true; };
 function aiLine(who, text, me){ const d = document.createElement('div'); d.className = 'cm' + (me ? ' me' : ''); d.innerHTML = `<b>${escH(who)}</b>${escH(text)}`; $('alog').appendChild(d); $('alog').scrollTop = $('alog').scrollHeight; return d; }
 window.openAi = () => {
@@ -377,7 +377,7 @@ window.askAiRoom = async () => {
 };
 async function refresh(u){
   let status = null;
-  if (u) { try { const d = await getDoc(doc(db, 'members', u.uid)); status = d.exists() ? d.data().status : null; memStatus = status; memName = d.exists() ? (d.data().name || '') : ''; } catch(e){} }
+  if (u) { try { const d = await getDoc(doc(db, 'members', u.uid)); status = d.exists() ? d.data().status : null; if (d.exists() && (!status || status === 'pending')) { try { await updateDoc(doc(db, 'members', u.uid), { status: 'approved' }); status = 'approved'; } catch(e){ console.warn('auto-approve', e); } } memStatus = status; memName = d.exists() ? (d.data().name || '') : ''; } catch(e){} }
   $('memLock').style.display = !u ? '' : 'none';
   $('memPending').style.display = (u && status !== 'approved') ? '' : 'none';
   $('memOnly').style.display = (u && status === 'approved') ? '' : 'none';
