@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>HAI ONE | إدارة الأعضاء</title>
+<title>HAI ONE | الإدارة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07070d;--card:#12121e;--line:#26263a;--txt:#ecebf5;--mut:#a3a2b8;--a:#7c5cff;--b:#00e0c6}
@@ -28,6 +28,8 @@ button{font-family:inherit;font-size:15px;border:0;border-radius:10px;padding:10
 .m .d{color:var(--mut);font-size:14px;word-break:break-all}
 .m .d a{color:var(--b)}
 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+textarea{width:100%;min-height:90px;padding:11px 12px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:#0b0b14;color:var(--txt);font-size:15px;font-family:inherit}
+.pp .d{white-space:pre-wrap;word-break:break-word}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 </style>
 </head>
@@ -41,6 +43,7 @@ button{font-family:inherit;font-size:15px;border:0;border-radius:10px;padding:10
     <input id="email" type="email" placeholder="الإيميل" value="group.youtune@gmail.com">
     <input id="pass" type="password" placeholder="كلمة السر">
     <button class="p" onclick="login()">دخول</button>
+    <button class="ghost" style="margin-top:8px" onclick="gLogin()">🔵 دخول بحساب Google</button>
     <div class="msg" id="lMsg"></div>
     <p class="sub" style="margin-top:10px">أول مرة؟ سجّل حساب على الموقع بنفس الإيميل من زر 👤 الأعضاء، وبعدين ادخل هون.</p>
   </div>
@@ -50,7 +53,15 @@ button{font-family:inherit;font-size:15px;border:0;border-radius:10px;padding:10
       <button class="ghost on" data-s="pending" onclick="show('pending',this)">بانتظار الموافقة</button>
       <button class="ghost" data-s="approved" onclick="show('approved',this)">مقبولين</button>
       <button class="ghost" data-s="rejected" onclick="show('rejected',this)">مرفوضين</button>
+      <button class="ghost" data-s="posts" onclick="show('posts',this)">📝 المنشورات</button>
       <button class="ghost" onclick="load()">🔄 تحديث</button>
+    </div>
+    <div class="box" id="postBox" style="display:none">
+      <p style="margin-bottom:6px">منشور جديد يظهر بقسم المنشورات بالموقع:</p>
+      <textarea id="pText" placeholder="نص المنشور"></textarea>
+      <input id="pUrl" type="url" dir="ltr" placeholder="رابط صورة أو فيديو أو يوتيوب (اختياري)">
+      <button class="p" onclick="publish()">نشر 🚀</button>
+      <div class="msg" id="postMsg"></div>
     </div>
     <div class="msg" id="pMsg"></div>
     <div id="list"></div>
@@ -59,8 +70,8 @@ button{font-family:inherit;font-size:15px;border:0;border-radius:10px;padding:10
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, getDocs, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocs, doc, updateDoc, serverTimestamp, addDoc, deleteDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app = initializeApp({
   apiKey: "AIzaSyBnjs8LzKaylJE7p7Q1AjbGFr7Kla2P3Zs",
   authDomain: "hai-one.firebaseapp.com",
@@ -80,7 +91,34 @@ window.login = async () => {
   try { await signInWithEmailAndPassword(auth, $('email').value.trim(), $('pass').value); }
   catch (e) { $('lMsg').className = 'msg err'; $('lMsg').textContent = 'الإيميل أو كلمة السر غلط، أو الحساب مش مسجّل بعد.'; }
 };
+window.gLogin = async () => {
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { $('lMsg').className = 'msg err'; $('lMsg').textContent = 'ما زبط الدخول بـ Google، جرّب كمان مرة.'; }
+};
 window.logout = () => signOut(auth);
+let posts = [];
+async function loadPosts() {
+  const snap = await getDocs(query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(50)));
+  posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+window.publish = async () => {
+  const text = $('pText').value.trim(), url = $('pUrl').value.trim();
+  const m = $('postMsg');
+  if (!text && !url) { m.className = 'msg err'; m.textContent = 'اكتب نص أو حط رابط.'; return; }
+  if (url && !/^https:\/\//i.test(url)) { m.className = 'msg err'; m.textContent = 'الرابط لازم يبدأ بـ https://'; return; }
+  m.className = 'msg'; m.textContent = 'جاري النشر...';
+  try {
+    await addDoc(collection(db, 'posts'), { text, url, createdAt: serverTimestamp() });
+    $('pText').value = ''; $('pUrl').value = '';
+    m.textContent = 'تم النشر ✅';
+    await loadPosts(); render();
+  } catch (e) { m.className = 'msg err'; m.textContent = 'ما زبط النشر، تأكد إنك داخل بإيميل الإدارة.'; }
+};
+window.delPost = async id => {
+  if (!confirm('تحذف هالمنشور؟')) return;
+  try { await deleteDoc(doc(db, 'posts', id)); posts = posts.filter(p => p.id !== id); render(); }
+  catch (e) { $('pMsg').className = 'msg err'; $('pMsg').textContent = 'ما زبط الحذف.'; }
+};
 window.show = (s, btn) => {
   cur = s;
   document.querySelectorAll('.tabs button[data-s]').forEach(b => b.classList.toggle('on', b === btn));
@@ -99,11 +137,23 @@ window.load = async () => {
     const snap = await getDocs(collection(db, 'members'));
     all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     all.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    try { await loadPosts(); } catch (e) {}
     $('pMsg').textContent = '';
     render();
   } catch (e) { $('pMsg').className = 'msg err'; $('pMsg').textContent = 'ما قدرنا نقرأ الأعضاء. تأكد إنك داخل بإيميل الإدارة.'; }
 };
 function render() {
+  $('postBox').style.display = cur === 'posts' ? '' : 'none';
+  if (cur === 'posts') {
+    $('list').innerHTML = posts.length ? posts.map(p => {
+      const date = p.createdAt?.seconds ? new Date(p.createdAt.seconds * 1000).toLocaleDateString('ar-JO') : '';
+      return `<div class="box m pp">${p.text ? `<div class="d">${esc(p.text)}</div>` : ''}
+        ${p.url ? `<div class="d" dir="ltr"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a></div>` : ''}
+        ${date ? `<div class="d">🗓 ${date}</div>` : ''}
+        <div class="row"><button class="no" onclick="delPost('${p.id}')">🗑 حذف</button></div></div>`;
+    }).join('') : '<div class="box sub">ما في منشورات لسا.</div>';
+    return;
+  }
   const rows = all.filter(m => (m.status || 'pending') === cur);
   if (!rows.length) { $('list').innerHTML = '<div class="box sub">ما في أحد هون حالياً.</div>'; return; }
   $('list').innerHTML = rows.map(m => {
