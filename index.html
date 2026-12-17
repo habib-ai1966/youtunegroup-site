@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You Tune Group | by HAI ONE</title>
-<meta name="description" content="You Tune Group, led by HAI ONE: custom songs, AI music videos and reels, AI art, and creative brainstorming to solve any problem. Amman, Jordan.">
+<title>YoU tUnE gRoUp | مجموعة دوزانك</title>
+<meta name="description" content="YoU tUnE gRoUp, Tune your world: tune yourself, your ideas, your work and anything else. Led by HAI ONE: custom songs, AI music videos and reels, AI art, and creative brainstorming to solve any problem. Amman, Jordan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -22,8 +22,9 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:6
 nav .links a{margin-left:18px;font-size:14px;color:var(--mut)}
 nav .links a:hover{color:var(--txt)}
 .lang{font-family:Cairo,Poppins,sans-serif;font-weight:700;border:1px solid var(--line);padding:6px 12px;border-radius:20px;font-size:13px;cursor:pointer;background:none;color:var(--txt)}
-header{padding:90px 0 70px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(124,92,255,.35),transparent 60%)}
-header h1{font-size:clamp(36px,8vw,68px);font-weight:900;line-height:1.1}
+header{padding:140px 0 130px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(124,92,255,.35),transparent 60%)}
+header h1{font-size:clamp(44px,11vw,90px);font-weight:900;line-height:1.1;animation:flt 4s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 header h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
 header p{color:var(--mut);font-size:18px;max-width:640px;margin:18px auto 30px}
 .btn{display:inline-block;padding:13px 26px;border-radius:30px;font-weight:600;margin:6px}
@@ -61,6 +62,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0;border-t
 .ddm{display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 12px 40px rgba(0,0,0,.6);z-index:20}
 body.ar .ddm{right:auto;left:0}
 .ddm.open{display:block}
+.tu{margin-top:22px}.tum{left:50%!important;right:auto!important;transform:translateX(-50%);min-width:290px;max-width:92vw;text-align:start}.tum{min-width:200px!important;text-align:center}.tum a{font-size:17px;font-weight:600;letter-spacing:.5px}
 .ddm a{display:block;padding:10px 12px;border-radius:10px;font-size:14px;color:var(--txt);margin:0}
 .ddm a:hover{background:rgba(124,92,255,.18)}
 #brainstorm{scroll-margin-top:70px}
@@ -76,12 +78,14 @@ body.ar .ddm{right:auto;left:0}
 .post .pd{color:var(--mut);font-size:12px;margin-top:8px}
 .post .pl{display:inline-block;margin-top:10px;color:var(--b);font-weight:600}
 @media(max-width:720px){nav .links{display:none}nav .wrap{height:auto;min-height:62px;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}nav .lang{padding:6px 10px;font-size:12px}.founder{grid-template-columns:1fr}.avatar{max-width:220px;margin:auto}}
+.bsfree{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0;padding:10px 12px;border:1px solid var(--a);border-radius:12px;font-size:14px;background:rgba(124,92,255,.1)}
 .lockbox{margin-top:14px;padding:14px;border:1px dashed var(--line);border-radius:12px;font-size:14px;color:var(--mut)}
 .mbtn{padding:9px 18px;font-size:14px;cursor:pointer;font-family:inherit;border:0}
 .btn.s.mbtn{border:1px solid var(--line);background:none;color:var(--txt)}
 .disc{margin-top:12px;font-size:14px;color:var(--b)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
 .modal.on{display:flex}
+.dn{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.dn b{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}.dn .v{display:flex;gap:8px;align-items:center;justify-content:space-between}.dn code{direction:ltr;unicode-bidi:embed;font-size:14px;word-break:break-all}.dn button{flex:none}
 .mbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;width:100%;max-width:380px;position:relative}
 .mbox h3{margin-bottom:12px}
 .mbox input{width:100%;padding:11px 12px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:#0b0b14;color:var(--txt);font-size:15px;font-family:inherit}
@@ -101,31 +105,26 @@ body.ar .ddm{right:auto;left:0}
 </head>
 <body>
 <nav><div class="wrap">
-  <a href="#" class="logo">YOU TUNE <span>GROUP</span></a>
+  <a href="#" class="logo">YoU tUnE <span>gRoUp</span><small style="display:block;font-size:.55em;letter-spacing:0;opacity:.85">مجموعة <span class="mir" aria-label="دوزانك" style="display:inline-block;transform:scaleX(-1);background:none;color:inherit;-webkit-background-clip:border-box">دوزانك</span></small></a>
   <div class="links">
-    <a href="#about" data-en="About" data-ar="من نحن">About</a>
-    <a href="#services" data-en="Services" data-ar="الخدمات">Services</a>
+    <a href="#about" data-en="About us" data-ar="من نحن">About</a>
+    <a href="#services" data-en="Douzanak" data-ar="دوزانك">Douzanak</a>
     <a href="#posts" data-en="Posts" data-ar="المنشورات">Posts</a>
     <a href="#haione" data-en="HAI ONE" data-ar="HAI ONE">HAI ONE</a>
-    <a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+    <a href="#contact" data-en="Talk to us" data-ar="تحدّث معنا">Talk to us</a>
+    <a href="#" onclick="openDonate();return false" data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</a>
   </div>
-  <span><span class="dd"><button class="lang" id="ddBtn" onclick="ddToggle(event)" data-en="☰ Services ▾" data-ar="☰ الخدمات ▾">☰ Services ▾</button><div class="ddm" id="ddMenu"><a href="#brainstorm" onclick="ddClose()" data-en="💡 Brainstorm" data-ar="💡 عصف ذهني">💡 Brainstorm</a><a href="#svc-songs" onclick="ddClose()" data-en="✍️ Custom Songwriting" data-ar="✍️ كتابة أغاني خاصة">✍️ Custom Songwriting</a><a href="#svc-videos" onclick="ddClose()" data-en="🎬 AI Music Videos" data-ar="🎬 فيديو كليب بالذكاء الاصطناعي">🎬 AI Music Videos</a><a href="#svc-reels" onclick="ddClose()" data-en="📱 Commercial Reels" data-ar="📱 ريلز إعلانية">📱 Commercial Reels</a><a href="#svc-art" onclick="ddClose()" data-en="🎨 AI Art & Portraits" data-ar="🎨 فن وصور بالذكاء الاصطناعي">🎨 AI Art & Portraits</a><a href="#posts" onclick="ddClose()" data-en="📰 Latest posts" data-ar="📰 آخر المنشورات">📰 Latest posts</a></div></span> <button class="lang" id="memBtn" onclick="memClick()" data-en="👤 Members" data-ar="👤 الأعضاء">👤 Members</button> <button class="lang" onclick="toggleLang()" id="lb">AR | عربي</button></span>
+  <span><span class="dd"><button class="lang" id="ddBtn" onclick="ddToggle(event)" data-en="☰ Douzanak ▾" data-ar="☰ دوزانك ▾">☰ Douzanak ▾</button><div class="ddm" id="ddMenu"><a href="#brainstorm" onclick="ddClose()" data-en="💡 Brainstorm" data-ar="💡 عصف ذهني">💡 Brainstorm</a><a href="#svc-songs" onclick="ddClose()" data-en="✍️ Custom Songwriting" data-ar="✍️ كتابة أغاني خاصة">✍️ Custom Songwriting</a><a href="#svc-videos" onclick="ddClose()" data-en="🎬 AI Music Videos" data-ar="🎬 فيديو كليب بالذكاء الاصطناعي">🎬 AI Music Videos</a><a href="#svc-reels" onclick="ddClose()" data-en="📱 Commercial Reels" data-ar="📱 ريلز إعلانية">📱 Commercial Reels</a><a href="#svc-art" onclick="ddClose()" data-en="🎨 AI Art & Portraits" data-ar="🎨 فن وصور بالذكاء الاصطناعي">🎨 AI Art & Portraits</a><a href="#posts" onclick="ddClose()" data-en="📰 Latest posts" data-ar="📰 آخر المنشورات">📰 Latest posts</a></div></span> <button class="lang" onclick="openDonate()" data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</button> <button class="lang" id="memBtn" onclick="memClick()" data-en="👤 Members" data-ar="👤 الأعضاء">👤 Members</button> <button class="lang" onclick="toggleLang()" id="lb">AR | عربي</button></span>
 </div></nav>
 
 <header><div class="wrap">
-  <h1 data-en="Tune in to <span>everything</span> you are" data-ar="اضبط إيقاع <span>كل</span> ما فيك">Tune in to <span>everything</span> you are</h1>
-  <p data-en="You Tune Group is a creative home for everything you do, inside and outside yourself: songs, stories, AI music videos, art and words." data-ar="You Tune Group بيت إبداعي لكل ما تعيشه داخلك وخارجك: أغاني، قصص، فيديوهات موسيقية بالذكاء الاصطناعي، فن وكلمات.">You Tune Group is a creative home for everything you do, inside and outside yourself: songs, stories, AI music videos, art and words.</p>
-  <a href="https://wa.me/962776536414" class="btn p" data-en="Start your project" data-ar="ابدأ مشروعك">Start your project</a>
-  <a href="#services" class="btn s" data-en="See what we do" data-ar="شوف شو بنعمل">See what we do</a>
+  <h1 data-en="Tune your <span>world</span>" data-ar="دوزن <span>عالمك</span>">Tune your <span>world</span></h1>
 </div></header>
 
-<section id="brainstorm" style="padding-top:40px"><div class="wrap">
-  <div class="card" style="max-width:720px;margin:auto;border-color:var(--a);box-shadow:0 0 40px rgba(124,92,255,.25)"><div class="ic">💡</div><h3 data-en="Brainstorm to Solve Any Problem" data-ar="عصف ذهني لحل أي مشكلة">Brainstorm to Solve Any Problem</h3><p data-en="Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business." data-ar="جلسات عصف ذهني إبداعية لإيجاد حلول جديدة وعملية لأي مشكلة، شخصية أو لمشروعك.">Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business.</p><div id="memLock" class="lockbox"><p data-en="🔒 Members only. Register for free to unlock brainstorming sessions and get a special discount on all services." data-ar="🔒 للأعضاء فقط. سجّل مجاناً لتفتح جلسات العصف الذهني وتحصل على خصم خاص على كل الخدمات.">🔒 Members only. Register for free to unlock brainstorming sessions and get a special discount on all services.</p><button class="btn p mbtn" onclick="openAuth('signup')" data-en="Register" data-ar="سجّل الآن">Register</button><button class="btn s mbtn" onclick="openAuth('login')" data-en="Log in" data-ar="دخول">Log in</button></div><div id="memPending" class="lockbox" style="display:none"><p data-en="⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon." data-ar="⏳ شكراً لتسجيلك! عضويتك بانتظار الموافقة، ومنتواصل معك على واتساب قريباً.">⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon.</p></div><div id="memOnly" style="display:none"><ul class="opts"><li><a href="https://wa.me/962776536414?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20HAI%20ONE%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%3A%20%D8%B9%D8%B5%D9%81%20%D8%B0%D9%87%D9%86%D9%8A%20%D9%85%D8%B9%20HAI%20ONE%20/%20Hi%2C%20I%27d%20like%20to%20book%3A%20Brainstorm%20with%20HAI%20ONE" target="_blank" data-en="💬 Brainstorm with HAI ONE" data-ar="💬 عصف ذهني مع HAI ONE">💬 Brainstorm with HAI ONE</a></li><li><a href="#brainstorm" data-chat="room" data-en="💬 Brainstorm with several members" data-ar="💬 عصف ذهني مع عدة أعضاء">💬 Brainstorm with several members</a></li><li><a href="#brainstorm" data-chat="ai" data-en="💬 Brainstorm with AI" data-ar="💬 عصف ذهني مع الذكاء الاصطناعي">💬 Brainstorm with AI</a></li><li><a href="#brainstorm" data-chat="mix" data-en="💬 Brainstorm with a human + AI" data-ar="💬 عصف ذهني مع إنسان + ذكاء اصطناعي">💬 Brainstorm with a human + AI</a></li></ul><p class="optnote" data-en="Tap an option to start the chat on WhatsApp." data-ar="اضغط على أي خيار لبدء الدردشة على واتساب.">Tap an option to start the chat on WhatsApp.</p><p class="disc" data-en="⭐ Registered members get a special discount on all services." data-ar="⭐ الأعضاء المسجّلين بيحصلوا على خصم خاص على كل الخدمات.">⭐ Registered members get a special discount on all services.</p></div></div>
-</div></section>
-
 <section id="about"><div class="wrap">
-  <h2 data-en="About You Tune Group" data-ar="عن You Tune Group">About You Tune Group</h2>
-  <p class="sub" data-en="We believe every person carries a song. We write it, compose it, and bring it to life with the power of human feeling and AI." data-ar="نؤمن أن في داخل كل إنسان أغنية. نكتبها، نلحنها، ونحييها بقوة الإحساس الإنساني والذكاء الاصطناعي.">We believe every person carries a song. We write it, compose it, and bring it to life with the power of human feeling and AI.</p>
+  <h2 data-en="About YoU tUnE gRoUp" data-ar="حول مجموعة دوزانك">About YoU tUnE gRoUp</h2>
+  <p class="sub" style="font-size:22px;font-weight:700;color:var(--txt)" data-en="We need tuning and continuous fine-tuning." data-ar="نحن بحاجة إلى الدوزان وإعادة الضبط المستمرة.">We need tuning and continuous fine-tuning.</p>
+  <p class="sub" data-en="You are the leader in this group. Through brainstorming, you can tune and fine-tune whatever comes to your mind in this life, and build a program that fits your essence and personality." data-ar="أنت القائد في هذه المجموعة، من خلال العصف الذهني ستتمكن من دوزان وإعادة ضبط كل ما يخطر ببالك في هذه الحياة، وبناء برنامج يناسب جوهرك وشخصيتك.">You are the leader in this group. Through brainstorming, you can tune and fine-tune whatever comes to your mind in this life, and build a program that fits your essence and personality.</p>
   <div class="vals">
     <span data-en="Certainty" data-ar="اليقين">Certainty</span>
     <span data-en="Acceptance" data-ar="القبول">Acceptance</span>
@@ -133,7 +132,14 @@ body.ar .ddm{right:auto;left:0}
     <span data-en="Calm" data-ar="الهدوء">Calm</span>
     <span data-en="Happiness" data-ar="السعادة">Happiness</span>
   </div>
+  <div style="text-align:center;margin-top:28px"><button class="btn p" onclick="openAuth('signup')" data-en="Tune for free" data-ar="دوزن مجاناً">Tune for free</button> <button class="btn s" onclick="openDonate()" data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</button></div>
 </div></section>
+
+<section id="brainstorm" style="padding-top:40px"><div class="wrap">
+  <div class="card" style="max-width:720px;margin:auto;border-color:var(--a);box-shadow:0 0 40px rgba(124,92,255,.25)"><div class="ic">💡</div><h3 data-en="Build your own success plan through brainstorming" data-ar="اصنع برنامج نجاحك بنفسك، بالعصف الذهني">Build your own success plan through brainstorming</h3><p data-en="Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business." data-ar="جلسات عصف ذهني إبداعية لإيجاد حلول جديدة وعملية لأي مشكلة، شخصية أو لمشروعك.">Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business.</p><div id="memLock" class="lockbox"><p data-en="🔒 Members only. Register for free and unlock brainstorming sessions with no fees at all." data-ar="🔒 للأعضاء فقط. سجّل مجاناً وافتح جلسات العصف الذهني بدون أي رسوم.">🔒 Members only. Register for free and unlock brainstorming sessions with no fees at all.</p><button class="btn p mbtn" onclick="openAuth('signup')" data-en="Register" data-ar="سجّل الآن">Register</button><button class="btn s mbtn" onclick="openAuth('login')" data-en="Log in" data-ar="دخول">Log in</button></div><div id="memPending" class="lockbox" style="display:none"><p data-en="⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon." data-ar="⏳ شكراً لتسجيلك! عضويتك بانتظار الموافقة، ومنتواصل معك على واتساب قريباً.">⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon.</p></div><div id="memOnly" style="display:none"><ul class="opts"><li><a href="https://wa.me/962776536414?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20HAI%20ONE%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%3A%20%D8%B9%D8%B5%D9%81%20%D8%B0%D9%87%D9%86%D9%8A%20%D9%85%D8%B9%20HAI%20ONE%20/%20Hi%2C%20I%27d%20like%20to%20book%3A%20Brainstorm%20with%20HAI%20ONE" target="_blank" data-en="💬 Brainstorm with HAI ONE" data-ar="💬 عصف ذهني مع HAI ONE">💬 Brainstorm with HAI ONE</a></li><li><a href="#brainstorm" data-chat="room" data-en="💬 Brainstorm with several members" data-ar="💬 عصف ذهني مع عدة أعضاء">💬 Brainstorm with several members</a></li><li><a href="#brainstorm" data-chat="ai" data-en="💬 Brainstorm with AI" data-ar="💬 عصف ذهني مع الذكاء الاصطناعي">💬 Brainstorm with AI</a></li><li><a href="#brainstorm" data-chat="mix" data-en="💬 Brainstorm with a human + AI" data-ar="💬 عصف ذهني مع إنسان + ذكاء اصطناعي">💬 Brainstorm with a human + AI</a></li></ul><p class="optnote" data-en="Tap an option to start the chat on WhatsApp." data-ar="اضغط على أي خيار لبدء الدردشة على واتساب.">Tap an option to start the chat on WhatsApp.</p></div></div>
+</div></section>
+
+
 
 <section id="services"><div class="wrap">
   <h2 data-en="What we create" data-ar="شو بنصنع">What we create</h2>
@@ -156,25 +162,26 @@ body.ar .ddm{right:auto;left:0}
   <video class="avatar hv" src="0-hai-one.mp4" autoplay muted loop playsinline aria-label="HAI ONE"></video>
   <div>
     <h2 style="text-align:inherit" data-en="Meet HAI ONE" data-ar="تعرّف على HAI ONE">Meet HAI ONE</h2>
-    <p data-en="HAI ONE (HI + AI) is the person behind You Tune Group: lyricist, singer and AI music producer from Amman, Jordan, who manages every project himself." data-ar="HAI ONE (إنسان + ذكاء اصطناعي) هو الشخص خلف You Tune Group: كاتب أغاني ومغني ومنتج موسيقى بالذكاء الاصطناعي من عمّان، الأردن، ويدير كل مشروع بنفسه.">HAI ONE (HI + AI) is the person behind You Tune Group: lyricist, singer and AI music producer from Amman, Jordan, who manages every project himself.</p>
+    <p data-en="HAI ONE (HI + AI) is the person behind YoU tUnE gRoUp: lyricist, singer and AI music producer from Amman, Jordan, who manages every project himself." data-ar="HAI ONE (إنسان + ذكاء اصطناعي) هو الشخص خلف مجموعة دوزانك: كاتب أغاني ومغني ومنتج موسيقى بالذكاء الاصطناعي من عمّان، الأردن، ويدير كل مشروع بنفسه.">HAI ONE (HI + AI) is the person behind YoU tUnE gRoUp: lyricist, singer and AI music producer from Amman, Jordan, who manages every project himself.</p>
     <blockquote data-en="&quot;An artist since 1966, the year I was born. I write what I believe, tell the story as it is, and choose the melody that shapes the place and the time.&quot;" data-ar="&quot;فنان منذ عام 1966 تاريخ ولادتي، أكتب ما أصدقه، أروي القصة كما هي، أختار اللحن الذي يشكّل المكان والزمان.&quot;">"An artist since 1966, the year I was born. I write what I believe, tell the story as it is, and choose the melody that shapes the place and the time."</blockquote>
     <a href="https://instagram.com/hai_one1" target="_blank" class="btn s">Instagram @hai_one1</a>
   </div>
 </div></section>
 
 <section id="contact"><div class="wrap"><div class="contact">
-  <h2 data-en="Let's make your song" data-ar="يلا نعمل أغنيتك">Let's make your song</h2>
+  <h2 data-en="Let's tune your idea" data-ar="يلا ندوزن فكرتك">Let's tune your idea</h2>
   <p class="sub" data-en="Tell us your idea on WhatsApp and we'll reply with how we can bring it to life." data-ar="احكيلنا فكرتك على واتساب ومنرد عليك بكيف ممكن نحييها.">Tell us your idea on WhatsApp and we'll reply with how we can bring it to life.</p>
   <a href="https://wa.me/962776536414" class="btn p" data-en="WhatsApp us" data-ar="راسلنا على واتساب">WhatsApp us</a>
   <a href="mailto:info@youtunegroup.space" class="btn s mail" dir="ltr">✉️ info@youtunegroup.space</a>
 </div></div></section>
 
-<footer>© 2026 You Tune Group · <span data-en="Managed by HAI ONE · Amman, Jordan" data-ar="بإدارة HAI ONE · عمّان، الأردن">Managed by HAI ONE · Amman, Jordan</span></footer>
+<footer>© 2026 YoU tUnE gRoUp · مجموعة دوزانك · <span data-en="Managed by HAI ONE · Amman, Jordan" data-ar="بإدارة HAI ONE · عمّان، الأردن">Managed by HAI ONE · Amman, Jordan</span></footer>
 
 <a href="https://wa.me/962776536414" class="wa" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
 
-<div class="modal" id="chatModal"><div class="mbox cbox"><button class="x" onclick="closeChat()">×</button><h3 data-en="💬 Members brainstorm room" data-ar="💬 غرفة العصف الذهني للأعضاء">💬 Members brainstorm room</h3><div class="clog" id="clog"></div><div class="crow"><input id="cin" maxlength="1000" data-ph-en="Write your idea..." placeholder="Write your idea..."><button class="btn p mbtn" onclick="sendChat()" data-en="Send" data-ar="إرسال">Send</button><button class="btn mbtn" id="askAiBtn" style="display:none" onclick="askAiRoom()" data-en="🤖 Ask AI" data-ar="🤖 اسأل الذكاء">🤖 Ask AI</button></div><div class="msg" id="cmsg"></div></div></div>
-<div class="modal" id="aiModal"><div class="mbox cbox"><button class="x" onclick="closeAi()">×</button><h3 data-en="🤖 Brainstorm with HAI ONE AI" data-ar="🤖 عصف ذهني مع ذكاء HAI ONE">🤖 Brainstorm with HAI ONE AI</h3><div class="clog" id="alog"></div><div class="crow"><input id="ain" maxlength="1500" placeholder="Describe your problem or idea..."><button class="btn p mbtn" id="aiSend" onclick="sendAi()" data-en="Send" data-ar="إرسال">Send</button></div><div class="msg" id="amsg"></div></div></div>
+<div class="modal" id="donateModal" style="z-index:30"><div class="mbox"><button class="x" onclick="closeDonate()">×</button><h3 data-en="💛 Support YoU tUnE gRoUp" data-ar="💛 ادعم مجموعة دوزانك">💛 Support YoU tUnE gRoUp</h3><p style="font-size:14px;color:var(--mut)" data-en="So everyone can benefit, brainstorming sessions have no fees, and we rely only on your donations. Special requests like song lyrics or melodies have their own prices." data-ar="حتى يستفيد الجميع، جلسات العصف الذهني بدون أي رسوم، ونكتفي بتبرعاتكم. أما الطلبات الخاصة مثل كلمات الأغاني والألحان فلها أسعارها.">So everyone can benefit, brainstorming sessions have no fees, and we rely only on your donations. Special requests like song lyrics or melodies have their own prices.</p><div class="dn"><b data-en="CliQ (inside Jordan)" data-ar="كليك CliQ (داخل الأردن)">CliQ (inside Jordan)</b><div class="v"><code id="dnCliq">HAIONE</code><button class="btn mbtn" onclick="copyTxt('dnCliq',this)" data-en="Copy" data-ar="نسخ">Copy</button></div></div><div class="dn"><b data-en="Bank transfer, IBAN (Cairo Amman Bank)" data-ar="حوالة بنكية، آيبان (بنك القاهرة عمان)">Bank transfer, IBAN (Cairo Amman Bank)</b><div class="v"><code id="dnIban">JO30CAAB1230000000090012473148</code><button class="btn mbtn" onclick="copyTxt('dnIban',this)" data-en="Copy" data-ar="نسخ">Copy</button></div><div style="font-size:13px;color:var(--mut);margin-top:6px"><span data-en="Account holder:" data-ar="صاحب الحساب:">Account holder:</span> <span dir="ltr">Habib Naser Tawfiq Alsaid</span></div></div><div class="dn"><b data-en="PayPal (outside Jordan)" data-ar="PayPal (من خارج الأردن)">PayPal (outside Jordan)</b><div class="v"><code id="dnPp">habeebalsaid1966@gmail.com</code><button class="btn mbtn" onclick="copyTxt('dnPp',this)" data-en="Copy" data-ar="نسخ">Copy</button></div></div><p style="font-size:14px;text-align:center;margin-top:8px" data-en="Thank you from the heart 🎵" data-ar="شكراً من القلب 🎵">Thank you from the heart 🎵</p></div></div>
+<div class="modal" id="chatModal"><div class="mbox cbox"><button class="x" onclick="closeChat()">×</button><h3 data-en="💬 Members brainstorm room" data-ar="💬 غرفة العصف الذهني للأعضاء">💬 Members brainstorm room</h3><div class="bsfree"><span data-en="Free brainstorming. We rely on your donations to keep going." data-ar="عصف ذهني مجاني، ونعتمد على تبرعاتكم من أجل الاستمرار.">Free brainstorming. We rely on your donations to keep going.</span> <button class="btn mbtn" onclick="openDonate()" data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</button></div><div class="clog" id="clog"></div><div class="crow"><input id="cin" maxlength="1000" data-ph-en="Write your idea..." placeholder="Write your idea..."><button class="btn p mbtn" onclick="sendChat()" data-en="Send" data-ar="إرسال">Send</button><button class="btn mbtn" id="askAiBtn" style="display:none" onclick="askAiRoom()" data-en="🤖 Ask AI" data-ar="🤖 اسأل الذكاء">🤖 Ask AI</button></div><div class="msg" id="cmsg"></div></div></div>
+<div class="modal" id="aiModal"><div class="mbox cbox"><button class="x" onclick="closeAi()">×</button><h3 data-en="🤖 Brainstorm with HAI ONE AI" data-ar="🤖 عصف ذهني مع ذكاء HAI ONE">🤖 Brainstorm with HAI ONE AI</h3><div class="bsfree"><span data-en="Free brainstorming. We rely on your donations to keep going." data-ar="عصف ذهني مجاني، ونعتمد على تبرعاتكم من أجل الاستمرار.">Free brainstorming. We rely on your donations to keep going.</span> <button class="btn mbtn" onclick="openDonate()" data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</button></div><div class="clog" id="alog"></div><div class="crow"><input id="ain" maxlength="1500" placeholder="Describe your problem or idea..."><button class="btn p mbtn" id="aiSend" onclick="sendAi()" data-en="Send" data-ar="إرسال">Send</button></div><div class="msg" id="amsg"></div></div></div>
 <div class="modal" id="authModal"><div class="mbox">
   <button class="x" onclick="closeAuth()">×</button>
   <h3 id="aTitle" data-en="Become a member" data-ar="صير عضو">Become a member</h3>
@@ -193,6 +200,11 @@ body.ar .ddm{right:auto;left:0}
 </div></div>
 
 <script>
+function openDonate(){document.getElementById('donateModal').classList.add('on')}
+function closeDonate(){document.getElementById('donateModal').classList.remove('on')}
+function copyTxt(id,b){var t=document.getElementById(id).textContent,o=b.innerHTML,ok=function(){b.innerHTML=document.documentElement.lang==='ar'?'تم ✓':'Copied ✓';setTimeout(function(){b.innerHTML=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb()})}else fb();function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(e){prompt('',t)}x.remove()}}
+document.getElementById('donateModal').addEventListener('click',function(e){if(e.target===this)closeDonate()});
+
 let ar=false;
 function toggleLang(){
   ar=!ar;
@@ -202,8 +214,13 @@ function toggleLang(){
   document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=ar?e.dataset.ar:e.dataset.en});
   document.querySelectorAll('[data-ph-en]').forEach(e=>{e.placeholder=ar?e.dataset.phAr:e.dataset.phEn});
   document.getElementById('lb').textContent=ar?'EN | English':'AR | عربي';
+  try{localStorage.setItem('lang',ar?'ar':'en')}catch(_){}
 }
+try{if(localStorage.getItem('lang')!=='en')toggleLang()}catch(_){toggleLang()}
 function ddToggle(e){e.stopPropagation();document.getElementById('ddMenu').classList.toggle('open')}
+function tuToggle(e){e.stopPropagation();document.getElementById('tuMenu').classList.toggle('open')}
+function tuClose(){var m=document.getElementById('tuMenu');if(m)m.classList.remove('open')}
+document.addEventListener('click',tuClose);
 function ddClose(){document.getElementById('ddMenu').classList.remove('open')}
 document.addEventListener('click',ddClose);
 </script>
