@@ -223,11 +223,23 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider("6LfNB0ouAAAAAOWStEb234VtR4-r6Bt5aSUV2bR8"), isTokenAutoRefreshEnabled: true }); } catch(e) { console.warn('AppCheck', e); }
-let aiModel = null;
-function getModel(){
-  if (!aiModel) aiModel = getGenerativeModel(getAI(app, { backend: new GoogleAIBackend() }), { model: "gemini-4-hydrogen",
-    systemInstruction: "You are HAI ONE's brainstorming partner (HAI ONE = Human + AI, a creative studio in Amman: songwriting, AI music videos, reels, Arabic/English typing). Help the user solve their problem or develop their idea with creative, practical options. Reply in the user's language (Arabic in a friendly Levantine tone if they write Arabic). Keep replies short: a few bullet ideas, then one question to go deeper." });
-  return aiModel;
+const AI_MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"];
+const AI_SYS = "You are HAI ONE's brainstorming partner (HAI ONE = Human + AI, a creative studio in Amman: songwriting, AI music videos, reels, Arabic/English typing). Help the user solve their problem or develop their idea with creative, practical options. Reply in the user's language (Arabic in a friendly Levantine tone if they write Arabic). Keep replies short: a few bullet ideas, then one question to go deeper.";
+const aiModels = {};
+let aiIdx = 0;
+function getModel(k){
+  const n = AI_MODELS[k === undefined ? aiIdx : k];
+  if (!aiModels[n]) aiModels[n] = getGenerativeModel(getAI(app, { backend: new GoogleAIBackend() }), { model: n, systemInstruction: AI_SYS });
+  return aiModels[n];
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout: no reply after ' + ms/1000 + 's')), ms))]);
+async function aiGenerate(contents){
+  let last;
+  for (let k = aiIdx; k < AI_MODELS.length; k++) {
+    try { const r = await withTimeout(getModel(k).generateContent(contents), 25000); aiIdx = k; return r.response.text(); }
+    catch (e) { console.warn('AI model', AI_MODELS[k], e); last = e; }
+  }
+  throw last;
 }
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -358,7 +370,7 @@ window.sendAi = async () => {
   const t = $('ain').value.trim(); if (!t || !aiOk()) return;
   $('ain').value = ''; $('amsg').textContent = ''; aiLine(T('You', 'أنت'), t, true);
   const w = aiLine('🤖 HAI ONE AI', '...'); $('aiSend').disabled = true;
-  try { if (!aiChat) aiChat = getModel().startChat(); const r = await aiChat.sendMessage(t); w.innerHTML = `<b>🤖 HAI ONE AI</b>${escH(r.response.text())}`; }
+  try { if (!aiChat) aiChat = []; const contents = [...aiChat.slice(-20), { role: 'user', parts: [{ text: t }] }]; const out = await aiGenerate(contents); aiChat = [...contents, { role: 'model', parts: [{ text: out }] }]; w.innerHTML = `<b>🤖 HAI ONE AI</b>${escH(out)}`; }
   catch (e) { w.remove(); aiErr($('amsg'), e); }
   finally { $('aiSend').disabled = false; $('alog').scrollTop = $('alog').scrollHeight; }
 };
@@ -369,8 +381,8 @@ window.askAiRoom = async () => {
   const ctx = [...$('clog').querySelectorAll('.cm')].slice(-20).map(x => x.innerText.replace('\n', ': ')).join('\n');
   $('askAiBtn').disabled = true; $('cmsg').className = 'msg'; $('cmsg').textContent = T('AI is thinking...', 'الذكاء عم يفكر...');
   try {
-    const r = await getModel().generateContent(`Group brainstorm so far:\n${ctx || '(empty)'}\n\n${t ? 'New request: ' + t : 'Add fresh ideas to move this brainstorm forward.'}`);
-    await addDoc(collection(db, 'rooms', 'brainstorm', 'messages'), { text: r.response.text().slice(0, 3000), name: '🤖 HAI ONE AI', uid: user.uid, ai: true, createdAt: serverTimestamp() });
+    const out = await aiGenerate(`Group brainstorm so far:\n${ctx || '(empty)'}\n\n${t ? 'New request: ' + t : 'Add fresh ideas to move this brainstorm forward.'}`);
+    await addDoc(collection(db, 'rooms', 'brainstorm', 'messages'), { text: out.slice(0, 3000), name: '🤖 HAI ONE AI', uid: user.uid, ai: true, createdAt: serverTimestamp() });
     $('cin').value = ''; $('cmsg').textContent = '';
   } catch (e) { aiErr($('cmsg'), e); }
   finally { $('askAiBtn').disabled = false; }
