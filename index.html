@@ -236,7 +236,7 @@ const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeo
 async function aiGenerate(contents){
   let last;
   for (let k = aiIdx; k < AI_MODELS.length; k++) {
-    try { const r = await withTimeout(getModel(k).generateContent(contents), 25000); aiIdx = k; return r.response.text(); }
+    try { const r = await withTimeout(getModel(k).generateContent(Array.isArray(contents) ? { contents } : contents), 25000); aiIdx = k; return r.response.text(); }
     catch (e) { console.warn('AI model', AI_MODELS[k], e); last = e; }
   }
   throw last;
