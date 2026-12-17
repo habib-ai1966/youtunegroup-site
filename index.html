@@ -223,7 +223,7 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider("6LfNB0ouAAAAAOWStEb234VtR4-r6Bt5aSUV2bR8"), isTokenAutoRefreshEnabled: true }); } catch(e) { console.warn('AppCheck', e); }
-const AI_MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"];
+const AI_MODELS = ["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-3.8-flash"];
 const AI_SYS = "You are HAI ONE's brainstorming partner (HAI ONE = Human + AI, a creative studio in Amman: songwriting, AI music videos, reels, Arabic/English typing). Help the user solve their problem or develop their idea with creative, practical options. Reply in the user's language (Arabic in a friendly Levantine tone if they write Arabic). Keep replies short: a few bullet ideas, then one question to go deeper.";
 const aiModels = {};
 let aiIdx = 0;
