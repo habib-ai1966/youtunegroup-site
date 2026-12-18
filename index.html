@@ -181,14 +181,25 @@ header p,.sub,footer,.or{font-weight:700;text-shadow:0 0 6px #fff,0 0 12px #fff,
 section h2{text-shadow:0 0 8px #fff,0 0 16px #fff}
 .card p,.mvl{font-weight:600}
 
-#about h2,#about .sub{background:linear-gradient(90deg,#D7141A,#F06A00,#C99A00,#1E9E3A,#1565C0,#4B2BB8,#8E1FA8)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.25));display:block;width:fit-content;margin-inline:auto}
-#about .sub{font-weight:800!important}
-#about .vals span{color:#fff!important;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.35)}
-#about .vals span:nth-child(1){background:#D7141A!important}
-#about .vals span:nth-child(2){background:#F06A00!important}
-#about .vals span:nth-child(3){background:#1E9E3A!important}
-#about .vals span:nth-child(4){background:#1565C0!important}
-#about .vals span:nth-child(5){background:#7B2CBF!important}
+
+/* four connected clouds + green/fuchsia */
+#about>.wrap.four{background:transparent!important;box-shadow:none!important;padding:0!important;max-width:760px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.28));animation:cfl2 9s ease-in-out infinite}
+#about>.wrap.four::before,#about>.wrap.four::after{display:none!important}
+#about .four>.cl{position:relative;background:rgba(255,255,255,.95);border-radius:70px;padding:30px 30px;text-align:center}
+#about .four>.cl+.cl{margin-top:-30px;padding-top:52px}
+#about .four>.c1{width:78%;margin-inline:auto;z-index:4}
+#about .four>.c2{z-index:3}
+#about .four>.c3{width:92%;margin-inline:auto;z-index:2}
+#about .four>.c4{z-index:1;padding-bottom:36px}
+#about .four h2{color:#B0106E!important;font-weight:900!important;text-shadow:none!important;margin:0}
+#about .four .c2 .sub:first-child{color:#B0106E!important;font-weight:900!important}
+#about .four .sub{color:#0B6B32!important;font-weight:800!important;text-shadow:none!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+#about .four .c3 .sub{font-weight:600!important}
+#about .four .vals span{color:#fff!important;font-weight:800;text-shadow:none!important;border:none!important}
+#about .four .vals span:nth-child(odd){background:#0B6B32!important}
+#about .four .vals span:nth-child(even){background:#B0106E!important}
+@media (max-width:600px){#about>.wrap.four{margin:0 12px}#about .four>.cl{border-radius:46px;padding:24px 18px}#about .four>.cl+.cl{margin-top:-24px;padding-top:44px}#about .four>.c1,#about .four>.c3{width:94%}}
+@media (prefers-reduced-motion:reduce){#about>.wrap.four{animation:none}}
 </style>
 </head>
 <body>
@@ -217,11 +228,16 @@ section h2{text-shadow:0 0 8px #fff,0 0 16px #fff}
   <button class="cld sm" onclick="openDonate()"><b data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</b></button>
 </div></div></section>
 
-<section id="about"><div class="wrap">
-  <h2 data-en="About You Tune Group" data-ar="حول مجموعة دوزانك">About You Tune Group</h2>
+<section id="about"><div class="wrap four">
+  <div class="cl c1"><h2 data-en="About You Tune Group" data-ar="حول مجموعة دوزانك">About You Tune Group</h2></div>
+  <div class="cl c2">
   <p class="sub" style="font-size:30px;font-weight:800;color:var(--txt);margin-bottom:6px" data-en="You are the leader" data-ar="أنت القائد">You are the leader</p>
   <p class="sub" style="font-size:22px;font-weight:700;color:var(--txt)" data-en="We all need tuning and continuous fine-tuning." data-ar="نحن جميعاً بحاجة إلى دوزان وإعادة ضبط مستمر.">We all need tuning and continuous fine-tuning.</p>
+  </div>
+  <div class="cl c3">
   <p class="sub" data-en="Through brainstorming, you can tune and fine-tune whatever comes to your mind in this life, and build a program that fits your essence and personality." data-ar="من خلال العصف الذهني ستتمكن من دوزان وإعادة ضبط كل ما يخطر ببالك في هذه الحياة، وبناء برنامج يناسب جوهرك وشخصيتك.">Through brainstorming, you can tune and fine-tune whatever comes to your mind in this life, and build a program that fits your essence and personality.</p>
+  </div>
+  <div class="cl c4">
   <div class="vals">
     <span data-en="Certainty" data-ar="اليقين">Certainty</span>
     <span data-en="Acceptance" data-ar="القبول">Acceptance</span>
@@ -229,7 +245,8 @@ section h2{text-shadow:0 0 8px #fff,0 0 16px #fff}
     <span data-en="Calm" data-ar="الهدوء">Calm</span>
     <span data-en="Happiness" data-ar="السعادة">Happiness</span>
   </div>
-  <div style="text-align:center;margin-top:28px"><button class="btn p" onclick="openAuth('signup')" data-en="Tune for free" data-ar="دوزن مجاناً">Tune for free</button> <button class="btn s" onclick="openDonate()" data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</button></div>
+  <div style="text-align:center;margin-top:28px"><button class="btn p" onclick="openAuth('signup')" data-en="Tune for free" data-ar="دوزن مجاناً">Tune for free</button></div>
+  </div>
 </div></section>
 
 <section id="brainstorm" style="padding-top:40px"><div class="wrap">
