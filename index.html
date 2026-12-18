@@ -243,12 +243,33 @@ section:not(#clouds) .card::after,#about>.wrap:not(.four)::after,#haione>.wrap::
 .post{border-radius:34px!important}
 .vals span,.card .opts li,.bstopic,.bsfree{border-radius:999px!important}
 @media (max-width:600px){section:not(#clouds) .card,#about>.wrap:not(.four),#haione>.wrap,#contact .contact,#posts .pgrid>.sub{padding-left:26px!important;padding-right:26px!important}}
+
+/* v33: clear logo, bigger text, one frame per row */
+nav .logo{font-size:21px;line-height:1.1;color:#16304f;text-shadow:none}
+nav .logo span{background:none!important;-webkit-background-clip:border-box!important;color:#c2185b!important;font-weight:900}
+nav .logo .lgar{display:block;font-family:Cairo,sans-serif;font-size:.72em;font-weight:800;letter-spacing:0;color:#16304f;opacity:1;margin-top:2px}
+body{font-size:18px}
+.grid,.pgrid,.founder{grid-template-columns:1fr!important;gap:44px!important}
+.grid>*,.pgrid>*{max-width:none!important;width:100%}
+#posts .pgrid>.sub{max-width:none!important}
+#message .mvg{grid-template-columns:1fr!important;grid-template-areas:"m" "v" "g"!important;gap:44px!important;filter:none}
+#message .mvg>.card{margin:0!important;padding-top:28px!important;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.clds{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:56px;max-width:900px;margin:auto}
+.cld,.cld.sm{width:100%!important;animation:none}
+.cld b{font-size:24px}.cld span{font-size:18px}
+section:not(#clouds) .card,#about>.wrap:not(.four),#haione>.wrap,#contact .contact,#posts .pgrid>.sub{padding:24px 20px!important}
+#about .four>.cl{padding:22px 18px!important;width:100%!important}
+section:not(#clouds) .card p,section:not(#clouds) .card li,#about>.wrap p,#about .sub,#haione p,#contact .sub,#contact .contact p,#posts .pgrid>.sub,#posts .pgrid>.sub p,#about .four>.cl p{font-size:1.25em!important;line-height:1.8}
+section:not(#clouds) .card h3{font-size:1.45em}
+h2{font-size:clamp(28px,6vw,40px)}
+@media(max-width:720px){.wrap{padding:0 10px}nav .wrap{padding:0 6px}nav .logo{font-size:16px}#about>.wrap,#haione>.wrap,#about>.wrap.four{margin:0!important}}
+@media(max-width:380px){nav .logo{font-size:14px}}
 </style>
 </head>
 <body>
 <div class="bgart" aria-hidden="true"></div>
 <nav><div class="wrap">
-  <a href="#" class="logo">YoU tUnE <span>gRoUp</span><small style="display:block;font-size:.55em;letter-spacing:0;opacity:.85">مجموعة <span class="mir" aria-label="دوزانك" style="display:inline-block;transform:scaleX(-1);background:none;color:inherit;-webkit-background-clip:border-box">دوزانك</span></small></a>
+  <a href="#" class="logo">YoU tUnE <span>gRoUp</span><small class="lgar">مجموعة دوزانك</small></a>
   <div class="keys">
     <a href="#services" class="key kg" aria-label="دوزن"><svg viewBox="0 0 60 84" aria-hidden="true"><text x="30" y="62" class="kt" fill="url(#gSun)">&#x1D11E;</text><text x="30" y="62" class="kt gl">&#x1D11E;</text></svg><small data-en="Tune" data-ar="دوزن">Tune</small></a>
     <a href="#about" class="key kc" aria-label="من نحن"><svg viewBox="0 0 60 84" aria-hidden="true"><text x="30" y="56" class="kt" fill="url(#gWater)">&#x1D121;</text><text x="30" y="56" class="kt gl">&#x1D121;</text></svg><small data-en="About" data-ar="من نحن">About</small></a>
