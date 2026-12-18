@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You Tune Group | مجموعة دوزانك</title>
+<meta name="description" content="You Tune Group, Tune your world: tune yourself, your ideas, your work and anything else. Led by HAI ONE: custom songs, AI music videos and reels, AI art, and creative brainstorming to solve any problem. Amman, Jordan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Poppins:wght@400;600;800&family=Noto+Music&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070d;--card:#12121e;--line:#26263a;--txt:#ecebf5;--mut:#a3a2b8;--a:#7c5cff;--b:#00e0c6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Poppins,Cairo,sans-serif;line-height:1.6}
+.ar{font-family:Cairo,sans-serif;direction:rtl}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1050px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:9;background:rgba(7,7,13,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
+.logo{font-weight:800;font-size:20px;letter-spacing:1px}
+.logo span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+nav .links a{margin-left:18px;font-size:14px;color:var(--mut)}
+nav .links a:hover{color:var(--txt)}
+.lang{font-family:Cairo,Poppins,sans-serif;font-weight:700;border:1px solid var(--line);padding:6px 12px;border-radius:20px;font-size:13px;cursor:pointer;background:none;color:var(--txt)}
+header{padding:140px 0 130px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(124,92,255,.35),transparent 60%)}
+header h1{font-size:clamp(44px,11vw,90px);font-weight:900;line-height:1.1;animation:flt 5s ease-in-out infinite;text-shadow:0 18px 30px rgba(0,0,0,.35);will-change:transform}
+@keyframes flt{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(10px,-22px) rotate(1.5deg)}50%{transform:translate(0,-38px) rotate(0)}75%{transform:translate(-10px,-22px) rotate(-1.5deg)}100%{transform:translate(0,0) rotate(0)}}
+header h1 .mir{display:inline-block;transform:scaleX(-1)}
+header h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;color:transparent}
+header p{color:var(--mut);font-size:18px;max-width:640px;margin:18px auto 30px}
+.btn{display:inline-block;padding:13px 26px;border-radius:30px;font-weight:600;margin:6px}
+.btn.p{background:linear-gradient(90deg,var(--a),var(--b));color:#000}
+.btn.s{border:1px solid var(--line)}
+.contact .btn{max-width:100%;box-sizing:border-box}
+.btn.mail{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;word-break:break-word;font-size:15px;letter-spacing:.2px;color:var(--txt)}
+@media(max-width:560px){.contact .btn{display:block;width:100%;max-width:340px;margin:10px auto;text-align:center}}
+section{padding:70px 0}
+h2{font-size:32px;font-weight:800;margin-bottom:10px;text-align:center}
+.sub{color:var(--mut);text-align:center;max-width:620px;margin:0 auto 40px}
+.mvl{margin:8px 0 0;padding-inline-start:20px;line-height:1.8}.mvl li{margin-bottom:6px}.mvg .card p,.mvl{color:var(--mut)}.offn{margin:28px auto 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--a)}
+.card .ic{font-size:32px;margin-bottom:12px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--mut);font-size:15px}
+.card .opts{list-style:none;margin-top:12px;display:grid;gap:6px}
+.card .opts a{display:block;text-decoration:none;color:inherit}
+.card .opts li:hover{border-color:var(--a)}
+.card .optnote{font-size:13px;margin-top:10px}
+.card .opts li{font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;color:var(--fg,inherit)}
+.founder{display:grid;grid-template-columns:1fr 1.4fr;gap:34px;align-items:center}
+.avatar{aspect-ratio:1;border-radius:24px;background:linear-gradient(135deg,var(--a),var(--b));display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:900;color:#000}
+.hv{object-fit:cover;width:100%;display:block;background:#000}
+.founder blockquote{border-left:3px solid var(--b);padding-left:16px;color:var(--mut);font-style:italic;margin:16px 0}
+.ar .founder blockquote{border-left:0;border-right:3px solid var(--b);padding-left:0;padding-right:16px}
+.vals{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.vals span{border:1px solid var(--line);padding:8px 16px;border-radius:20px;color:var(--mut);font-size:14px}
+.contact{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:46px 20px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0;border-top:1px solid var(--line)}
+.wa{position:fixed;bottom:20px;right:20px;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:10}
+[data-ar]{}
+.dd{position:relative;display:inline-block}
+.ddm{display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 12px 40px rgba(0,0,0,.6);z-index:20}
+body.ar .ddm{right:auto;left:0}
+.ddm.open{display:block;max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.tu{margin-top:22px}.tum{left:50%!important;right:auto!important;transform:translateX(-50%);min-width:290px;max-width:92vw;text-align:start}.tum{min-width:200px!important;text-align:center}.tum a{font-size:17px;font-weight:600;letter-spacing:.5px}
+.ddm a{display:block;padding:10px 12px;border-radius:10px;font-size:14px;color:var(--txt);margin:0}
+.ddm a:hover{background:rgba(124,92,255,.18)}
+.ddm a[data-ten]{padding-inline-start:26px}
+.ddh{padding:10px 12px 4px;font-size:13px;font-weight:700;color:var(--a)}
+.ddsep{height:1px;background:var(--line);margin:6px 8px}
+.bstopic{margin:10px auto;padding:8px 14px;border:1px solid var(--a);border-radius:12px;display:inline-block;font-weight:700}
+#brainstorm{scroll-margin-top:70px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px;margin:10px 0 4px;border-radius:30px;border:1px solid var(--line);background:#fff;color:#222;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.or{text-align:center;color:var(--mut);font-size:13px;margin:6px 0}
+#posts{scroll-margin-top:70px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.post img,.post video,.post iframe{width:100%;display:block;border:0;background:#000}
+.post iframe{aspect-ratio:16/9;height:auto}
+.post .pb{padding:16px}
+.post .pt{white-space:pre-wrap;font-size:15px}
+.post .pd{color:var(--mut);font-size:12px;margin-top:8px}
+.post .pl{display:inline-block;margin-top:10px;color:var(--b);font-weight:600}
+@media(max-width:720px){nav .links{display:none}nav .wrap{height:auto;min-height:62px;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}nav .lang{padding:6px 10px;font-size:12px}.founder{grid-template-columns:1fr}.avatar{max-width:220px;margin:auto}}
+.bsfree{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0;padding:10px 12px;border:1px solid var(--a);border-radius:12px;font-size:14px;background:rgba(124,92,255,.1)}
+.lockbox{margin-top:14px;padding:14px;border:1px dashed var(--line);border-radius:12px;font-size:14px;color:var(--mut)}
+.mbtn{padding:9px 18px;font-size:14px;cursor:pointer;font-family:inherit;border:0}
+.btn.s.mbtn{border:1px solid var(--line);background:none;color:var(--txt)}
+.disc{margin-top:12px;font-size:14px;color:var(--b)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.on{display:flex}
+.dn{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.dn b{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}.dn .v{display:flex;gap:8px;align-items:center;justify-content:space-between}.dn code{direction:ltr;unicode-bidi:embed;font-size:14px;word-break:break-all}.dn button{flex:none}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;width:100%;max-width:380px;position:relative}
+.mbox h3{margin-bottom:12px}
+.tbox{max-width:620px;max-height:88vh;display:flex;flex-direction:column}.tbody{overflow-y:auto;font-size:14px;line-height:1.8;margin-bottom:12px;padding-inline-end:4px}.tbody ol{padding-inline-start:20px}.tbody li{margin:6px 0}.tupd{color:var(--mut);font-size:13px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0;text-align:start;cursor:pointer}.chk input{width:auto!important;margin:3px 0 0!important}.chk a{color:var(--a);text-decoration:underline;cursor:pointer}.flink{color:inherit;text-decoration:underline;cursor:pointer}
+.mbox input{width:100%;padding:11px 12px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:#0b0b14;color:var(--txt);font-size:15px;font-family:inherit}
+.mbox .x{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+.ar .mbox .x{right:auto;left:14px}
+.mbox .sw{font-size:14px;color:var(--mut);margin-top:10px;cursor:pointer;text-decoration:underline;background:none;border:0;font-family:inherit}
+.msg{font-size:14px;margin-top:8px;min-height:20px;color:var(--b)}
+.msg.err{color:#ff6b81}
+.cbox{max-width:520px;display:flex;flex-direction:column;height:80vh;padding:18px}
+.clog{flex:1;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:10px;background:#0b0b14;margin:8px 0}
+.cm{margin:6px 0;padding:8px 10px;border-radius:10px;background:var(--card);max-width:85%;word-break:break-word;white-space:pre-wrap}
+.cm.me{background:rgba(124,92,255,.25);margin-inline-start:auto}
+.cm b{display:block;font-size:12px;color:var(--b)}
+.crow{display:flex;gap:8px}
+.crow input{flex:1;margin:0}
+
+.bgart{position:fixed;inset:0;z-index:-1;background:#07070d url('bg-tree.jpg') center/cover no-repeat}
+.bgart::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(7,7,13,.45),rgba(7,7,13,.72))}
+body{background:transparent}html{background:#07070d}
+#clouds{padding:10px 0 70px}
+.clds{display:flex;flex-wrap:wrap;justify-content:center;gap:46px 34px;padding-top:30px}
+.cld{position:relative;width:290px;min-height:130px;background:rgba(255,255,255,.93);color:#25243a;border-radius:70px;padding:30px 26px 22px;text-align:center;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:cfl 7s ease-in-out infinite;will-change:transform;border:0;font:inherit}
+.cld::before,.cld::after{content:'';position:absolute;background:inherit;border-radius:50%;z-index:-1}
+.cld::before{width:120px;height:120px;top:-48px;left:34px}
+.cld::after{width:90px;height:90px;top:-32px;right:40px}
+.cld b{display:block;font-size:20px;font-weight:800;margin-bottom:6px;color:#1b1a2e}
+.cld span{display:block;font-size:14px;line-height:1.7;color:#4a4960}
+.cld:nth-child(2){animation-duration:8.5s;animation-delay:-2s}
+.cld:nth-child(3){animation-duration:7.8s;animation-delay:-4s}
+.cld.sm{width:150px;min-height:70px;padding:18px 14px 14px;border-radius:45px;animation-duration:6s;animation-delay:-1s}
+.cld.sm::before{width:64px;height:64px;top:-26px;left:20px}.cld.sm::after{width:48px;height:48px;top:-18px;right:22px}
+.cld.sm b{font-size:16px;margin:0}
+@keyframes cfl{0%,100%{transform:translate(0,0)}25%{transform:translate(8px,-12px)}50%{transform:translate(0,-20px)}75%{transform:translate(-8px,-10px)}}
+@media(prefers-reduced-motion:reduce){.cld{animation:none}}
+
+/* all sections as floating clouds */
+section:not(#clouds) h2{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+section:not(#clouds)>.wrap>.sub{color:#f3f2fb;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+section:not(#clouds) .card,#about>.wrap,#haione>.wrap,#contact .contact,#posts .pgrid>.sub{--txt:#2E1A0F;--mut:#3A2214;--line:rgba(46,26,15,.2);--fg:#2E1A0F;position:relative;background:rgba(255,255,255,.93);color:#2E1A0F;border:none;border-radius:60px;box-shadow:0 14px 40px rgba(0,0,0,.28);animation:cfl2 8s ease-in-out infinite}
+section:not(#clouds) .card{padding:34px 30px}
+#about>.wrap,#haione>.wrap{max-width:900px;padding:44px 36px}
+#contact .contact{padding:50px 28px}
+#posts .pgrid>.sub{padding:22px 30px;max-width:420px;text-shadow:none}
+section:not(#clouds) .card::before,#about>.wrap::before,#haione>.wrap::before,#contact .contact::before{content:"";position:absolute;z-index:-1;background:rgba(255,255,255,.93);border-radius:50%;width:38%;height:90px;top:-34px;inset-inline-start:12%}
+section:not(#clouds) .card::after,#about>.wrap::after,#haione>.wrap::after,#contact .contact::after{content:"";position:absolute;z-index:-1;background:rgba(255,255,255,.93);border-radius:50%;width:26%;height:70px;top:-22px;inset-inline-end:14%}
+#about h2,#haione h2,#contact h2,section:not(#clouds) .card h3{color:#5B3FD9;text-shadow:none}
+#about .sub,#contact .sub,#haione p{color:#3A2214;text-shadow:none}
+section:not(#clouds) .card:nth-child(2n){animation-duration:9.5s;animation-delay:-2s}
+section:not(#clouds) .card:nth-child(3n){animation-duration:7s;animation-delay:-4s}
+#haione>.wrap{animation-delay:-3s}#contact .contact{animation-delay:-5s}
+#brainstorm .card{animation:none}
+.vals span{background:rgba(31,58,95,.06)}
+@keyframes cfl2{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (max-width:600px){section:not(#clouds) .card,#about>.wrap,#haione>.wrap,#contact .contact{border-radius:42px}#about>.wrap,#haione>.wrap{padding:36px 22px;margin:0 12px}}
+@media (prefers-reduced-motion:reduce){section:not(#clouds) .card,#about>.wrap,#haione>.wrap,#contact .contact,#posts .pgrid>.sub{animation:none}}
+
+section:not(#clouds) .card p,section:not(#clouds) .card li,#about>.wrap p,#about .sub,#haione p,#contact .sub,#contact .contact p,#posts .pgrid>.sub,#posts .pgrid>.sub p{font-size:1.12em;line-height:1.75;font-weight:500}
+
+/* no frames except clouds */
+.vals span,.card .opts li,.bstopic,.bsfree,.lockbox,.post,.lang,.btn.s,.btn.s.mbtn{border:none!important}
+.vals span,.card .opts li,.bstopic,.bsfree,.lockbox{background:rgba(91,63,217,.08)}
+section .btn.s{background:rgba(91,63,217,.12);color:#3A2214}
+section:not(#clouds)>.wrap>.btn.s{background:rgba(255,255,255,.9)}
+.lang{background:rgba(255,255,255,.12)}
+footer{border-top:none}
+.founder blockquote,.ar .founder blockquote{border:none!important;padding:0 6px}
+.card:hover{border-color:transparent}
+section:not(#clouds) .card:hover{transform:none}
+#brainstorm .card{animation:cfl2 8.5s ease-in-out infinite;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+/* message: clouds stuck together */
+#message .mvg{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"m v" "g g";gap:0;animation:cfl2 9s ease-in-out infinite;filter:drop-shadow(0 14px 30px rgba(0,0,0,.28))}
+#message .mvg>.card{animation:none;box-shadow:none;border-radius:70px}
+#message .mvg>.card:nth-child(1){grid-area:m;margin-inline-end:-30px;z-index:1}
+#message .mvg>.card:nth-child(2){grid-area:g;margin-top:-34px;z-index:0;padding-top:56px}
+#message .mvg>.card:nth-child(3){grid-area:v;margin-inline-start:-30px;z-index:1}
+@media (max-width:700px){#message .mvg{grid-template-columns:1fr;grid-template-areas:"m" "v" "g"}#message .mvg>.card:nth-child(1),#message .mvg>.card:nth-child(3){margin-inline:0}#message .mvg>.card:nth-child(3){margin-top:-34px;padding-top:56px}}
+@media (prefers-reduced-motion:reduce){#message .mvg,#brainstorm .card{animation:none}}
+
+.mycol{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;font-weight:700}
+.mycoic{border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.25);flex:none}
+
+/* readable text: black on painting */
+header p,.sub,section>.wrap>h2,section h2,footer,footer a,footer span,.or,.card p,.mvl,.vals span,.founder blockquote,.post .pd,nav .links a{color:#000!important}
+header p,.sub,footer,.or{font-weight:700;text-shadow:0 0 6px #fff,0 0 12px #fff,0 0 18px rgba(255,255,255,.9)}
+section h2{text-shadow:0 0 8px #fff,0 0 16px #fff}
+.card p,.mvl{font-weight:600}
+
+
+/* four connected clouds + green/fuchsia */
+#about>.wrap.four{background:transparent!important;box-shadow:none!important;padding:0!important;max-width:760px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.28));animation:cfl2 9s ease-in-out infinite}
+#about>.wrap.four::before,#about>.wrap.four::after{display:none!important}
+#about .four>.cl{position:relative;background:rgba(255,255,255,.95);border-radius:70px;padding:30px 30px;text-align:center}
+#about .four>.cl+.cl{margin-top:-30px;padding-top:52px}
+#about .four>.c1{width:78%;margin-inline:auto;z-index:4}
+#about .four>.c2{z-index:3}
+#about .four>.c3{width:92%;margin-inline:auto;z-index:2}
+#about .four>.c4{z-index:1;padding-bottom:36px}
+#about .four h2{color:#B0106E!important;font-weight:900!important;text-shadow:none!important;margin:0}
+#about .four .c2 .sub:first-child{color:#B0106E!important;font-weight:900!important}
+#about .four .sub{color:#0B6B32!important;font-weight:800!important;text-shadow:none!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+#about .four .c3 .sub{font-weight:600!important}
+#about .four .vals span{color:#fff!important;font-weight:800;text-shadow:none!important;border:none!important}
+#about .four .vals span:nth-child(odd){background:#0B6B32!important}
+#about .four .vals span:nth-child(even){background:#B0106E!important}
+@media (max-width:600px){#about>.wrap.four{margin:0 12px}#about .four>.cl{border-radius:46px;padding:24px 18px}#about .four>.cl+.cl{margin-top:-24px;padding-top:44px}#about .four>.c1,#about .four>.c3{width:94%}}
+@media (prefers-reduced-motion:reduce){#about>.wrap.four{animation:none}}
+
+/* ===== staff nav (musical keys) ===== */
+nav{background:rgba(255,253,248,.94)!important;border-bottom:none!important;backdrop-filter:blur(8px)}
+nav::before{content:"";position:absolute;inset:8px 0 6px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'%3E%3Cg fill='none' stroke='%231f3a5f' stroke-opacity='.38' stroke-width='1.2'%3E%3Cpath d='M0 4Q40 1 80 4T160 4'/%3E%3Cpath d='M0 14Q40 11 80 14T160 14'/%3E%3Cpath d='M0 24Q40 21 80 24T160 24'/%3E%3Cpath d='M0 34Q40 31 80 34T160 34'/%3E%3Cpath d='M0 44Q40 41 80 44T160 44'/%3E%3C/g%3E%3C/svg%3E") repeat-x center/160px 48px}
+nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16'%3E%3Cpath d='M0 0H64V2C56 2 52 15 40 15S28 3 32 3 24 15 12 15 4 2 0 2Z' fill='%23fffdf8' fill-opacity='.94'/%3E%3C/svg%3E") repeat-x;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
+nav .wrap{position:relative;height:72px!important;gap:8px}
+nav .logo{color:#1f3a5f;text-shadow:0 1px 0 #fff;position:relative;z-index:1}
+.keys{display:flex;align-items:center;gap:4px;margin-inline-start:auto;position:relative;z-index:1}
+.key{display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:70px;background:none;border:none;padding:0;cursor:pointer;color:#1f3a5f;text-decoration:none;transition:transform .25s}
+.key svg{width:44px;height:58px;overflow:visible;filter:drop-shadow(0 3px 2px rgba(0,0,0,.28))}
+.key small{font-size:10px;font-weight:800;line-height:1;margin-top:-4px;color:#1f3a5f;font-family:Cairo,Poppins,sans-serif;white-space:nowrap}
+.key:hover,.key:focus-visible{transform:translateY(-3px) rotate(-6deg)}
+.kt{font-family:"Noto Music",serif;font-size:54px;text-anchor:middle;stroke:#1b1d3a;stroke-width:2.6px;paint-order:stroke;stroke-linejoin:round}
+.kt.gl{fill:url(#gGloss);stroke:none}
+.klang{position:relative;z-index:1;margin-inline-start:4px}
+.klang .kt{font-size:58px}
+.klang .fl{display:none}
+body:not(.ar) .klang .sh{display:none}
+body:not(.ar) .klang .fl{display:inline}
+body:not(.ar) .klang svg g.fl{display:inline}
+.subbar{position:relative;z-index:2;margin-top:18px}
+.subbar .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:6px 12px}
+.subbar>.wrap>a{font-size:13px;font-weight:700;color:#1f3a5f;background:rgba(255,255,255,.88);padding:6px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.subbar .lang{background:rgba(255,255,255,.88)!important;color:#1f3a5f!important;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+@media(max-width:720px){nav .wrap{flex-wrap:nowrap!important;height:68px!important;min-height:0!important;padding:0 8px}nav .logo{font-size:15px}.keys{gap:0}.key{width:46px;height:66px}.key svg{width:38px;height:50px}.key small{font-size:9px}}
+@media(max-width:380px){nav .logo{font-size:13px}.key{width:40px}.key svg{width:34px}}
+@media (prefers-reduced-motion:reduce){.key{transition:none}.key:hover{transform:none}}
+/* ===== clouds everywhere: scalloped bodies ===== */
+section:not(#clouds) .card,#about>.wrap:not(.four),#haione>.wrap,#contact .contact,#posts .pgrid>.sub,#about .four>.cl{background:transparent!important;box-shadow:none!important;isolation:isolate}
+section:not(#clouds) .card::before,#about>.wrap:not(.four)::before,#haione>.wrap::before,#contact .contact::before,#posts .pgrid>.sub::before,#about .four>.cl::before,.mbox::before{content:""!important;position:absolute!important;z-index:-1!important;inset:-10px!important;width:auto!important;height:auto!important;top:-10px!important;border-radius:0!important;--c:var(--cw,#fffdfa);
+background:
+radial-gradient(circle,var(--c) 0 19px,transparent 20px) 0 0/36px 40px repeat-x,
+radial-gradient(circle,var(--c) 0 19px,transparent 20px) 0 100%/36px 40px repeat-x,
+radial-gradient(circle,var(--c) 0 19px,transparent 20px) 0 0/40px 36px repeat-y,
+radial-gradient(circle,var(--c) 0 19px,transparent 20px) 100% 0/40px 36px repeat-y,
+linear-gradient(var(--c),var(--c)) center/calc(100% - 38px) calc(100% - 38px) no-repeat!important;
+filter:drop-shadow(0 12px 18px rgba(0,0,0,.26))}
+
+section:not(#clouds) .card::after,#about>.wrap:not(.four)::after,#haione>.wrap::after,#contact .contact::after{background:#fffdfa!important;z-index:-2!important}
+.mbox{--cw:var(--card);background:transparent!important;border:none!important;isolation:isolate;padding:30px 26px!important}
+.post{border-radius:34px!important}
+.vals span,.card .opts li,.bstopic,.bsfree{border-radius:999px!important}
+@media (max-width:600px){section:not(#clouds) .card,#about>.wrap:not(.four),#haione>.wrap,#contact .contact,#posts .pgrid>.sub{padding-left:26px!important;padding-right:26px!important}}
+
+/* v33: clear logo, bigger text, one frame per row */
+nav .logo{font-size:21px;line-height:1.1;color:#16304f;text-shadow:none}
+nav .logo span{background:none!important;-webkit-background-clip:border-box!important;color:#c2185b!important;font-weight:900}
+nav .logo .lgar{display:block;font-family:Cairo,sans-serif;font-size:.72em;font-weight:800;letter-spacing:0;color:#16304f;opacity:1;margin-top:2px}
+body{font-size:18px}
+.grid,.pgrid,.founder{grid-template-columns:1fr!important;gap:44px!important}
+.grid>*,.pgrid>*{max-width:none!important;width:100%}
+#posts .pgrid>.sub{max-width:none!important}
+#message .mvg{grid-template-columns:1fr!important;grid-template-areas:"m" "v" "g"!important;gap:44px!important;filter:none}
+#message .mvg>.card{margin:0!important;padding-top:28px!important;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.clds{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:56px;max-width:900px;margin:auto}
+.cld,.cld.sm{width:100%!important;animation:none}
+.cld b{font-size:24px}.cld span{font-size:18px}
+section:not(#clouds) .card,#about>.wrap:not(.four),#haione>.wrap,#contact .contact,#posts .pgrid>.sub{padding:24px 20px!important}
+#about .four>.cl{padding:22px 18px!important;width:100%!important}
+section:not(#clouds) .card p,section:not(#clouds) .card li,#about>.wrap p,#about .sub,#haione p,#contact .sub,#contact .contact p,#posts .pgrid>.sub,#posts .pgrid>.sub p,#about .four>.cl p{font-size:1.25em!important;line-height:1.8}
+section:not(#clouds) .card h3{font-size:1.45em}
+h2{font-size:clamp(28px,6vw,40px)}
+@media(max-width:720px){.wrap{padding:0 10px}nav .wrap{padding:0 6px}nav .logo{font-size:16px}#about>.wrap,#haione>.wrap,#about>.wrap.four{margin:0 10px!important}}
+@media(max-width:380px){nav .logo{font-size:14px}}
+
+/* v34 mobile fit */
+html{overflow-x:hidden}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+img,video,iframe,svg,canvas{max-width:100%}
+@media(max-width:720px){section:not(#clouds) .card::before,#about>.wrap:not(.four)::before,#haione>.wrap::before,#contact .contact::before,#posts .pgrid>.sub::before,#about .four>.cl::before,.mbox::before{inset:-5px!important;top:-5px!important}
+.ddm{max-width:92vw}}
+
+/* v35 bigger text (+50%) */
+header p{font-size:27px!important}
+.btn.mail{font-size:22px!important}
+h2{font-size:48px!important}
+.card .ic{font-size:48px!important}
+.card h3{font-size:28px!important}
+.card p{font-size:22px!important}
+.card .optnote{font-size:20px!important}
+.card .opts li{font-size:21px!important}
+.vals span{font-size:21px!important}
+.ddh{font-size:20px!important}
+.gbtn{font-size:22px!important}
+.or{font-size:20px!important}
+.post .pt{font-size:22px!important}
+.post .pd{font-size:18px!important}
+.bsfree{font-size:21px!important}
+.lockbox{font-size:21px!important}
+.mbtn{font-size:21px!important}
+.disc{font-size:21px!important}
+.dn b{font-size:20px!important}
+.dn code{font-size:21px!important}
+.tbody{font-size:21px!important}
+.tupd{font-size:20px!important}
+.chk{font-size:20px!important}
+.mbox input{font-size:22px!important}
+.mbox .x{font-size:33px!important}
+.mbox .sw{font-size:21px!important}
+.msg{font-size:21px!important}
+.cm b{font-size:18px!important}
+.cld b{font-size:30px!important}
+.cld span{font-size:21px!important}
+.cld.sm b{font-size:24px!important}
+.subbar>.wrap>a{font-size:20px!important}
+body{font-size:27px!important}
+.cld b{font-size:36px!important}
+.cld span{font-size:27px!important}
+h1,h2,.h2,section h2{font-size:clamp(36px,8vw,58px)!important}
+/* v35 centered frames, natural sizes */
+.grid,.pgrid,#message .mvg,#about .four{justify-items:center!important;justify-content:center!important}
+section:not(#clouds) .card,#about>.wrap:not(.four),#haione>.wrap,#contact .contact,#posts .pgrid>.sub,#about .four>.cl{width:fit-content!important;max-width:min(820px,94vw)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+#message .mvg>.card{justify-self:center!important;margin-left:auto!important;margin-right:auto!important}
+#about .four{display:flex!important;flex-direction:column;align-items:center}
+.clds{align-items:center!important}
+.cld,.cld.sm{width:fit-content!important;max-width:min(760px,90vw)!important;margin-left:auto;margin-right:auto}
+.cld b,.cld span{overflow-wrap:anywhere}
+p,li,h1,h2,h3,span,b,a{overflow-wrap:break-word}
+</style>
+</head>
+<body>
+<div class="bgart" aria-hidden="true"></div>
+<nav><div class="wrap">
+  <a href="#" class="logo">YoU tUnE <span>gRoUp</span><small class="lgar">مجموعة دوزانك</small></a>
+  <div class="keys">
+    <a href="#services" class="key kg" aria-label="دوزن"><svg viewBox="0 0 60 84" aria-hidden="true"><text x="30" y="62" class="kt" fill="url(#gSun)">&#x1D11E;</text><text x="30" y="62" class="kt gl">&#x1D11E;</text></svg><small data-en="Tune" data-ar="دوزن">Tune</small></a>
+    <a href="#about" class="key kc" aria-label="من نحن"><svg viewBox="0 0 60 84" aria-hidden="true"><text x="30" y="56" class="kt" fill="url(#gWater)">&#x1D121;</text><text x="30" y="56" class="kt gl">&#x1D121;</text></svg><small data-en="About" data-ar="من نحن">About</small></a>
+    <a href="#contact" class="key kf" aria-label="تحدّث معنا"><svg viewBox="0 0 60 84" aria-hidden="true"><text x="30" y="50" class="kt" fill="url(#gEarth)">&#x1D122;</text><text x="30" y="50" class="kt gl">&#x1D122;</text></svg><small data-en="Talk" data-ar="تحدّث معنا">Talk</small></a>
+  </div>
+  <button class="key klang" onclick="toggleLang()" id="lb" aria-label="English / عربي"><svg viewBox="0 0 60 84" aria-hidden="true"><g class="sh"><text x="30" y="52" class="kt" fill="url(#gFuch)">&#x266F;</text><text x="30" y="52" class="kt gl">&#x266F;</text></g><g class="fl"><text x="30" y="52" class="kt" fill="url(#gFuch)">&#x266D;</text><text x="30" y="52" class="kt gl">&#x266D;</text></g></svg><small class="sh">EN</small><small class="fl">ع</small></button>
+</div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gSun" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e63b2e"/><stop offset=".55" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ffe14d"/></linearGradient>
+<linearGradient id="gWater" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1557c0"/><stop offset="1" stop-color="#5fc8ff"/></linearGradient>
+<linearGradient id="gEarth" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5a3216"/><stop offset="1" stop-color="#b9783f"/></linearGradient>
+<linearGradient id="gFuch" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b0127a"/><stop offset="1" stop-color="#ff5cc8"/></linearGradient>
+<linearGradient id="gGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs></svg>
+<div class="subbar"><div class="wrap">
+  <a href="#posts" data-en="Posts" data-ar="المنشورات">Posts</a>
+  <a href="#haione" data-en="HAI ONE" data-ar="HAI ONE">HAI ONE</a>
+  <span><span class="dd"><button class="lang" id="ddBtn" onclick="ddToggle(event)" data-en="☰ You Tune ▾" data-ar="☰ دوزن ▾">☰ You Tune ▾</button><div class="ddm" id="ddMenu"><div class="ddh" data-en="🧭 The idea journey" data-ar="🧭 رحلة الفكرة">🧭 The idea journey</div><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Idea" data-tar="فكرة" data-en="Idea" data-ar="فكرة">Idea</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Suggestion" data-tar="اقتراح" data-en="Suggestion" data-ar="اقتراح">Suggestion</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Imagination" data-tar="تصور" data-en="Imagination" data-ar="تصور">Imagination</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Step" data-tar="خطوة" data-en="Step" data-ar="خطوة">Step</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Word" data-tar="كلمة" data-en="Word" data-ar="كلمة">Word</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Message" data-tar="رسالة" data-en="Message" data-ar="رسالة">Message</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Vision" data-tar="رؤية" data-en="Vision" data-ar="رؤية">Vision</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Goal" data-tar="هدف" data-en="Goal" data-ar="هدف">Goal</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Event" data-tar="حدث" data-en="Event" data-ar="حدث">Event</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Communication" data-tar="تواصل" data-en="Communication" data-ar="تواصل">Communication</a><div class="ddh" data-en="🎨 Creative works" data-ar="🎨 أعمال إبداعية">🎨 Creative works</div><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Website" data-tar="موقع" data-en="Website" data-ar="موقع">Website</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="App" data-tar="تطبيق" data-en="App" data-ar="تطبيق">App</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Song" data-tar="أغنية" data-en="Song" data-ar="أغنية">Song</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Melody" data-tar="لحن" data-en="Melody" data-ar="لحن">Melody</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Image" data-tar="صورة" data-en="Image" data-ar="صورة">Image</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Video" data-tar="فيديو" data-en="Video" data-ar="فيديو">Video</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Drama" data-tar="دراما" data-en="Drama" data-ar="دراما">Drama</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Series" data-tar="مسلسل" data-en="Series" data-ar="مسلسل">Series</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Film" data-tar="فيلم" data-en="Film" data-ar="فيلم">Film</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Cartoon" data-tar="كرتون" data-en="Cartoon" data-ar="كرتون">Cartoon</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Book" data-tar="كتاب" data-en="Book" data-ar="كتاب">Book</a><div class="ddsep"></div><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="General chat" data-tar="دردشة عامة" data-en="💬 General chat" data-ar="💬 دردشة عامة">💬 General chat</a><div class="ddsep"></div><a href="#services" onclick="ddClose()" data-en="🎵 Our services" data-ar="🎵 خدماتنا">🎵 Our services</a><a href="#posts" onclick="ddClose()" data-en="📰 Latest posts" data-ar="📰 آخر المنشورات">📰 Latest posts</a></div></span> <button class="lang" onclick="openDonate()" data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</button> <button class="lang" id="memBtn" onclick="memClick()" data-en="👤 Members" data-ar="👤 الأعضاء">👤 Members</button> </span>
+</div></div>
+
+<header><div class="wrap">
+  <h1 data-en="TuNe your <span>world</span>" data-ar="<b class=&quot;mir&quot; aria-label=&quot;دوزن&quot;>دوزن</b> <span>عالمك</span>">TuNe your <span>world</span></h1>
+</div></header>
+
+<section id="clouds"><div class="wrap"><div class="clds">
+  <button class="cld" onclick="location.hash='services'"><b data-en="What we offer" data-ar="ماذا نقدم">What we offer</b><span data-en="Songs, melodies and videos<br>websites, apps, books and films" data-ar="أغانٍ وألحان وفيديوهات<br>مواقع وتطبيقات وكتب وأفلام">Songs, melodies and videos<br>websites, apps, books and films</span></button>
+  <button class="cld" onclick="location.hash='message'"><b data-en="Our message, vision and goals" data-ar="رسالتنا، رؤيتنا، أهدافنا">Our message, vision and goals</b><span data-en="Every person has their own awareness<br>build your own program, your way" data-ar="لكل إنسان إدراكه الخاص<br>ابنِ برنامجك بنفسك وعلى طريقتك">Every person has their own awareness<br>build your own program, your way</span></button>
+  <button class="cld" onclick="openAuth('signup')"><b data-en="Let's tune" data-ar="يلا دوزن">Let's tune</b><span data-en="Free brainstorming, no subscription<br>you are the leader" data-ar="عصف ذهني مجاني، بدون اشتراك<br>أنت القائد">Free brainstorming, no subscription<br>you are the leader</span></button>
+  <button class="cld sm" onclick="openDonate()"><b data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</b></button>
+</div></div></section>
+
+<section id="about"><div class="wrap four">
+  <div class="cl c1"><h2 data-en="About You Tune Group" data-ar="حول مجموعة دوزانك">About You Tune Group</h2></div>
+  <div class="cl c2">
+  <p class="sub" style="font-size:30px;font-weight:800;color:var(--txt);margin-bottom:6px" data-en="You are the leader" data-ar="أنت القائد">You are the leader</p>
+  <p class="sub" style="font-size:22px;font-weight:700;color:var(--txt)" data-en="We all need tuning and continuous fine-tuning." data-ar="نحن جميعاً بحاجة إلى دوزان وإعادة ضبط مستمر.">We all need tuning and continuous fine-tuning.</p>
+  </div>
+  <div class="cl c3">
+  <p class="sub" data-en="Through brainstorming, you can tune and fine-tune whatever comes to your mind in this life, and build a program that fits your essence and personality." data-ar="من خلال العصف الذهني ستتمكن من دوزان وإعادة ضبط كل ما يخطر ببالك في هذه الحياة، وبناء برنامج يناسب جوهرك وشخصيتك.">Through brainstorming, you can tune and fine-tune whatever comes to your mind in this life, and build a program that fits your essence and personality.</p>
+  </div>
+  <div class="cl c4">
+  <div class="vals">
+    <span data-en="Certainty" data-ar="اليقين">Certainty</span>
+    <span data-en="Acceptance" data-ar="القبول">Acceptance</span>
+    <span data-en="Honesty" data-ar="المصداقية">Honesty</span>
+    <span data-en="Calm" data-ar="الهدوء">Calm</span>
+    <span data-en="Happiness" data-ar="السعادة">Happiness</span>
+  </div>
+  <div style="text-align:center;margin-top:28px"><button class="btn p" onclick="openAuth('signup')" data-en="Tune for free" data-ar="دوزن مجاناً">Tune for free</button></div>
+  </div>
+</div></section>
+
+<section id="brainstorm" style="padding-top:40px"><div class="wrap">
+  <div class="card" style="max-width:720px;margin:auto"><div class="ic">💡</div><h3 data-en="Build your own success plan through brainstorming" data-ar="اصنع برنامج نجاحك بنفسك من خلال العصف الذهني">Build your own success plan through brainstorming</h3><p data-en="Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business." data-ar="جلسات عصف ذهني إبداعية لإيجاد حلول جديدة وعملية لأي مشكلة، شخصية أو لمشروعك.">Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business.</p><p id="bsTopic" class="bstopic" style="display:none"></p><div id="memLock" class="lockbox"><p data-en="🔒 Members only. Register for free and unlock brainstorming sessions with no fees at all." data-ar="🔒 للأعضاء فقط. سجّل مجاناً وادخل جلسات العصف الذهني بدون أي رسوم.">🔒 Members only. Register for free and unlock brainstorming sessions with no fees at all.</p><button class="btn p mbtn" onclick="openAuth('signup')" data-en="Register" data-ar="سجّل الآن">Register</button><button class="btn s mbtn" onclick="openAuth('login')" data-en="Log in" data-ar="دخول">Log in</button></div><div id="memPending" class="lockbox" style="display:none"><p data-en="⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon." data-ar="⏳ شكراً لتسجيلك! عضويتك بانتظار الموافقة، وسنتواصل معك على واتساب قريباً.">⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon.</p><p id="memMinor" style="display:none" data-en="Because you are under 18, please send your parent or guardian's written consent on WhatsApp or to info@youtunegroup.space, and we will activate your membership." data-ar="لأن عمرك أقل من 18، يرجى إرسال الموافقة الخطية من ولي أمرك عبر واتساب أو إلى info@youtunegroup.space، وسنفعّل عضويتك بعدها.">Because you are under 18, please send your parent or guardian's written consent on WhatsApp or to info@youtunegroup.space, and we will activate your membership.</p></div><div id="memOnly" style="display:none"><ul class="opts"><li><a href="https://wa.me/962776536414?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20HAI%20ONE%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%3A%20%D8%B9%D8%B5%D9%81%20%D8%B0%D9%87%D9%86%D9%8A%20%D9%85%D8%B9%20HAI%20ONE%20/%20Hi%2C%20I%27d%20like%20to%20book%3A%20Brainstorm%20with%20HAI%20ONE" id="waHai" target="_blank" data-en="💬 Brainstorm with HAI ONE" data-ar="💬 عصف ذهني مع HAI ONE">💬 Brainstorm with HAI ONE</a></li><li><a href="#brainstorm" data-chat="room" data-en="💬 Brainstorm with several members" data-ar="💬 عصف ذهني مع عدة أعضاء">💬 Brainstorm with several members</a></li><li><a href="#brainstorm" data-chat="ai" data-en="💬 Brainstorm with AI" data-ar="💬 عصف ذهني مع الذكاء الاصطناعي">💬 Brainstorm with AI</a></li><li><a href="#brainstorm" data-chat="mix" data-en="💬 Brainstorm with a human + AI" data-ar="💬 عصف ذهني مع إنسان + ذكاء اصطناعي">💬 Brainstorm with a human + AI</a></li></ul><p class="optnote" data-en="Pick a topic from the You Tune menu, then choose the session type." data-ar="اختر موضوعك من قائمة دوزن، ثم اختر نوع الجلسة.">Pick a topic from the You Tune menu, then choose the session type.</p></div></div>
+</div></section>
+
+
+
+<section id="message"><div class="wrap">
+  <div class="grid mvg">
+    <div class="card"><div class="ic">💌</div><h3 data-en="Our message" data-ar="رسالتنا">Our message</h3><p data-en="We believe every person has their own awareness, and what works for others may not work for them, however simple it seems. So we help each member build their own programs that fit their spirit, essence and personality, to reach their goals in every area of life without resistance or forced change, but through growth." data-ar="نؤمن بأن لكل إنسان إدراكه الخاص، وأن ما ينطبق على غيره قد لا ينطبق عليه مهما بدا الأمر سهلاً. لذلك نسعى لأن يُنشئ كل عضو برامجه الخاصة التي تناسب روحه وجوهره وشخصيته، ليصل إلى أهدافه في كافة مناحي الحياة دون مقاومة أو تغيير، بل بالتطوير.">We believe every person has their own awareness, and what works for others may not work for them, however simple it seems. So we help each member build their own programs that fit their spirit, essence and personality, to reach their goals in every area of life without resistance or forced change, but through growth.</p></div>
+    <div class="card"><div class="ic">🎯</div><h3 data-en="Our goals" data-ar="أهدافنا">Our goals</h3><ul class="mvl"><li data-en="Help each member discover their own awareness and understand themselves deeply." data-ar="أن يكتشف كل عضو إدراكه الخاص ويفهم نفسه بعمق.">Help each member discover their own awareness and understand themselves deeply.</li><li data-en="Help each member build their own programs through free brainstorming sessions." data-ar="أن يبني كل عضو برامجه بنفسه، من خلال جلسات عصف ذهني مجانية.">Help each member build their own programs through free brainstorming sessions.</li><li data-en="Learn the basics of tuning together, from the inside out, and from the person to the new world." data-ar="أن نتعلم معاً أساسيات التوليف، من الداخل إلى الخارج، ومن الإنسان إلى العالم الجديد.">Learn the basics of tuning together, from the inside out, and from the person to the new world.</li><li data-en="Bring in specialists from every field to help members reach their goals." data-ar="استقطاب أصحاب الاختصاص في كل مجال لمساعدة الأعضاء في الوصول إلى أهدافهم.">Bring in specialists from every field to help members reach their goals.</li><li data-en="Reach our goals through growth, not resistance or forced change." data-ar="أن نصل إلى أهدافنا بالتطوير، لا بالمقاومة ولا بالتغيير القسري.">Reach our goals through growth, not resistance or forced change.</li></ul></div>
+    <div class="card"><div class="ic">🌟</div><h3 data-en="Our vision" data-ar="رؤيتنا">Our vision</h3><p data-en="That every person becomes able to tune themselves from within and with everything around them, living in harmony with their spirit and essence, and reaching what they want with ease and peace." data-ar="أن يصبح كل إنسان قادراً على توليف ذاته من الداخل ومع ما حوله، فيعيش متناغماً مع روحه وجوهره، ويصل إلى ما يريد بسهولة وسلام.">That every person becomes able to tune themselves from within and with everything around them, living in harmony with their spirit and essence, and reaching what they want with ease and peace.</p></div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2 data-en="What we offer" data-ar="ماذا نقدم">What we offer</h2>
+  <p class="sub" data-en="What matters to us is creativity, and creating original work that feels like you and no one else. Cost is the last thing we think about, and we always stand by talented people and support them." data-ar="ما يهمّنا هو الإبداع، والخروج بعمل أصيل يشبهك ولا يشبه غيرك. أما التكلفة فهي آخر ما نفكر فيه، ونقف دائماً إلى جانب الموهوبين وندعمهم.">What matters to us is creativity, and creating original work that feels like you and no one else. Cost is the last thing we think about, and we always stand by talented people and support them.</p>
+  <div class="grid">
+    <div class="card" id="svc-brainstorm" style="scroll-margin-top:80px;border-color:var(--a)"><div class="ic">💡</div><h3 data-en="Brainstorm to Solve Any Problem" data-ar="عصف ذهني لحل أي مشكلة">Brainstorm to Solve Any Problem</h3><p data-en="Creative brainstorming sessions for any problem, personal or business. Free for members." data-ar="جلسات عصف ذهني إبداعية لأي مشكلة، شخصية أو لمشروعك. مجاناً للأعضاء.">Creative brainstorming sessions for any problem, personal or business. Free for members.</p><a href="#brainstorm" class="btn s" data-en="Start brainstorming" data-ar="ابدأ العصف الذهني">Start brainstorming</a></div>
+    <div class="card" id="svc-songs" style="scroll-margin-top:80px"><div class="ic">🎵</div><h3 data-en="The song" data-ar="الأغنية">The song</h3><ul class="mvl"><li data-en="Lyrics writing" data-ar="كتابة الكلمات">Lyrics writing</li><li data-en="Melodies" data-ar="الألحان">Melodies</li><li data-en="Music videos in two styles: a virtual character for the singer, or the singer's real self" data-ar="فيديو موسيقي باتجاهين: شخصية افتراضية للمطرب، أو شخصيته الحقيقية">Music videos in two styles: a virtual character for the singer, or the singer's real self</li></ul></div>
+    <div class="card" id="svc-videos" style="scroll-margin-top:80px"><div class="ic">🎬</div><h3 data-en="Video" data-ar="الفيديو">Video</h3><ul class="mvl"><li data-en="Short videos for children" data-ar="فيديوهات قصيرة للأطفال">Short videos for children</li><li data-en="Ad videos" data-ar="فيديوهات إعلانية">Ad videos</li><li data-en="Short series" data-ar="مسلسلات قصيرة">Short series</li><li data-en="Short films" data-ar="أفلام قصيرة">Short films</li></ul></div>
+    <div class="card" id="svc-art" style="scroll-margin-top:80px"><div class="ic">💻</div><h3 data-en="Digital" data-ar="الرقمي">Digital</h3><ul class="mvl"><li data-en="Building websites" data-ar="بناء مواقع إلكترونية">Building websites</li><li data-en="Building apps" data-ar="بناء تطبيقات">Building apps</li><li data-en="Writing short e-books" data-ar="تأليف كتب إلكترونية قصيرة">Writing short e-books</li></ul></div>
+  </div>
+  <p class="sub offn" data-en="Every work has its own price, agreed in advance, and payment is made only on delivery." data-ar="لكل عمل سعره الخاص، نتفق عليه مسبقاً، والدفع عند التسليم فقط.">Every work has its own price, agreed in advance, and payment is made only on delivery.</p>
+</div>
+</section>
+
+<section id="posts"><div class="wrap">
+  <h2 data-en="Latest posts" data-ar="آخر المنشورات">Latest posts</h2>
+  <p class="sub" data-en="New songs, videos and art from HAI ONE." data-ar="أغاني وفيديوهات وصور جديدة من HAI ONE.">New songs, videos and art from HAI ONE.</p>
+  <div class="pgrid" id="postList"><p class="sub" data-en="No posts yet." data-ar="ما في منشورات بعد.">No posts yet.</p></div>
+</div></section>
+<section id="haione"><div class="wrap founder">
+  <video class="avatar hv" src="0-hai-one.mp4" autoplay muted loop playsinline aria-label="HAI ONE"></video>
+  <div>
+    <h2 style="text-align:inherit" data-en="Meet HAI ONE" data-ar="تعرّف على HAI ONE">Meet HAI ONE</h2>
+    <p data-en="HAI ONE (HI + AI) is the person behind You Tune Group: lyricist, singer and AI music producer from Amman, Jordan, who manages every project himself." data-ar="HAI ONE (إنسان + ذكاء اصطناعي) هو الشخص خلف مجموعة دوزانك: كاتب أغاني ومغني ومنتج موسيقى بالذكاء الاصطناعي من عمّان، الأردن، ويدير كل مشروع بنفسه.">HAI ONE (HI + AI) is the person behind You Tune Group: lyricist, singer and AI music producer from Amman, Jordan, who manages every project himself.</p>
+    <blockquote data-en="&quot;An artist since 1966, the year I was born. I write what I believe, tell the story as it is, and choose the melody that shapes the place and the time.&quot;" data-ar="&quot;فنان منذ عام 1966 تاريخ ولادتي، أكتب ما أصدقه، أروي القصة كما هي، أختار اللحن الذي يشكّل المكان والزمان.&quot;">"An artist since 1966, the year I was born. I write what I believe, tell the story as it is, and choose the melody that shapes the place and the time."</blockquote>
+    <a href="https://instagram.com/hai_one1" target="_blank" class="btn s">Instagram @hai_one1</a>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="contact">
+  <h2 data-en="Let's tune your idea" data-ar="يلا ندوزن فكرتك">Let's tune your idea</h2>
+  <p class="sub" data-en="Tell us your idea on WhatsApp and we'll reply with how we can bring it to life." data-ar="احكيلنا فكرتك على واتساب ومنرد عليك بكيف ممكن نحييها.">Tell us your idea on WhatsApp and we'll reply with how we can bring it to life.</p>
+  <a href="https://wa.me/962776536414" class="btn p" data-en="WhatsApp us" data-ar="راسلنا على واتساب">WhatsApp us</a>
+  <a href="mailto:info@youtunegroup.space" class="btn s mail" dir="ltr">✉️ info@youtunegroup.space</a>
+</div></div></section>
+
+<footer>© 2026 You Tune Group · مجموعة دوزانك · <span data-en="Managed by HAI ONE · Amman, Jordan" data-ar="بإدارة HAI ONE · عمّان، الأردن">Managed by HAI ONE · Amman, Jordan</span> · <a class="flink" onclick="openTerms()" data-en="Terms &amp; Privacy" data-ar="الشروط والخصوصية">Terms &amp; Privacy</a> · <a class="flink mycol" href="https://myco.com/invite/OSongRxwYh" target="_blank" rel="noopener"><svg class="mycoic" viewBox="0 0 100 100" width="34" height="34" aria-label="MyCo"><circle cx="50" cy="50" r="50" fill="#fff"/><polygon points="50.0,14.0 61.2,38.6 88.0,41.6 68.1,59.9 73.5,86.4 50.0,73.0 26.5,86.4 31.9,59.9 12.0,41.6 38.8,38.6" fill="#1c2328" stroke="#1c2328" stroke-width="13" stroke-linejoin="round"/><ellipse cx="43" cy="55" rx="3.6" ry="5.5" fill="#fff"/><ellipse cx="57" cy="55" rx="3.6" ry="5.5" fill="#fff"/></svg><span data-en="Meet MyCo" data-ar="تعرّف على MyCo">Meet MyCo</span></a></footer>
+
+<a href="https://wa.me/962776536414" class="wa" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></a>
+
+<div class="modal" id="donateModal" style="z-index:30"><div class="mbox"><button class="x" onclick="closeDonate()">×</button><h3 data-en="💛 Support You Tune Group" data-ar="💛 ادعم مجموعة دوزانك">💛 Support You Tune Group</h3><p style="font-size:14px;color:var(--mut)" data-en="So everyone can benefit, brainstorming sessions have no fees, and we rely only on your donations. Special requests like song lyrics or melodies have their own prices." data-ar="حتى يستفيد الجميع، جلسات العصف الذهني بدون أي رسوم، ونكتفي بتبرعاتكم. أما الطلبات الخاصة مثل كلمات الأغاني والألحان فلها أسعارها.">So everyone can benefit, brainstorming sessions have no fees, and we rely only on your donations. Special requests like song lyrics or melodies have their own prices.</p><div class="dn"><b data-en="CliQ (inside Jordan)" data-ar="كليك CliQ (داخل الأردن)">CliQ (inside Jordan)</b><div class="v"><code id="dnCliq">HAIONE</code><button class="btn mbtn" onclick="copyTxt('dnCliq',this)" data-en="Copy" data-ar="نسخ">Copy</button></div></div><div class="dn"><b data-en="Bank transfer, IBAN (Cairo Amman Bank)" data-ar="حوالة بنكية، آيبان (بنك القاهرة عمان)">Bank transfer, IBAN (Cairo Amman Bank)</b><div class="v"><code id="dnIban">JO30CAAB1230000000090012473148</code><button class="btn mbtn" onclick="copyTxt('dnIban',this)" data-en="Copy" data-ar="نسخ">Copy</button></div><div style="font-size:13px;color:var(--mut);margin-top:6px"><span data-en="Account holder:" data-ar="صاحب الحساب:">Account holder:</span> <span dir="ltr">Habib Naser Tawfiq Alsaid</span></div></div><div class="dn"><b data-en="PayPal (outside Jordan)" data-ar="PayPal (من خارج الأردن)">PayPal (outside Jordan)</b><div class="v"><code id="dnPp">habeebalsaid1966@gmail.com</code><button class="btn mbtn" onclick="copyTxt('dnPp',this)" data-en="Copy" data-ar="نسخ">Copy</button></div></div><p style="font-size:14px;text-align:center;margin-top:8px" data-en="Thank you from the heart 🎵" data-ar="شكراً من القلب 🎵">Thank you from the heart 🎵</p></div></div>
+<div class="modal" id="chatModal"><div class="mbox cbox"><button class="x" onclick="closeChat()">×</button><h3 data-en="💬 Members brainstorm room" data-ar="💬 غرفة العصف الذهني للأعضاء">💬 Members brainstorm room</h3><div class="bsfree"><span data-en="Free brainstorming. We rely on your donations to keep going." data-ar="عصف ذهني مجاني، ونعتمد على تبرعاتكم من أجل الاستمرار.">Free brainstorming. We rely on your donations to keep going.</span> <button class="btn mbtn" onclick="openDonate()" data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</button></div><div class="clog" id="clog"></div><div class="crow"><input id="cin" maxlength="1000" data-ph-en="Write your idea..." placeholder="Write your idea..."><button class="btn p mbtn" onclick="sendChat()" data-en="Send" data-ar="إرسال">Send</button><button class="btn mbtn" id="askAiBtn" style="display:none" onclick="askAiRoom()" data-en="🤖 Ask AI" data-ar="🤖 اسأل الذكاء">🤖 Ask AI</button></div><div class="msg" id="cmsg"></div></div></div>
+<div class="modal" id="aiModal"><div class="mbox cbox"><button class="x" onclick="closeAi()">×</button><h3 data-en="🤖 Brainstorm with HAI ONE AI" data-ar="🤖 عصف ذهني مع ذكاء HAI ONE">🤖 Brainstorm with HAI ONE AI</h3><div class="bsfree"><span data-en="Free brainstorming. We rely on your donations to keep going." data-ar="عصف ذهني مجاني، ونعتمد على تبرعاتكم من أجل الاستمرار.">Free brainstorming. We rely on your donations to keep going.</span> <button class="btn mbtn" onclick="openDonate()" data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</button></div><div class="clog" id="alog"></div><div class="crow"><input id="ain" maxlength="1500" placeholder="Describe your problem or idea..."><button class="btn p mbtn" id="aiSend" onclick="sendAi()" data-en="Send" data-ar="إرسال">Send</button></div><div class="msg" id="amsg"></div></div></div>
+<div class="modal" id="termsModal" style="z-index:40"><div class="mbox tbox"><button class="x" onclick="closeTerms()">×</button><h3 data-en="Terms of Use and Privacy Policy, You Tune Group" data-ar="شروط الاستخدام وسياسة الخصوصية، مجموعة دوزانك (You Tune Group)">Terms of Use and Privacy Policy, You Tune Group</h3><div class="tbody" data-en="&lt;p class=&quot;tupd&quot;&gt;Last updated: December 17, 2026&lt;/p&gt;&lt;p&gt;By registering on this site, you agree to these Terms of Use and Privacy Policy.&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Your data is safe:&lt;/b&gt; All your data is kept safe. It is used only with your personal consent, and we never sell it to anyone.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Who we are:&lt;/b&gt; You Tune Group is a creative community in Amman, fully owned by Habib Naser Tawfiq Alsaid and run under the name HAI ONE. We offer free brainstorming sessions and paid creative services.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Membership:&lt;/b&gt; Free for everyone, men and women, aged 18 and over. Under 18 requires written consent from a parent or guardian. You are responsible for your details being correct and for keeping your password private.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Data we collect:&lt;/b&gt; Your name, WhatsApp number, email, the time you registered and accepted these terms, your messages in the AI room, basic technical information, and local storage in your browser to keep you logged in.&lt;/li&gt;&lt;li&gt;&lt;b&gt;How we use it:&lt;/b&gt; With your consent at sign-up: to create and activate your account, to contact you on WhatsApp or email, to run the AI room, and to protect the site.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Sharing:&lt;/b&gt; We use Google services (Firebase) to store data and run the AI room. We do not share your data with anyone else unless the law requires it.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Ideas and rights:&lt;/b&gt; Your ideas belong to you, and no one may use another member&#x27;s idea without permission. The lyrics, melodies and videos we publish on the site belong to us and are not for sale, and may not be copied or used without our written permission.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Artificial intelligence:&lt;/b&gt; Its answers are suggestions to help you, not professional advice.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Conduct:&lt;/b&gt; Respect is the foundation of the group. Hate speech in all its forms is forbidden, and so is posting any pornographic or indecent content. We respect different opinions and points of view, and we talk calmly and without insults. We may suspend or cancel any membership that breaks these rules.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Donations and services:&lt;/b&gt; Donations are voluntary and non-refundable. A member can join a free brainstorming session to request a paid service, such as lyrics, a melody, a video or any other work. We discuss it together until we reach a result you are happy with, and you pay only on delivery, at a price agreed before we start.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Retention and security:&lt;/b&gt; We keep your data for as long as your membership is active. The site is protected with HTTPS, and only the admin can access the data.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Your rights:&lt;/b&gt; You can ask for a copy of your data, or for it to be corrected or deleted, at info@youtunegroup.space.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Changes:&lt;/b&gt; When we change these terms, we update the &quot;Last updated&quot; date and let members know.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Law:&lt;/b&gt; These terms are governed by the laws of the Hashemite Kingdom of Jordan.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Contact:&lt;/b&gt; info@youtunegroup.space&lt;/li&gt;&lt;/ol&gt;" data-ar="&lt;p class=&quot;tupd&quot;&gt;آخر تحديث: 17 ديسمبر 2026&lt;/p&gt;&lt;p&gt;من خلال تسجيلك في هذا الموقع فأنت توافق على سياسة الاستخدام والخصوصية.&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;بياناتك محفوظة:&lt;/b&gt; جميع بياناتك محفوظة، ولا يتم استخدامها إلا بموافقتك شخصياً، ولا نبيعها لأي جهة.&lt;/li&gt;&lt;li&gt;&lt;b&gt;من نحن:&lt;/b&gt; مجموعة دوزانك مجتمع إبداعي في عمّان، مملوك بالكامل لـ حبيب ناصر توفيق السعيد، ويديرها تحت مسمى HAI ONE. نقدّم جلسات عصف ذهني مجانية وخدمات إبداعية مدفوعة.&lt;/li&gt;&lt;li&gt;&lt;b&gt;العضوية:&lt;/b&gt; مجانية لكلا الجنسين ولمن تجاوز 18 من عمره، وما دون ذلك بموافقة خطية من ولي أمره. وأنت مسؤول عن صحة بياناتك وعن سرية كلمة السر.&lt;/li&gt;&lt;li&gt;&lt;b&gt;البيانات التي نجمعها:&lt;/b&gt; الاسم، ورقم الواتساب، والإيميل، ووقت التسجيل والموافقة على الشروط، ورسائلك في غرفة الذكاء الاصطناعي، ومعلومات تقنية بسيطة، وتخزين محلي في متصفحك حتى تبقى مسجلاً.&lt;/li&gt;&lt;li&gt;&lt;b&gt;كيف نستخدمها:&lt;/b&gt; بموافقتك عند التسجيل: لإنشاء حسابك وتفعيله، وللتواصل معك عبر واتساب أو الإيميل، ولتشغيل غرفة الذكاء الاصطناعي، ولحماية الموقع.&lt;/li&gt;&lt;li&gt;&lt;b&gt;المشاركة:&lt;/b&gt; نستخدم خدمات Google (Firebase) لحفظ البيانات ولتشغيل غرفة الذكاء الاصطناعي، ولا نشارك بياناتك مع أي جهة أخرى إلا إذا طلب القانون ذلك.&lt;/li&gt;&lt;li&gt;&lt;b&gt;الأفكار والحقوق:&lt;/b&gt; أفكارك ملك لك، ولا يحق لأحد أن يستخدم فكرة غيره دون إذنه. أما الكلمات والألحان والفيديوهات التي ننشرها على الموقع فهي ملك لنا وليست للبيع، ولا يجوز نسخها أو استخدامها دون إذن خطي منا.&lt;/li&gt;&lt;li&gt;&lt;b&gt;الذكاء الاصطناعي:&lt;/b&gt; إجاباته اقتراحات للمساعدة، وليست استشارة مهنية.&lt;/li&gt;&lt;li&gt;&lt;b&gt;السلوك:&lt;/b&gt; الاحترام أساس المجموعة. يُمنع خطاب الكراهية بكل أشكاله، ويُمنع نشر أي محتوى إباحي أو خادش للحياء. ونحترم اختلاف الآراء ووجهات النظر، ونتحاور بهدوء ومن دون إساءة. ويحق لنا إيقاف أو إلغاء أي عضوية تخالف ذلك.&lt;/li&gt;&lt;li&gt;&lt;b&gt;التبرعات والخدمات:&lt;/b&gt; التبرعات طوعية وغير مستردة. ويمكن للعضو أن يشارك في جلسة عصف ذهني مجانية لطلب خدمة مدفوعة، مثل كتابة الكلمات أو اللحن أو الفيديو أو أي عمل آخر، فنتناقش معاً حتى نصل إلى النتيجة المرضية، ويكون الدفع عند التسليم فقط، بسعر نتفق عليه قبل البدء.&lt;/li&gt;&lt;li&gt;&lt;b&gt;الحفظ والأمان:&lt;/b&gt; نحتفظ ببياناتك ما دامت عضويتك قائمة، والموقع محمي بـ HTTPS، والوصول إلى البيانات للإدارة فقط.&lt;/li&gt;&lt;li&gt;&lt;b&gt;حقوقك:&lt;/b&gt; يمكنك أن تطلب نسخة من بياناتك أو تصحيحها أو حذفها عبر info@youtunegroup.space.&lt;/li&gt;&lt;li&gt;&lt;b&gt;التعديلات:&lt;/b&gt; عند تعديل الشروط نحدّث تاريخ «آخر تحديث» ونُبلغ الأعضاء.&lt;/li&gt;&lt;li&gt;&lt;b&gt;القانون:&lt;/b&gt; تخضع هذه الشروط لقوانين المملكة الأردنية الهاشمية.&lt;/li&gt;&lt;li&gt;&lt;b&gt;التواصل:&lt;/b&gt; info@youtunegroup.space&lt;/li&gt;&lt;/ol&gt;"><p class="tupd">Last updated: December 17, 2026</p><p>By registering on this site, you agree to these Terms of Use and Privacy Policy.</p><ol><li><b>Your data is safe:</b> All your data is kept safe. It is used only with your personal consent, and we never sell it to anyone.</li><li><b>Who we are:</b> You Tune Group is a creative community in Amman, fully owned by Habib Naser Tawfiq Alsaid and run under the name HAI ONE. We offer free brainstorming sessions and paid creative services.</li><li><b>Membership:</b> Free for everyone, men and women, aged 18 and over. Under 18 requires written consent from a parent or guardian. You are responsible for your details being correct and for keeping your password private.</li><li><b>Data we collect:</b> Your name, WhatsApp number, email, the time you registered and accepted these terms, your messages in the AI room, basic technical information, and local storage in your browser to keep you logged in.</li><li><b>How we use it:</b> With your consent at sign-up: to create and activate your account, to contact you on WhatsApp or email, to run the AI room, and to protect the site.</li><li><b>Sharing:</b> We use Google services (Firebase) to store data and run the AI room. We do not share your data with anyone else unless the law requires it.</li><li><b>Ideas and rights:</b> Your ideas belong to you, and no one may use another member's idea without permission. The lyrics, melodies and videos we publish on the site belong to us and are not for sale, and may not be copied or used without our written permission.</li><li><b>Artificial intelligence:</b> Its answers are suggestions to help you, not professional advice.</li><li><b>Conduct:</b> Respect is the foundation of the group. Hate speech in all its forms is forbidden, and so is posting any pornographic or indecent content. We respect different opinions and points of view, and we talk calmly and without insults. We may suspend or cancel any membership that breaks these rules.</li><li><b>Donations and services:</b> Donations are voluntary and non-refundable. A member can join a free brainstorming session to request a paid service, such as lyrics, a melody, a video or any other work. We discuss it together until we reach a result you are happy with, and you pay only on delivery, at a price agreed before we start.</li><li><b>Retention and security:</b> We keep your data for as long as your membership is active. The site is protected with HTTPS, and only the admin can access the data.</li><li><b>Your rights:</b> You can ask for a copy of your data, or for it to be corrected or deleted, at info@youtunegroup.space.</li><li><b>Changes:</b> When we change these terms, we update the "Last updated" date and let members know.</li><li><b>Law:</b> These terms are governed by the laws of the Hashemite Kingdom of Jordan.</li><li><b>Contact:</b> info@youtunegroup.space</li></ol></div><button class="btn p mbtn" onclick="closeTerms()" data-en="Close" data-ar="إغلاق">Close</button></div></div>
+<div class="modal" id="authModal"><div class="mbox">
+  <button class="x" onclick="closeAuth()">×</button>
+  <h3 id="aTitle" data-en="Become a member" data-ar="كن عضواً معنا">Become a member</h3>
+  <button class="gbtn" onclick="googleGo()"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-en="Continue with Google" data-ar="المتابعة بحساب جوجل">Continue with Google</span></button>
+  <div class="or" data-en="or with email" data-ar="أو عن طريق الإيميل">or with email</div>
+  <div id="suFields">
+    <input id="aName" data-ph-en="Full name" data-ph-ar="الاسم الكامل" placeholder="Full name">
+    <input id="aWa" type="tel" data-ph-en="WhatsApp number (e.g. +9627...)" data-ph-ar="رقم الواتساب (مثلاً ‎+9627...)" placeholder="WhatsApp number (e.g. +9627...)">
+  </div>
+  <input id="aEmail" type="email" data-ph-en="Email" data-ph-ar="الإيميل" placeholder="Email">
+  <input id="aPass" type="password" data-ph-en="Password (6+ characters)" data-ph-ar="كلمة السر (6 أحرف أو أكثر)" placeholder="Password (6+ characters)">
+  <div id="suTerms"><label class="chk"><input type="checkbox" id="aTerms"><span data-en="I have read and agree to the &lt;a onclick=&quot;event.preventDefault();openTerms()&quot;&gt;Terms and Privacy Policy&lt;/a&gt;" data-ar="قرأت وأوافق على &lt;a onclick=&quot;event.preventDefault();openTerms()&quot;&gt;الشروط وسياسة الخصوصية&lt;/a&gt;">I have read and agree to the <a onclick="event.preventDefault();openTerms()">Terms and Privacy Policy</a></span></label><label class="chk"><input type="checkbox" id="aMinor"><span data-en="I am under 18 and have written consent from my parent or guardian" data-ar="عمري أقل من 18 ولدي موافقة خطية من ولي أمري">I am under 18 and have written consent from my parent or guardian</span></label></div>
+  <button class="btn p mbtn" id="aGo" onclick="authGo()" data-en="Register" data-ar="سجّل">Register</button>
+  <div class="msg" id="aMsg"></div>
+  <button class="sw" id="aSw" onclick="switchAuth()" data-en="Already a member? Log in" data-ar="أنت عضو؟ سجّل دخولك">Already a member? Log in</button>
+  <button class="sw" id="aReset" onclick="resetPass()" style="display:none" data-en="Forgot password?" data-ar="نسيت كلمة السر؟">Forgot password?</button>
+</div></div>
+
+<script>
+function openTerms(){document.getElementById('termsModal').classList.add('on')}
+function closeTerms(){document.getElementById('termsModal').classList.remove('on')}
+function openDonate(){document.getElementById('donateModal').classList.add('on')}
+function closeDonate(){document.getElementById('donateModal').classList.remove('on')}
+function copyTxt(id,b){var t=document.getElementById(id).textContent,o=b.innerHTML,ok=function(){b.innerHTML=document.documentElement.lang==='ar'?'تم ✓':'Copied ✓';setTimeout(function(){b.innerHTML=o},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb()})}else fb();function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(e){prompt('',t)}x.remove()}}
+document.getElementById('donateModal').addEventListener('click',function(e){if(e.target===this)closeDonate()});
+document.getElementById('termsModal').addEventListener('click',function(e){if(e.target===this)closeTerms()});
+
+let ar=false;
+function toggleLang(){
+  ar=!ar;
+  document.documentElement.lang=ar?'ar':'en';
+  document.body.classList.toggle('ar',ar);
+  document.body.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=ar?e.dataset.ar:e.dataset.en});
+  document.querySelectorAll('[data-ph-en]').forEach(e=>{e.placeholder=ar?e.dataset.phAr:e.dataset.phEn});
+  try{localStorage.setItem('lang',ar?'ar':'en')}catch(_){}
+}
+try{if(localStorage.getItem('lang')!=='en')toggleLang()}catch(_){toggleLang()}
+function ddToggle(e){e.stopPropagation();document.getElementById('ddMenu').classList.toggle('open')}
+function tuToggle(e){e.stopPropagation();document.getElementById('tuMenu').classList.toggle('open')}
+function tuClose(){var m=document.getElementById('tuMenu');if(m)m.classList.remove('open')}
+document.addEventListener('click',tuClose);
+function ddClose(){document.getElementById('ddMenu').classList.remove('open')}
+window.bsTopic=null;
+function setTopic(el){ddClose();window.bsTopic={en:el.dataset.ten,ar:el.dataset.tar};var p=document.getElementById('bsTopic');p.dataset.en='🎯 Your topic: '+el.dataset.ten;p.dataset.ar='🎯 موضوعك: '+el.dataset.tar;p.innerHTML=ar?p.dataset.ar:p.dataset.en;p.style.display='inline-block';var w=document.getElementById('waHai');if(w){if(!w.dataset.base)w.dataset.base=w.href;w.href=w.dataset.base+encodeURIComponent(' | الموضوع: '+el.dataset.tar+' / Topic: '+el.dataset.ten);}document.getElementById('brainstorm').scrollIntoView({behavior:'smooth'});}
+function topicLine(){var t=window.bsTopic;if(!t)return '';return ar?('بدي أدوزن: '+t.ar):('I want to tune: '+t.en);}
+document.addEventListener('click',ddClose);
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, serverTimestamp, collection, getDocs, query, orderBy, limit, onSnapshot, addDoc, limitToLast } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js";
+import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyBnjs8LzKaylJE7p7Q1AjbGFr7Kla2P3Zs",
+  authDomain: "hai-one.firebaseapp.com",
+  projectId: "hai-one",
+  storageBucket: "hai-one.firebasestorage.app",
+  messagingSenderId: "147552434723",
+  appId: "1:147552434723:web:d1fe31b7d42fa45e460f96"
+};
+const app = initializeApp(firebaseConfig);
+try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider("6LfNB0ouAAAAAOWStEb234VtR4-r6Bt5aSUV2bR8"), isTokenAutoRefreshEnabled: true }); } catch(e) { console.warn('AppCheck', e); }
+const AI_MODELS = ["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-3.8-flash"];
+const AI_SYS = "You are HAI ONE's brainstorming partner (HAI ONE = Human + AI, a creative studio in Amman: songwriting, AI music videos and reels; HAI ONE does NOT offer typing or document formatting). Help the user solve their problem or develop their idea with creative, practical options. Reply in the user's language (Arabic in a friendly Levantine tone if they write Arabic). Keep replies short: a few bullet ideas, then one question to go deeper.";
+const aiModels = {};
+let aiIdx = 0;
+function getModel(k){
+  const n = AI_MODELS[k === undefined ? aiIdx : k];
+  if (!aiModels[n]) aiModels[n] = getGenerativeModel(getAI(app, { backend: new GoogleAIBackend() }), { model: n, systemInstruction: AI_SYS });
+  return aiModels[n];
+}
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout: no reply after ' + ms/1000 + 's')), ms))]);
+async function aiGenerate(contents){
+  let last;
+  for (let k = aiIdx; k < AI_MODELS.length; k++) {
+    try { const r = await withTimeout(getModel(k).generateContent(Array.isArray(contents) ? { contents } : contents), 25000); aiIdx = k; return r.response.text(); }
+    catch (e) { console.warn('AI model', AI_MODELS[k], e); last = e; }
+  }
+  throw last;
+}
+const auth = getAuth(app);
+const db = getFirestore(app);
+let mode = 'signup', user = null;
+const $ = id => document.getElementById(id);
+const isAr = () => document.body.classList.contains('ar');
+const T = (en, a) => isAr() ? a : en;
+function setTxt(el, en, a){ el.dataset.en = en; el.dataset.ar = a; el.innerHTML = isAr() ? a : en; }
+function msg(en, a, err){ const m = $('aMsg'); m.textContent = T(en, a); m.className = 'msg' + (err ? ' err' : ''); }
+function render(){
+  setTxt($('aTitle'), mode==='signup'?'Become a member':'Member log in', mode==='signup'?'كن عضواً معنا':'دخول الأعضاء');
+  setTxt($('aGo'), mode==='signup'?'Register':'Log in', mode==='signup'?'سجّل':'دخول');
+  setTxt($('aSw'), mode==='signup'?'Already a member? Log in':'New here? Register', mode==='signup'?'أنت عضو؟ سجّل دخولك':'جديد؟ سجّل');
+  $('suFields').style.display = mode==='signup' ? '' : 'none';
+  $('suTerms').style.display = mode==='signup' ? '' : 'none';
+  $('aReset').style.display = mode==='login' ? '' : 'none';
+}
+window.openAuth = m => { mode = m; render(); msg('', ''); $('authModal').classList.add('on'); };
+window.closeAuth = () => $('authModal').classList.remove('on');
+window.switchAuth = () => { mode = mode==='signup' ? 'login' : 'signup'; render(); msg('', ''); };
+window.memClick = async () => {
+  if (user) { if (confirm(T('Log out?', 'تسجيل خروج؟'))) await signOut(auth); }
+  else openAuth('login');
+};
+window.resetPass = async () => {
+  const email = $('aEmail').value.trim();
+  if (!email) return msg('Type your email first.', 'اكتب إيميلك أول.', true);
+  try { await sendPasswordResetEmail(auth, email); msg('Reset link sent to your email.', 'بعتنا رابط تغيير كلمة السر على إيميلك.'); }
+  catch(e){ msg('Could not send the reset email.', 'ما قدرنا نبعت رابط التغيير.', true); }
+};
+function errText(e){
+  const c = e && e.code || '';
+  if (c.includes('email-already-in-use')) return ['This email is already registered. Log in instead.', 'هذا الإيميل مسجّل من قبل. ادخل بدل التسجيل.'];
+  if (c.includes('weak-password')) return ['Password must be at least 6 characters.', 'كلمة السر لازم تكون 6 أحرف أو أكثر.'];
+  if (c.includes('invalid-email')) return ['Please enter a valid email.', 'اكتب إيميل صحيح.'];
+  if (c.includes('invalid-credential') || c.includes('wrong-password') || c.includes('user-not-found')) return ['Wrong email or password.', 'الإيميل أو كلمة السر غلط.'];
+  return ['Something went wrong. Please try again.', 'صار خطأ، جرّب كمان مرة.'];
+}
+window.authGo = async () => {
+  const email = $('aEmail').value.trim(), pass = $('aPass').value;
+  try {
+    if (mode === 'signup') {
+      const name = $('aName').value.trim(), wa = $('aWa').value.trim();
+      if (!name || !wa) return msg('Please fill in your name and WhatsApp number.', 'عبّي اسمك ورقم الواتساب.', true);
+      if (!$('aTerms').checked) return msg('Please read and accept the Terms and Privacy Policy.', 'يرجى قراءة الشروط وسياسة الخصوصية والموافقة عليها.', true);
+      const minor = $('aMinor').checked;
+      msg('Registering...', 'جاري التسجيل...');
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await setDoc(doc(db, 'members', cred.user.uid), { name, email, whatsapp: wa, status: minor ? 'pending' : 'approved', minor, acceptedTermsAt: serverTimestamp(), createdAt: serverTimestamp() });
+      await refresh(cred.user);
+      msg('Registered! Welcome.', 'تم التسجيل! أهلا فيك.'); closeAuth();
+    } else {
+      msg('Logging in...', 'جاري الدخول...');
+      await signInWithEmailAndPassword(auth, email, pass);
+      closeAuth();
+    }
+  } catch (e) { const [en, a] = errText(e); msg(en, a, true); }
+};
+window.googleGo = async () => {
+  try {
+    if (mode === 'signup' && !$('aTerms').checked) return msg('Please read and accept the Terms and Privacy Policy.', 'يرجى قراءة الشروط وسياسة الخصوصية والموافقة عليها.', true);
+    msg('Opening Google...', 'جاري فتح جوجل...');
+    const cred = await signInWithPopup(auth, new GoogleAuthProvider());
+    const ref = doc(db, 'members', cred.user.uid);
+    const d = await getDoc(ref);
+    if (!d.exists()) {
+      if (mode !== 'signup' || !$('aTerms').checked) { await signOut(auth); mode = 'signup'; render(); return msg('New member? Please accept the Terms and Privacy Policy first, then continue with Google.', 'عضو جديد؟ يرجى الموافقة على الشروط وسياسة الخصوصية أولاً، ثم المتابعة مع جوجل.', true); }
+      const minor = $('aMinor').checked;
+      await setDoc(ref, { name: cred.user.displayName || '', email: cred.user.email || '', whatsapp: '', provider: 'google', status: minor ? 'pending' : 'approved', minor, acceptedTermsAt: serverTimestamp(), createdAt: serverTimestamp() });
+    }
+    await refresh(cred.user);
+    closeAuth();
+  } catch (e) {
+    if ((e.code || '').includes('popup-closed')) return msg('', '');
+    msg('Google sign-in did not work. Try again or use email.', 'ما زبط الدخول بجوجل. جرّب كمان مرة أو استخدم الإيميل.', true);
+  }
+};
+const escH = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ytId(u){ const m = String(u||'').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/); return m ? m[1] : null; }
+function safeUrl(u){ return /^https:\/\//i.test(String(u||'')) ? u : ''; }
+function mediaHtml(p){
+  if (p.image && /^data:image\//.test(p.image)) return `<img src="${p.image}" alt="" loading="lazy">`;
+  const u = safeUrl(p.url); if (!u) return '';
+  const y = ytId(u); if (y) return `<iframe src="https://www.youtube.com/embed/${y}" allowfullscreen loading="lazy"></iframe>`;
+  if (/\.(mp4|webm|mov)(\?|$)/i.test(u)) return `<video src="${escH(u)}" controls playsinline preload="metadata"></video>`;
+  if (/\.(jpe?g|png|gif|webp)(\?|$)/i.test(u)) return `<img src="${escH(u)}" alt="" loading="lazy">`;
+  return '';
+}
+async function loadPosts(){
+  try {
+    const snap = await getDocs(query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(30)));
+    if (snap.empty) return;
+    $('postList').innerHTML = snap.docs.map(d => {
+      const p = d.data(), u = safeUrl(p.url), media = mediaHtml(p);
+      const date = p.createdAt?.seconds ? new Date(p.createdAt.seconds*1000).toLocaleDateString() : '';
+      const link = (u && !media) ? `<a class="pl" href="${escH(u)}" target="_blank" rel="noopener">▶ ${escH(T('Open', 'افتح'))}</a>` : '';
+      return `<div class="post">${media}<div class="pb">${p.text ? `<div class="pt">${escH(p.text)}</div>` : ''}${link}${date ? `<div class="pd">${date}</div>` : ''}</div></div>`;
+    }).join('');
+  } catch(e) {}
+}
+loadPosts();
+let memName = '', unsub = null;
+let memStatus = null, aiChat = null;
+document.querySelectorAll('[data-chat]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const k = a.dataset.chat; if (k === 'ai') openAi(); else openChat(k === 'mix'); }));
+window.openChat = (mix) => {
+  if (!user) { openAuth('login'); return; }
+  $('chatModal').classList.add('on');
+  $('askAiBtn').style.display = mix ? '' : 'none';
+  $('cin').placeholder = T('Write your idea...', 'اكتب فكرتك...');
+  if (window.bsTopic && !$('cin').value) $('cin').value = topicLine() + ' ';
+  if (unsub) return;
+  const q = query(collection(db, 'rooms', 'brainstorm', 'messages'), orderBy('createdAt'), limitToLast(100));
+  unsub = onSnapshot(q, snap => {
+    $('clog').innerHTML = snap.docs.map(d => { const m = d.data();
+      return `<div class="cm${m.uid === user?.uid ? ' me' : ''}"><b>${escH(m.name || T('Member', 'عضو'))}</b>${escH(m.text)}</div>`; }).join('') || `<div class="sub">${escH(T('No messages yet. Start the first idea!', 'ما في رسائل لسا. ابدأ أول فكرة!'))}</div>`;
+    $('clog').scrollTop = $('clog').scrollHeight;
+  }, () => { $('cmsg').className = 'msg err'; $('cmsg').textContent = T('The room is for approved members only.', 'الغرفة للأعضاء المقبولين فقط.'); });
+};
+window.closeChat = () => $('chatModal').classList.remove('on');
+window.sendChat = async () => {
+  const t = $('cin').value.trim(); if (!t || !user) return;
+  try { await addDoc(collection(db, 'rooms', 'brainstorm', 'messages'), { text: t, name: memName || user.displayName || (user.email || '').split('@')[0], uid: user.uid, createdAt: serverTimestamp() }); $('cin').value = ''; $('cmsg').textContent = ''; }
+  catch (e) { $('cmsg').className = 'msg err'; $('cmsg').textContent = T('Could not send. Try again.', 'ما انبعتت، جرّب كمان مرة.'); }
+};
+$('cin').addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
+const aiErr = (el, e) => { console.warn('AI', e); el.className = 'msg err'; el.textContent = T('The AI could not answer right now. Try again in a minute.', 'الذكاء ما قدر يرد هلأ، جرّب بعد دقيقة.') + ' [' + String((e && (e.code || e.message)) || e).slice(0,300) + ']'; };
+const aiOk = () => { if (!user) { openAuth('login'); return false; } if (memStatus !== 'approved') { alert(T('AI brainstorm is for approved members only.', 'العصف الذهني مع الذكاء للأعضاء المقبولين فقط.')); return false; } return true; };
+function aiLine(who, text, me){ const d = document.createElement('div'); d.className = 'cm' + (me ? ' me' : ''); d.innerHTML = `<b>${escH(who)}</b>${escH(text)}`; $('alog').appendChild(d); $('alog').scrollTop = $('alog').scrollHeight; return d; }
+window.openAi = () => {
+  if (!aiOk()) return;
+  $('aiModal').classList.add('on');
+  $('ain').placeholder = T('Describe your problem or idea...', 'احكيلي المشكلة أو الفكرة...');
+  if (window.bsTopic && !$('ain').value) $('ain').value = topicLine() + ' ';
+  if (!$('alog').children.length) aiLine('🤖 HAI ONE AI', T("Hi! Tell me the problem or idea and let's brainstorm.", 'أهلا! احكيلي المشكلة أو الفكرة وخلينا نعصف ذهنياً سوا.'));
+};
+window.closeAi = () => $('aiModal').classList.remove('on');
+window.sendAi = async () => {
+  const t = $('ain').value.trim(); if (!t || !aiOk()) return;
+  $('ain').value = ''; $('amsg').textContent = ''; aiLine(T('You', 'أنت'), t, true);
+  const w = aiLine('🤖 HAI ONE AI', '...'); $('aiSend').disabled = true;
+  try { if (!aiChat) aiChat = []; const contents = [...aiChat.slice(-20), { role: 'user', parts: [{ text: t }] }]; const out = await aiGenerate(contents); aiChat = [...contents, { role: 'model', parts: [{ text: out }] }]; w.innerHTML = `<b>🤖 HAI ONE AI</b>${escH(out)}`; }
+  catch (e) { w.remove(); aiErr($('amsg'), e); }
+  finally { $('aiSend').disabled = false; $('alog').scrollTop = $('alog').scrollHeight; }
+};
+$('ain').addEventListener('keydown', e => { if (e.key === 'Enter') sendAi(); });
+window.askAiRoom = async () => {
+  if (!aiOk()) return;
+  const t = $('cin').value.trim();
+  const ctx = [...$('clog').querySelectorAll('.cm')].slice(-20).map(x => x.innerText.replace('\n', ': ')).join('\n');
+  $('askAiBtn').disabled = true; $('cmsg').className = 'msg'; $('cmsg').textContent = T('AI is thinking...', 'الذكاء عم يفكر...');
+  try {
+    const out = await aiGenerate(`Group brainstorm so far:\n${ctx || '(empty)'}\n\n${t ? 'New request: ' + t : 'Add fresh ideas to move this brainstorm forward.'}`);
+    await addDoc(collection(db, 'rooms', 'brainstorm', 'messages'), { text: out.slice(0, 3000), name: '🤖 HAI ONE AI', uid: user.uid, ai: true, createdAt: serverTimestamp() });
+    $('cin').value = ''; $('cmsg').textContent = '';
+  } catch (e) { aiErr($('cmsg'), e); }
+  finally { $('askAiBtn').disabled = false; }
+};
+let isMinor = false;
+async function refresh(u){
+  let status = null; isMinor = false;
+  if (u) { try { const d = await getDoc(doc(db, 'members', u.uid)); status = d.exists() ? d.data().status : null; if (d.exists() && !d.data().minor && (!status || status === 'pending')) { try { await updateDoc(doc(db, 'members', u.uid), { status: 'approved' }); status = 'approved'; } catch(e){ console.warn('auto-approve', e); } } memStatus = status; memName = d.exists() ? (d.data().name || '') : ''; isMinor = d.exists() && !!d.data().minor; } catch(e){} }
+  $('memLock').style.display = !u ? '' : 'none';
+  $('memPending').style.display = (u && status !== 'approved') ? '' : 'none';
+  $('memMinor').style.display = (u && status !== 'approved' && isMinor) ? '' : 'none';
+  $('memOnly').style.display = (u && status === 'approved') ? '' : 'none';
+  setTxt($('memBtn'), u ? '👤 Log out' : '👤 Members', u ? '👤 خروج' : '👤 الأعضاء');
+}
+onAuthStateChanged(auth, u => { user = u; if (!u) { memStatus = null; aiChat = null; closeAi(); } if (!u && unsub) { unsub(); unsub = null; closeChat(); } refresh(u); });
+</script>
+</body>
+</html>
