@@ -262,8 +262,15 @@ section:not(#clouds) .card,#about>.wrap:not(.four),#haione>.wrap,#contact .conta
 section:not(#clouds) .card p,section:not(#clouds) .card li,#about>.wrap p,#about .sub,#haione p,#contact .sub,#contact .contact p,#posts .pgrid>.sub,#posts .pgrid>.sub p,#about .four>.cl p{font-size:1.25em!important;line-height:1.8}
 section:not(#clouds) .card h3{font-size:1.45em}
 h2{font-size:clamp(28px,6vw,40px)}
-@media(max-width:720px){.wrap{padding:0 10px}nav .wrap{padding:0 6px}nav .logo{font-size:16px}#about>.wrap,#haione>.wrap,#about>.wrap.four{margin:0!important}}
+@media(max-width:720px){.wrap{padding:0 10px}nav .wrap{padding:0 6px}nav .logo{font-size:16px}#about>.wrap,#haione>.wrap,#about>.wrap.four{margin:0 10px!important}}
 @media(max-width:380px){nav .logo{font-size:14px}}
+
+/* v34 mobile fit */
+html{overflow-x:hidden}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+img,video,iframe,svg,canvas{max-width:100%}
+@media(max-width:720px){section:not(#clouds) .card::before,#about>.wrap:not(.four)::before,#haione>.wrap::before,#contact .contact::before,#posts .pgrid>.sub::before,#about .four>.cl::before,.mbox::before{inset:-5px!important;top:-5px!important}
+.ddm{max-width:92vw}}
 </style>
 </head>
 <body>
