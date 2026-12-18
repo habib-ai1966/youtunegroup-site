@@ -319,7 +319,6 @@ section:not(#clouds) .card,#about>.wrap:not(.four),#haione>.wrap,#contact .conta
 .cld b,.cld span{overflow-wrap:anywhere}
 p,li,h1,h2,h3,span,b,a{overflow-wrap:break-word}
 
-.mytop{background:rgba(255,253,248,.96);position:relative;z-index:10}.mytop .wrap{display:flex;justify-content:flex-start;align-items:center;padding-top:5px;padding-bottom:5px}.mytop .mycol{color:#16304f!important;font-size:15px;text-decoration:none}.mytop .mycoic{width:28px;height:28px}@media(max-width:720px){.mytop .mycol{font-size:13px}.mytop .mycoic{width:24px;height:24px}}
 .mymodal{position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;z-index:9999;padding:16px}.mybox{position:relative;background:#fff;color:#111;border-radius:18px;max-width:440px;width:100%;padding:30px 22px 24px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}.mybox p{font-size:1.25rem;line-height:1.7;margin:0 0 18px}.myx{position:absolute;top:8px;inset-inline-end:12px;background:none;border:0;font-size:1.8rem;cursor:pointer;color:#555}
 .ainote{font-size:.85em;color:#444;background:#fff8e1;border-radius:8px;padding:6px 10px;margin:6px 0;text-align:center}
 .devl{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(0,0,0,.2)}.devl h4{margin:0 0 6px;font-size:1.05em}
@@ -329,11 +328,30 @@ p,li,h1,h2,h3,span,b,a{overflow-wrap:break-word}
 .frr span{word-break:break-word}
 .frr .btn{padding:6px 12px;margin:0 2px;font-size:13px}
 .frn{font-size:13px;color:var(--mut);padding:4px 2px}
+
+.mybar{position:relative;z-index:2}
+.mybar .wrap{direction:ltr;display:flex;justify-content:flex-end;padding:4px 12px 0}
+.mybar .mybtn{color:#1f3a5f!important;background:rgba(255,255,255,.88);padding:4px 12px 4px 6px;border-radius:999px;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.18);font-size:13px;gap:6px}
+.mybar .mycoic{width:22px;height:22px}
+html,body{overflow-anchor:none}
+@media(max-width:720px){
+nav .wrap,nav .logo,.key,.key svg,.key small{transition:all .25s ease}
+nav:not(.nsm) .wrap{height:124px!important}
+nav:not(.nsm) .logo{font-size:24px}
+nav:not(.nsm) .key{width:72px;height:112px}
+nav:not(.nsm) .key svg{width:58px;height:86px}
+nav:not(.nsm) .key small{font-size:14px;margin-top:-2px}
+}
+@media(max-width:380px){
+nav:not(.nsm) .logo{font-size:20px}
+nav:not(.nsm) .key{width:62px}
+nav:not(.nsm) .key svg{width:52px;height:78px}
+nav:not(.nsm) .key small{font-size:12px}
+}
 </style>
 </head>
 <body>
 <div class="bgart" aria-hidden="true"></div>
-<div class="mytop"><div class="wrap"><a class="mycol mytl" href="https://myco.com/invite/OSongRxwYh" target="_blank" rel="noopener"><svg class="mycoic" viewBox="0 0 100 100" width="34" height="34" aria-label="MyCo"><circle cx="50" cy="50" r="50" fill="#fff"/><polygon points="50.0,14.0 61.2,38.6 88.0,41.6 68.1,59.9 73.5,86.4 50.0,73.0 26.5,86.4 31.9,59.9 12.0,41.6 38.8,38.6" fill="#1c2328" stroke="#1c2328" stroke-width="13" stroke-linejoin="round"/><ellipse cx="43" cy="55" rx="3.6" ry="5.5" fill="#fff"/><ellipse cx="57" cy="55" rx="3.6" ry="5.5" fill="#fff"/></svg><span data-en="Meet MyCo" data-ar="تعرّف على MyCo">Meet MyCo</span></a></div></div>
 <nav><div class="wrap">
   <a href="#" class="logo">YoU tUnE <span>gRoUp</span><small class="lgar">مجموعة دوزانك</small></a>
   <div class="keys">
@@ -355,6 +373,7 @@ p,li,h1,h2,h3,span,b,a{overflow-wrap:break-word}
   <a href="#haione" data-en="HAI ONE" data-ar="HAI ONE">HAI ONE</a>
   <span><span class="dd"><button class="lang" id="ddBtn" onclick="ddToggle(event)" data-en="☰ You Tune ▾" data-ar="☰ دوزن ▾">☰ You Tune ▾</button><div class="ddm" id="ddMenu"><div class="ddh" data-en="🧭 The idea journey" data-ar="🧭 رحلة الفكرة">🧭 The idea journey</div><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Idea" data-tar="فكرة" data-en="Idea" data-ar="فكرة">Idea</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Suggestion" data-tar="اقتراح" data-en="Suggestion" data-ar="اقتراح">Suggestion</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Imagination" data-tar="تصور" data-en="Imagination" data-ar="تصور">Imagination</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Step" data-tar="خطوة" data-en="Step" data-ar="خطوة">Step</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Word" data-tar="كلمة" data-en="Word" data-ar="كلمة">Word</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Message" data-tar="رسالة" data-en="Message" data-ar="رسالة">Message</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Vision" data-tar="رؤية" data-en="Vision" data-ar="رؤية">Vision</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Goal" data-tar="هدف" data-en="Goal" data-ar="هدف">Goal</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Event" data-tar="حدث" data-en="Event" data-ar="حدث">Event</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Communication" data-tar="تواصل" data-en="Communication" data-ar="تواصل">Communication</a><div class="ddh" data-en="🎨 Creative works" data-ar="🎨 أعمال إبداعية">🎨 Creative works</div><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Website" data-tar="موقع" data-en="Website" data-ar="موقع">Website</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="App" data-tar="تطبيق" data-en="App" data-ar="تطبيق">App</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Song" data-tar="أغنية" data-en="Song" data-ar="أغنية">Song</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Melody" data-tar="لحن" data-en="Melody" data-ar="لحن">Melody</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Image" data-tar="صورة" data-en="Image" data-ar="صورة">Image</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Video" data-tar="فيديو" data-en="Video" data-ar="فيديو">Video</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Drama" data-tar="دراما" data-en="Drama" data-ar="دراما">Drama</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Series" data-tar="مسلسل" data-en="Series" data-ar="مسلسل">Series</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Film" data-tar="فيلم" data-en="Film" data-ar="فيلم">Film</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Cartoon" data-tar="كرتون" data-en="Cartoon" data-ar="كرتون">Cartoon</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Book" data-tar="كتاب" data-en="Book" data-ar="كتاب">Book</a><div class="ddsep"></div><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="General chat" data-tar="دردشة عامة" data-en="💬 General chat" data-ar="💬 دردشة عامة">💬 General chat</a><div class="ddsep"></div><a href="#services" onclick="ddClose()" data-en="🎵 Our services" data-ar="🎵 خدماتنا">🎵 Our services</a><a href="#posts" onclick="ddClose()" data-en="📰 Latest posts" data-ar="📰 آخر المنشورات">📰 Latest posts</a></div></span> <button class="lang" onclick="openDonate()" data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</button> <button class="lang" id="memBtn" onclick="memClick()" data-en="👤 Members" data-ar="👤 الأعضاء">👤 Members</button> </span>
 </div></div>
+<div class="mybar"><div class="wrap"><a class="mycol mytl mybtn" href="https://myco.com/invite/OSongRxwYh" target="_blank" rel="noopener"><svg class="mycoic" viewBox="0 0 100 100" width="34" height="34" aria-label="MyCo"><circle cx="50" cy="50" r="50" fill="#fff"/><polygon points="50.0,14.0 61.2,38.6 88.0,41.6 68.1,59.9 73.5,86.4 50.0,73.0 26.5,86.4 31.9,59.9 12.0,41.6 38.8,38.6" fill="#1c2328" stroke="#1c2328" stroke-width="13" stroke-linejoin="round"/><ellipse cx="43" cy="55" rx="3.6" ry="5.5" fill="#fff"/><ellipse cx="57" cy="55" rx="3.6" ry="5.5" fill="#fff"/></svg><span data-en="Meet MyCo" data-ar="تعرّف على MyCo">Meet MyCo</span></a></div></div>
 
 <header><div class="wrap">
   <h1 data-en="TuNe your <span>world</span>" data-ar="<b class=&quot;mir&quot; aria-label=&quot;دوزن&quot;>دوزن</b> <span>عالمك</span>">TuNe your <span>world</span></h1>
@@ -780,5 +799,8 @@ window.frDel = async (id) => { try { await deleteDoc(doc(db, 'friendRequests', i
 onAuthStateChanged(auth, u => { user = u; if (!u) { memStatus = null; aiChat = null; closeAi(); closeFriends(); frData = null; } if (!u && unsub) { unsub(); unsub = null; closeChat(); } refresh(u); });
 </script>
 <div id="mycoAct" class="mymodal" style="display:none"><div class="mybox"><button class="myx" onclick="mycoLater()" aria-label="close">×</button><p data-en="✅ You're registered! To activate your membership, please join MyCo." data-ar="✅ تم تسجيلك! لتفعيل اشتراكك، يرجى الاشتراك مع MyCo.">✅ You're registered! To activate your membership, please join MyCo.</p><button class="btn p" onclick="mycoActivate()" data-en="Join MyCo and activate" data-ar="اشترك مع MyCo وفعّل اشتراكك">Join MyCo and activate</button></div></div>
+<script>
+(function(){var n=document.querySelector('nav');if(!n)return;function f(){var y=window.scrollY||0;if(y>80)n.classList.add('nsm');else if(y<=2)n.classList.remove('nsm');}window.addEventListener('scroll',f,{passive:true});f();})();
+</script>
 </body>
 </html>
