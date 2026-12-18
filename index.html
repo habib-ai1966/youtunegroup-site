@@ -6,7 +6,7 @@
 <title>You Tune Group | مجموعة دوزانك</title>
 <meta name="description" content="You Tune Group, Tune your world: tune yourself, your ideas, your work and anything else. Led by HAI ONE: custom songs, AI music videos and reels, AI art, and creative brainstorming to solve any problem. Amman, Jordan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Poppins:wght@400;600;800&family=Noto+Music&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07070d;--card:#12121e;--line:#26263a;--txt:#ecebf5;--mut:#a3a2b8;--a:#7c5cff;--b:#00e0c6}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -200,22 +200,74 @@ section h2{text-shadow:0 0 8px #fff,0 0 16px #fff}
 #about .four .vals span:nth-child(even){background:#B0106E!important}
 @media (max-width:600px){#about>.wrap.four{margin:0 12px}#about .four>.cl{border-radius:46px;padding:24px 18px}#about .four>.cl+.cl{margin-top:-24px;padding-top:44px}#about .four>.c1,#about .four>.c3{width:94%}}
 @media (prefers-reduced-motion:reduce){#about>.wrap.four{animation:none}}
+
+/* ===== staff nav (musical keys) ===== */
+nav{background:rgba(255,253,248,.94)!important;border-bottom:none!important;backdrop-filter:blur(8px)}
+nav::before{content:"";position:absolute;inset:8px 0 6px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='48'%3E%3Cg fill='none' stroke='%231f3a5f' stroke-opacity='.38' stroke-width='1.2'%3E%3Cpath d='M0 4Q40 1 80 4T160 4'/%3E%3Cpath d='M0 14Q40 11 80 14T160 14'/%3E%3Cpath d='M0 24Q40 21 80 24T160 24'/%3E%3Cpath d='M0 34Q40 31 80 34T160 34'/%3E%3Cpath d='M0 44Q40 41 80 44T160 44'/%3E%3C/g%3E%3C/svg%3E") repeat-x center/160px 48px}
+nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16'%3E%3Cpath d='M0 0H64V2C56 2 52 15 40 15S28 3 32 3 24 15 12 15 4 2 0 2Z' fill='%23fffdf8' fill-opacity='.94'/%3E%3C/svg%3E") repeat-x;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18))}
+nav .wrap{position:relative;height:72px!important;gap:8px}
+nav .logo{color:#1f3a5f;text-shadow:0 1px 0 #fff;position:relative;z-index:1}
+.keys{display:flex;align-items:center;gap:4px;margin-inline-start:auto;position:relative;z-index:1}
+.key{display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:70px;background:none;border:none;padding:0;cursor:pointer;color:#1f3a5f;text-decoration:none;transition:transform .25s}
+.key svg{width:44px;height:58px;overflow:visible;filter:drop-shadow(0 3px 2px rgba(0,0,0,.28))}
+.key small{font-size:10px;font-weight:800;line-height:1;margin-top:-4px;color:#1f3a5f;font-family:Cairo,Poppins,sans-serif;white-space:nowrap}
+.key:hover,.key:focus-visible{transform:translateY(-3px) rotate(-6deg)}
+.kt{font-family:"Noto Music",serif;font-size:54px;text-anchor:middle;stroke:#1b1d3a;stroke-width:2.6px;paint-order:stroke;stroke-linejoin:round}
+.kt.gl{fill:url(#gGloss);stroke:none}
+.klang{position:relative;z-index:1;margin-inline-start:4px}
+.klang .kt{font-size:58px}
+.klang .fl{display:none}
+body:not(.ar) .klang .sh{display:none}
+body:not(.ar) .klang .fl{display:inline}
+body:not(.ar) .klang svg g.fl{display:inline}
+.subbar{position:relative;z-index:2;margin-top:18px}
+.subbar .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:6px 12px}
+.subbar>.wrap>a{font-size:13px;font-weight:700;color:#1f3a5f;background:rgba(255,255,255,.88);padding:6px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.subbar .lang{background:rgba(255,255,255,.88)!important;color:#1f3a5f!important;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+@media(max-width:720px){nav .wrap{flex-wrap:nowrap!important;height:68px!important;min-height:0!important;padding:0 8px}nav .logo{font-size:15px}.keys{gap:0}.key{width:46px;height:66px}.key svg{width:38px;height:50px}.key small{font-size:9px}}
+@media(max-width:380px){nav .logo{font-size:13px}.key{width:40px}.key svg{width:34px}}
+@media (prefers-reduced-motion:reduce){.key{transition:none}.key:hover{transform:none}}
+/* ===== clouds everywhere: scalloped bodies ===== */
+section:not(#clouds) .card,#about>.wrap:not(.four),#haione>.wrap,#contact .contact,#posts .pgrid>.sub,#about .four>.cl{background:transparent!important;box-shadow:none!important;isolation:isolate}
+section:not(#clouds) .card::before,#about>.wrap:not(.four)::before,#haione>.wrap::before,#contact .contact::before,#posts .pgrid>.sub::before,#about .four>.cl::before,.mbox::before{content:""!important;position:absolute!important;z-index:-1!important;inset:-10px!important;width:auto!important;height:auto!important;top:-10px!important;border-radius:0!important;--c:var(--cw,#fffdfa);
+background:
+radial-gradient(circle,var(--c) 0 19px,transparent 20px) 0 0/36px 40px repeat-x,
+radial-gradient(circle,var(--c) 0 19px,transparent 20px) 0 100%/36px 40px repeat-x,
+radial-gradient(circle,var(--c) 0 19px,transparent 20px) 0 0/40px 36px repeat-y,
+radial-gradient(circle,var(--c) 0 19px,transparent 20px) 100% 0/40px 36px repeat-y,
+linear-gradient(var(--c),var(--c)) center/calc(100% - 38px) calc(100% - 38px) no-repeat!important;
+filter:drop-shadow(0 12px 18px rgba(0,0,0,.26))}
+
+section:not(#clouds) .card::after,#about>.wrap:not(.four)::after,#haione>.wrap::after,#contact .contact::after{background:#fffdfa!important;z-index:-2!important}
+.mbox{--cw:var(--card);background:transparent!important;border:none!important;isolation:isolate;padding:30px 26px!important}
+.post{border-radius:34px!important}
+.vals span,.card .opts li,.bstopic,.bsfree{border-radius:999px!important}
+@media (max-width:600px){section:not(#clouds) .card,#about>.wrap:not(.four),#haione>.wrap,#contact .contact,#posts .pgrid>.sub{padding-left:26px!important;padding-right:26px!important}}
 </style>
 </head>
 <body>
 <div class="bgart" aria-hidden="true"></div>
 <nav><div class="wrap">
   <a href="#" class="logo">YoU tUnE <span>gRoUp</span><small style="display:block;font-size:.55em;letter-spacing:0;opacity:.85">مجموعة <span class="mir" aria-label="دوزانك" style="display:inline-block;transform:scaleX(-1);background:none;color:inherit;-webkit-background-clip:border-box">دوزانك</span></small></a>
-  <div class="links">
-    <a href="#about" data-en="About us" data-ar="من نحن">About</a>
-    <a href="#services" data-en="You Tune" data-ar="دوزن">You Tune</a>
-    <a href="#posts" data-en="Posts" data-ar="المنشورات">Posts</a>
-    <a href="#haione" data-en="HAI ONE" data-ar="HAI ONE">HAI ONE</a>
-    <a href="#contact" data-en="Talk to us" data-ar="تحدّث معنا">Talk to us</a>
-    <a href="#" onclick="openDonate();return false" data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</a>
+  <div class="keys">
+    <a href="#services" class="key kg" aria-label="دوزن"><svg viewBox="0 0 60 84" aria-hidden="true"><text x="30" y="62" class="kt" fill="url(#gSun)">&#x1D11E;</text><text x="30" y="62" class="kt gl">&#x1D11E;</text></svg><small data-en="Tune" data-ar="دوزن">Tune</small></a>
+    <a href="#about" class="key kc" aria-label="من نحن"><svg viewBox="0 0 60 84" aria-hidden="true"><text x="30" y="56" class="kt" fill="url(#gWater)">&#x1D121;</text><text x="30" y="56" class="kt gl">&#x1D121;</text></svg><small data-en="About" data-ar="من نحن">About</small></a>
+    <a href="#contact" class="key kf" aria-label="تحدّث معنا"><svg viewBox="0 0 60 84" aria-hidden="true"><text x="30" y="50" class="kt" fill="url(#gEarth)">&#x1D122;</text><text x="30" y="50" class="kt gl">&#x1D122;</text></svg><small data-en="Talk" data-ar="تحدّث معنا">Talk</small></a>
   </div>
-  <span><span class="dd"><button class="lang" id="ddBtn" onclick="ddToggle(event)" data-en="☰ You Tune ▾" data-ar="☰ دوزن ▾">☰ You Tune ▾</button><div class="ddm" id="ddMenu"><div class="ddh" data-en="🧭 The idea journey" data-ar="🧭 رحلة الفكرة">🧭 The idea journey</div><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Idea" data-tar="فكرة" data-en="Idea" data-ar="فكرة">Idea</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Suggestion" data-tar="اقتراح" data-en="Suggestion" data-ar="اقتراح">Suggestion</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Imagination" data-tar="تصور" data-en="Imagination" data-ar="تصور">Imagination</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Step" data-tar="خطوة" data-en="Step" data-ar="خطوة">Step</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Word" data-tar="كلمة" data-en="Word" data-ar="كلمة">Word</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Message" data-tar="رسالة" data-en="Message" data-ar="رسالة">Message</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Vision" data-tar="رؤية" data-en="Vision" data-ar="رؤية">Vision</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Goal" data-tar="هدف" data-en="Goal" data-ar="هدف">Goal</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Event" data-tar="حدث" data-en="Event" data-ar="حدث">Event</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Communication" data-tar="تواصل" data-en="Communication" data-ar="تواصل">Communication</a><div class="ddh" data-en="🎨 Creative works" data-ar="🎨 أعمال إبداعية">🎨 Creative works</div><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Website" data-tar="موقع" data-en="Website" data-ar="موقع">Website</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="App" data-tar="تطبيق" data-en="App" data-ar="تطبيق">App</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Song" data-tar="أغنية" data-en="Song" data-ar="أغنية">Song</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Melody" data-tar="لحن" data-en="Melody" data-ar="لحن">Melody</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Image" data-tar="صورة" data-en="Image" data-ar="صورة">Image</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Video" data-tar="فيديو" data-en="Video" data-ar="فيديو">Video</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Drama" data-tar="دراما" data-en="Drama" data-ar="دراما">Drama</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Series" data-tar="مسلسل" data-en="Series" data-ar="مسلسل">Series</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Film" data-tar="فيلم" data-en="Film" data-ar="فيلم">Film</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Cartoon" data-tar="كرتون" data-en="Cartoon" data-ar="كرتون">Cartoon</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Book" data-tar="كتاب" data-en="Book" data-ar="كتاب">Book</a><div class="ddsep"></div><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="General chat" data-tar="دردشة عامة" data-en="💬 General chat" data-ar="💬 دردشة عامة">💬 General chat</a><div class="ddsep"></div><a href="#services" onclick="ddClose()" data-en="🎵 Our services" data-ar="🎵 خدماتنا">🎵 Our services</a><a href="#posts" onclick="ddClose()" data-en="📰 Latest posts" data-ar="📰 آخر المنشورات">📰 Latest posts</a></div></span> <button class="lang" onclick="openDonate()" data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</button> <button class="lang" id="memBtn" onclick="memClick()" data-en="👤 Members" data-ar="👤 الأعضاء">👤 Members</button> <button class="lang" onclick="toggleLang()" id="lb">AR | عربي</button></span>
+  <button class="key klang" onclick="toggleLang()" id="lb" aria-label="English / عربي"><svg viewBox="0 0 60 84" aria-hidden="true"><g class="sh"><text x="30" y="52" class="kt" fill="url(#gFuch)">&#x266F;</text><text x="30" y="52" class="kt gl">&#x266F;</text></g><g class="fl"><text x="30" y="52" class="kt" fill="url(#gFuch)">&#x266D;</text><text x="30" y="52" class="kt gl">&#x266D;</text></g></svg><small class="sh">EN</small><small class="fl">ع</small></button>
 </div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gSun" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e63b2e"/><stop offset=".55" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ffe14d"/></linearGradient>
+<linearGradient id="gWater" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1557c0"/><stop offset="1" stop-color="#5fc8ff"/></linearGradient>
+<linearGradient id="gEarth" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5a3216"/><stop offset="1" stop-color="#b9783f"/></linearGradient>
+<linearGradient id="gFuch" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b0127a"/><stop offset="1" stop-color="#ff5cc8"/></linearGradient>
+<linearGradient id="gGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs></svg>
+<div class="subbar"><div class="wrap">
+  <a href="#posts" data-en="Posts" data-ar="المنشورات">Posts</a>
+  <a href="#haione" data-en="HAI ONE" data-ar="HAI ONE">HAI ONE</a>
+  <span><span class="dd"><button class="lang" id="ddBtn" onclick="ddToggle(event)" data-en="☰ You Tune ▾" data-ar="☰ دوزن ▾">☰ You Tune ▾</button><div class="ddm" id="ddMenu"><div class="ddh" data-en="🧭 The idea journey" data-ar="🧭 رحلة الفكرة">🧭 The idea journey</div><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Idea" data-tar="فكرة" data-en="Idea" data-ar="فكرة">Idea</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Suggestion" data-tar="اقتراح" data-en="Suggestion" data-ar="اقتراح">Suggestion</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Imagination" data-tar="تصور" data-en="Imagination" data-ar="تصور">Imagination</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Step" data-tar="خطوة" data-en="Step" data-ar="خطوة">Step</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Word" data-tar="كلمة" data-en="Word" data-ar="كلمة">Word</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Message" data-tar="رسالة" data-en="Message" data-ar="رسالة">Message</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Vision" data-tar="رؤية" data-en="Vision" data-ar="رؤية">Vision</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Goal" data-tar="هدف" data-en="Goal" data-ar="هدف">Goal</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Event" data-tar="حدث" data-en="Event" data-ar="حدث">Event</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Communication" data-tar="تواصل" data-en="Communication" data-ar="تواصل">Communication</a><div class="ddh" data-en="🎨 Creative works" data-ar="🎨 أعمال إبداعية">🎨 Creative works</div><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Website" data-tar="موقع" data-en="Website" data-ar="موقع">Website</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="App" data-tar="تطبيق" data-en="App" data-ar="تطبيق">App</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Song" data-tar="أغنية" data-en="Song" data-ar="أغنية">Song</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Melody" data-tar="لحن" data-en="Melody" data-ar="لحن">Melody</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Image" data-tar="صورة" data-en="Image" data-ar="صورة">Image</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Video" data-tar="فيديو" data-en="Video" data-ar="فيديو">Video</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Drama" data-tar="دراما" data-en="Drama" data-ar="دراما">Drama</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Series" data-tar="مسلسل" data-en="Series" data-ar="مسلسل">Series</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Film" data-tar="فيلم" data-en="Film" data-ar="فيلم">Film</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Cartoon" data-tar="كرتون" data-en="Cartoon" data-ar="كرتون">Cartoon</a><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="Book" data-tar="كتاب" data-en="Book" data-ar="كتاب">Book</a><div class="ddsep"></div><a href="#brainstorm" onclick="setTopic(this);return false" data-ten="General chat" data-tar="دردشة عامة" data-en="💬 General chat" data-ar="💬 دردشة عامة">💬 General chat</a><div class="ddsep"></div><a href="#services" onclick="ddClose()" data-en="🎵 Our services" data-ar="🎵 خدماتنا">🎵 Our services</a><a href="#posts" onclick="ddClose()" data-en="📰 Latest posts" data-ar="📰 آخر المنشورات">📰 Latest posts</a></div></span> <button class="lang" onclick="openDonate()" data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</button> <button class="lang" id="memBtn" onclick="memClick()" data-en="👤 Members" data-ar="👤 الأعضاء">👤 Members</button> </span>
+</div></div>
 
 <header><div class="wrap">
   <h1 data-en="TuNe your <span>world</span>" data-ar="<b class=&quot;mir&quot; aria-label=&quot;دوزن&quot;>دوزن</b> <span>عالمك</span>">TuNe your <span>world</span></h1>
@@ -341,7 +393,6 @@ function toggleLang(){
   document.body.dir=ar?'rtl':'ltr';
   document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=ar?e.dataset.ar:e.dataset.en});
   document.querySelectorAll('[data-ph-en]').forEach(e=>{e.placeholder=ar?e.dataset.phAr:e.dataset.phEn});
-  document.getElementById('lb').textContent=ar?'EN | English':'AR | عربي';
   try{localStorage.setItem('lang',ar?'ar':'en')}catch(_){}
 }
 try{if(localStorage.getItem('lang')!=='en')toggleLang()}catch(_){toggleLang()}
