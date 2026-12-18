@@ -1,0 +1,19 @@
+{
+  "name": "YoU tUnE gRoUp | مجموعة دوزانك",
+  "short_name": "YoU tUnE",
+  "description": "Tune your world | دوزن عالمك",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07070d",
+  "theme_color": "#07070d",
+  "lang": "ar",
+  "dir": "auto",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

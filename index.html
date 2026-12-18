@@ -3,6 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#07070d">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="YoU tUnE">
 <title>You Tune Group | مجموعة دوزانك</title>
 <meta name="description" content="You Tune Group, Tune your world: tune yourself, your ideas, your work and anything else. Led by HAI ONE: custom songs, AI music videos and reels, AI art, and creative brainstorming to solve any problem. Amman, Jordan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -802,5 +809,6 @@ onAuthStateChanged(auth, u => { user = u; if (!u) { memStatus = null; aiChat = n
 <script>
 (function(){var n=document.querySelector('nav');if(!n)return;function f(){var y=window.scrollY||0;if(y>80)n.classList.add('nsm');else if(y<=2)n.classList.remove('nsm');}window.addEventListener('scroll',f,{passive:true});f();})();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});}</script>
 </body>
 </html>
