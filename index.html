@@ -320,6 +320,7 @@ section:not(#clouds) .card,#about>.wrap:not(.four),#haione>.wrap,#contact .conta
 p,li,h1,h2,h3,span,b,a{overflow-wrap:break-word}
 
 .mytop{background:rgba(255,253,248,.96);position:relative;z-index:10}.mytop .wrap{display:flex;justify-content:flex-start;align-items:center;padding-top:5px;padding-bottom:5px}.mytop .mycol{color:#16304f!important;font-size:15px;text-decoration:none}.mytop .mycoic{width:28px;height:28px}@media(max-width:720px){.mytop .mycol{font-size:13px}.mytop .mycoic{width:24px;height:24px}}
+.mymodal{position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;z-index:9999;padding:16px}.mybox{position:relative;background:#fff;color:#111;border-radius:18px;max-width:440px;width:100%;padding:30px 22px 24px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}.mybox p{font-size:1.25rem;line-height:1.7;margin:0 0 18px}.myx{position:absolute;top:8px;inset-inline-end:12px;background:none;border:0;font-size:1.8rem;cursor:pointer;color:#555}
 </style>
 </head>
 <body>
@@ -380,7 +381,7 @@ p,li,h1,h2,h3,span,b,a{overflow-wrap:break-word}
 </div></section>
 
 <section id="brainstorm" style="padding-top:40px"><div class="wrap">
-  <div class="card" style="max-width:720px;margin:auto"><div class="ic">💡</div><h3 data-en="Build your own success plan through brainstorming" data-ar="اصنع برنامج نجاحك بنفسك من خلال العصف الذهني">Build your own success plan through brainstorming</h3><p data-en="Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business." data-ar="جلسات عصف ذهني إبداعية لإيجاد حلول جديدة وعملية لأي مشكلة، شخصية أو لمشروعك.">Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business.</p><p id="bsTopic" class="bstopic" style="display:none"></p><div id="memLock" class="lockbox"><p data-en="🔒 Members only. Register for free and unlock brainstorming sessions with no fees at all." data-ar="🔒 للأعضاء فقط. سجّل مجاناً وادخل جلسات العصف الذهني بدون أي رسوم.">🔒 Members only. Register for free and unlock brainstorming sessions with no fees at all.</p><button class="btn p mbtn" onclick="openAuth('signup')" data-en="Register" data-ar="سجّل الآن">Register</button><button class="btn s mbtn" onclick="openAuth('login')" data-en="Log in" data-ar="دخول">Log in</button></div><div id="memPending" class="lockbox" style="display:none"><p data-en="⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon." data-ar="⏳ شكراً لتسجيلك! عضويتك بانتظار الموافقة، وسنتواصل معك على واتساب قريباً.">⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon.</p><p id="memMinor" style="display:none" data-en="Because you are under 18, please send your parent or guardian's written consent on WhatsApp or to info@youtunegroup.space, and we will activate your membership." data-ar="لأن عمرك أقل من 18، يرجى إرسال الموافقة الخطية من ولي أمرك عبر واتساب أو إلى info@youtunegroup.space، وسنفعّل عضويتك بعدها.">Because you are under 18, please send your parent or guardian's written consent on WhatsApp or to info@youtunegroup.space, and we will activate your membership.</p></div><div id="memOnly" style="display:none"><ul class="opts"><li><a href="https://wa.me/962776536414?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20HAI%20ONE%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%3A%20%D8%B9%D8%B5%D9%81%20%D8%B0%D9%87%D9%86%D9%8A%20%D9%85%D8%B9%20HAI%20ONE%20/%20Hi%2C%20I%27d%20like%20to%20book%3A%20Brainstorm%20with%20HAI%20ONE" id="waHai" target="_blank" data-en="💬 Brainstorm with HAI ONE" data-ar="💬 عصف ذهني مع HAI ONE">💬 Brainstorm with HAI ONE</a></li><li><a href="#brainstorm" data-chat="room" data-en="💬 Brainstorm with several members" data-ar="💬 عصف ذهني مع عدة أعضاء">💬 Brainstorm with several members</a></li><li><a href="#brainstorm" data-chat="ai" data-en="💬 Brainstorm with AI" data-ar="💬 عصف ذهني مع الذكاء الاصطناعي">💬 Brainstorm with AI</a></li><li><a href="#brainstorm" data-chat="mix" data-en="💬 Brainstorm with a human + AI" data-ar="💬 عصف ذهني مع إنسان + ذكاء اصطناعي">💬 Brainstorm with a human + AI</a></li></ul><p class="optnote" data-en="Pick a topic from the You Tune menu, then choose the session type." data-ar="اختر موضوعك من قائمة دوزن، ثم اختر نوع الجلسة.">Pick a topic from the You Tune menu, then choose the session type.</p></div></div>
+  <div class="card" style="max-width:720px;margin:auto"><div class="ic">💡</div><h3 data-en="Build your own success plan through brainstorming" data-ar="اصنع برنامج نجاحك بنفسك من خلال العصف الذهني">Build your own success plan through brainstorming</h3><p data-en="Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business." data-ar="جلسات عصف ذهني إبداعية لإيجاد حلول جديدة وعملية لأي مشكلة، شخصية أو لمشروعك.">Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business.</p><p id="bsTopic" class="bstopic" style="display:none"></p><div id="memLock" class="lockbox"><p data-en="🔒 Members only. Register for free and unlock brainstorming sessions with no fees at all." data-ar="🔒 للأعضاء فقط. سجّل مجاناً وادخل جلسات العصف الذهني بدون أي رسوم.">🔒 Members only. Register for free and unlock brainstorming sessions with no fees at all.</p><button class="btn p mbtn" onclick="openAuth('signup')" data-en="Register" data-ar="سجّل الآن">Register</button><button class="btn s mbtn" onclick="openAuth('login')" data-en="Log in" data-ar="دخول">Log in</button></div><div id="memPending" class="lockbox" style="display:none"><p data-en="⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon." data-ar="⏳ شكراً لتسجيلك! عضويتك بانتظار الموافقة، وسنتواصل معك على واتساب قريباً.">⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon.</p><p id="memMinor" style="display:none" data-en="Because you are under 18, please send your parent or guardian's written consent on WhatsApp or to info@youtunegroup.space, and we will activate your membership." data-ar="لأن عمرك أقل من 18، يرجى إرسال الموافقة الخطية من ولي أمرك عبر واتساب أو إلى info@youtunegroup.space، وسنفعّل عضويتك بعدها.">Because you are under 18, please send your parent or guardian's written consent on WhatsApp or to info@youtunegroup.space, and we will activate your membership.</p></div><div id="memMyco" class="lockbox" style="display:none"><p data-en="✅ You're registered! To activate your membership, please join MyCo." data-ar="✅ تم تسجيلك! لتفعيل اشتراكك، يرجى الاشتراك مع MyCo.">✅ You're registered! To activate your membership, please join MyCo.</p><button class="btn p mbtn" onclick="mycoActivate()" data-en="Join MyCo and activate" data-ar="اشترك مع MyCo وفعّل اشتراكك">Join MyCo and activate</button></div><div id="memOnly" style="display:none"><ul class="opts"><li><a href="https://wa.me/962776536414?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20HAI%20ONE%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%3A%20%D8%B9%D8%B5%D9%81%20%D8%B0%D9%87%D9%86%D9%8A%20%D9%85%D8%B9%20HAI%20ONE%20/%20Hi%2C%20I%27d%20like%20to%20book%3A%20Brainstorm%20with%20HAI%20ONE" id="waHai" target="_blank" data-en="💬 Brainstorm with HAI ONE" data-ar="💬 عصف ذهني مع HAI ONE">💬 Brainstorm with HAI ONE</a></li><li><a href="#brainstorm" data-chat="room" data-en="💬 Brainstorm with several members" data-ar="💬 عصف ذهني مع عدة أعضاء">💬 Brainstorm with several members</a></li><li><a href="#brainstorm" data-chat="ai" data-en="💬 Brainstorm with AI" data-ar="💬 عصف ذهني مع الذكاء الاصطناعي">💬 Brainstorm with AI</a></li><li><a href="#brainstorm" data-chat="mix" data-en="💬 Brainstorm with a human + AI" data-ar="💬 عصف ذهني مع إنسان + ذكاء اصطناعي">💬 Brainstorm with a human + AI</a></li></ul><p class="optnote" data-en="Pick a topic from the You Tune menu, then choose the session type." data-ar="اختر موضوعك من قائمة دوزن، ثم اختر نوع الجلسة.">Pick a topic from the You Tune menu, then choose the session type.</p></div></div>
 </div></section>
 
 
@@ -565,7 +566,7 @@ window.authGo = async () => {
       const minor = $('aMinor').checked;
       msg('Registering...', 'جاري التسجيل...');
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
-      await setDoc(doc(db, 'members', cred.user.uid), { name, email, whatsapp: wa, status: minor ? 'pending' : 'approved', minor, acceptedTermsAt: serverTimestamp(), createdAt: serverTimestamp() });
+      await setDoc(doc(db, 'members', cred.user.uid), { name, email, whatsapp: wa, status: minor ? 'pending' : 'myco', minor, acceptedTermsAt: serverTimestamp(), createdAt: serverTimestamp() });
       await refresh(cred.user);
       msg('Registered! Welcome.', 'تم التسجيل! أهلا فيك.'); closeAuth();
     } else {
@@ -585,7 +586,7 @@ window.googleGo = async () => {
     if (!d.exists()) {
       if (mode !== 'signup' || !$('aTerms').checked) { await signOut(auth); mode = 'signup'; render(); return msg('New member? Please accept the Terms and Privacy Policy first, then continue with Google.', 'عضو جديد؟ يرجى الموافقة على الشروط وسياسة الخصوصية أولاً، ثم المتابعة مع جوجل.', true); }
       const minor = $('aMinor').checked;
-      await setDoc(ref, { name: cred.user.displayName || '', email: cred.user.email || '', whatsapp: '', provider: 'google', status: minor ? 'pending' : 'approved', minor, acceptedTermsAt: serverTimestamp(), createdAt: serverTimestamp() });
+      await setDoc(ref, { name: cred.user.displayName || '', email: cred.user.email || '', whatsapp: '', provider: 'google', status: minor ? 'pending' : 'myco', minor, acceptedTermsAt: serverTimestamp(), createdAt: serverTimestamp() });
     }
     await refresh(cred.user);
     closeAuth();
@@ -674,17 +675,27 @@ window.askAiRoom = async () => {
   } catch (e) { aiErr($('cmsg'), e); }
   finally { $('askAiBtn').disabled = false; }
 };
-let isMinor = false;
+let isMinor = false, mycoHide = false;
+window.mycoActivate = async () => {
+  window.open('https://myco.com/invite/OSongRxwYh', '_blank', 'noopener');
+  if (!user) return;
+  try { await updateDoc(doc(db, 'members', user.uid), { status: 'approved', mycoAt: serverTimestamp() }); } catch(e){ console.warn('activate', e); }
+  await refresh(user);
+};
+window.mycoLater = () => { mycoHide = true; $('mycoAct').style.display = 'none'; };
 async function refresh(u){
   let status = null; isMinor = false;
-  if (u) { try { const d = await getDoc(doc(db, 'members', u.uid)); status = d.exists() ? d.data().status : null; if (d.exists() && !d.data().minor && (!status || status === 'pending')) { try { await updateDoc(doc(db, 'members', u.uid), { status: 'approved' }); status = 'approved'; } catch(e){ console.warn('auto-approve', e); } } memStatus = status; memName = d.exists() ? (d.data().name || '') : ''; isMinor = d.exists() && !!d.data().minor; } catch(e){} }
+  if (u) { try { const d = await getDoc(doc(db, 'members', u.uid)); status = d.exists() ? d.data().status : null; if (d.exists() && !d.data().minor && (!status || status === 'pending')) { try { await updateDoc(doc(db, 'members', u.uid), { status: 'myco' }); status = 'myco'; } catch(e){ console.warn('myco-step', e); } } memStatus = status; memName = d.exists() ? (d.data().name || '') : ''; isMinor = d.exists() && !!d.data().minor; } catch(e){} }
   $('memLock').style.display = !u ? '' : 'none';
-  $('memPending').style.display = (u && status !== 'approved') ? '' : 'none';
+  $('memPending').style.display = (u && status !== 'approved' && status !== 'myco') ? '' : 'none';
+  $('memMyco').style.display = (u && status === 'myco') ? '' : 'none';
+  $('mycoAct').style.display = (u && status === 'myco' && !mycoHide) ? 'flex' : 'none';
   $('memMinor').style.display = (u && status !== 'approved' && isMinor) ? '' : 'none';
   $('memOnly').style.display = (u && status === 'approved') ? '' : 'none';
   setTxt($('memBtn'), u ? '👤 Log out' : '👤 Members', u ? '👤 خروج' : '👤 الأعضاء');
 }
 onAuthStateChanged(auth, u => { user = u; if (!u) { memStatus = null; aiChat = null; closeAi(); } if (!u && unsub) { unsub(); unsub = null; closeChat(); } refresh(u); });
 </script>
+<div id="mycoAct" class="mymodal" style="display:none"><div class="mybox"><button class="myx" onclick="mycoLater()" aria-label="close">×</button><p data-en="✅ You're registered! To activate your membership, please join MyCo." data-ar="✅ تم تسجيلك! لتفعيل اشتراكك، يرجى الاشتراك مع MyCo.">✅ You're registered! To activate your membership, please join MyCo.</p><button class="btn p" onclick="mycoActivate()" data-en="Join MyCo and activate" data-ar="اشترك مع MyCo وفعّل اشتراكك">Join MyCo and activate</button></div></div>
 </body>
 </html>
