@@ -728,7 +728,7 @@ window.openAi = () => {
   $('ain').placeholder = T('Describe your problem or idea...', 'احكيلي المشكلة أو الفكرة...');
   if (window.bsTopic && !$('ain').value) $('ain').value = topicLine() + ' ';
   if (aiBlk()) aiLock();
-  if (!$('alog').children.length) aiLine('🤖 HAI ONE AI', T("Hi! Tell me the problem or idea and let's brainstorm.", 'أهلا! احكيلي المشكلة أو الفكرة وخلينا نعصف ذهنياً سوا.'));
+  if (!$('alog').children.length) aiLine('🤖 HAI ONE AI', T("Hi! Before we start, it's best to have a paper and pen to note the important things in this chat. Now tell me the problem or idea and let's brainstorm together.", 'أهلاً! قبل ما نبلّش، يفضّل يكون معك ورقة وقلم لتسجّل الملاحظات المهمة بهالحوار. هلأ احكيلي المشكلة أو الفكرة وخلينا نعصف ذهنياً سوا. ✍️'));
 };
 window.closeAi = () => $('aiModal').classList.remove('on');
 const aiBlk = () => user && localStorage.getItem('aiBlock_' + user.uid) === '1';
