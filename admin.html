@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>HAI ONE | الإدارة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070d;--card:#12121e;--line:#26263a;--txt:#ecebf5;--mut:#a3a2b8;--a:#7c5cff;--b:#00e0c6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:Cairo,sans-serif;line-height:1.6;padding:20px}
+.wrap{max-width:640px;margin:auto}
+h1{font-size:22px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+input{width:100%;padding:11px 12px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:#0b0b14;color:var(--txt);font-size:15px;font-family:inherit}
+button{font-family:inherit;font-size:15px;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:700}
+.p{background:linear-gradient(90deg,var(--a),var(--b));color:#fff}
+.ok{background:#1f9d6b;color:#fff}
+.no{background:#3a1f2b;color:#ff8fa3;border:1px solid #5a2a3a}
+.ghost{background:none;color:var(--mut);border:1px solid var(--line)}
+.msg{font-size:14px;margin-top:8px;min-height:20px;color:var(--b)}
+.err{color:#ff6b81}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button.on{background:var(--a);color:#fff}
+.m h3{font-size:17px}
+.m .d{color:var(--mut);font-size:14px;word-break:break-all}
+.m .d a{color:var(--b)}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+textarea{width:100%;min-height:90px;padding:11px 12px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:#0b0b14;color:var(--txt);font-size:15px;font-family:inherit}
+.pp .d{white-space:pre-wrap;word-break:break-word}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><h1>إدارة الأعضاء 👤</h1><div class="sub">HAI ONE · You Tune Group</div></div>
+  <button class="ghost" id="outBtn" style="display:none" onclick="logout()">خروج</button></div>
+
+  <div class="box" id="loginBox">
+    <p style="margin-bottom:6px">ادخل بإيميل الإدارة:</p>
+    <input id="email" type="email" placeholder="الإيميل" value="group.youtune@gmail.com">
+    <input id="pass" type="password" placeholder="كلمة السر">
+    <button class="p" onclick="login()">دخول</button>
+    <button class="ghost" style="margin-top:8px" onclick="gLogin()">🔵 دخول بحساب Google</button>
+    <div class="msg" id="lMsg"></div>
+    <p class="sub" style="margin-top:10px">أول مرة؟ سجّل حساب على الموقع بنفس الإيميل من زر 👤 الأعضاء، وبعدين ادخل هون.</p>
+  </div>
+
+  <div id="panel" style="display:none">
+    <div class="tabs">
+      <button class="ghost on" data-s="pending" onclick="show('pending',this)">بانتظار الموافقة</button>
+      <button class="ghost" data-s="approved" onclick="show('approved',this)">مقبولين</button>
+      <button class="ghost" data-s="rejected" onclick="show('rejected',this)">مرفوضين</button>
+      <button class="ghost" data-s="myco" onclick="show('myco',this)">🆕 مسجّلين جدد</button>
+      <button class="ghost" data-s="posts" onclick="show('posts',this)">📝 المنشورات</button>
+      <button class="ghost" data-s="works" onclick="show('works',this)">🎬 أعمالنا</button>
+      <button class="ghost" data-s="partnerRequests" onclick="show('partnerRequests',this)">🤝 طلبات الشراكة</button>
+      <button class="ghost" data-s="specialistRequests" onclick="show('specialistRequests',this)">🎓 أصحاب الاختصاص</button>
+      <button class="ghost" data-s="chatReports" onclick="show('chatReports',this)">🚩 البلاغات</button>
+      <button class="ghost" onclick="load()">🔄 تحديث</button>
+    </div>
+    <div class="box" id="postBox" style="display:none">
+      <p style="margin-bottom:6px">منشور جديد يظهر بقسم المنشورات بالموقع:</p>
+      <textarea id="pText" placeholder="نص المنشور"></textarea>
+      <input id="pUrl" type="url" dir="ltr" placeholder="رابط صورة أو فيديو أو يوتيوب (اختياري)">
+      <button class="p" onclick="publish()">نشر 🚀</button>
+      <div class="msg" id="postMsg"></div>
+    </div>
+    <div class="box" id="workBox" style="display:none">
+      <p style="margin-bottom:6px">عمل جديد يظهر بقسم «أعمالنا» بالموقع:</p>
+      <input id="wTitle" placeholder="اسم العمل (مثلاً: وزير الشعب)">
+      <textarea id="wDesc" placeholder="وصف قصير (اختياري)"></textarea>
+      <input id="wUrl" type="url" dir="ltr" placeholder="رابط يوتيوب أو فيديو أو صورة أو إنستغرام">
+      <button class="p" onclick="addWork()">إضافة 🎬</button>
+      <div class="msg" id="workMsg"></div>
+    </div>
+    <div class="msg" id="pMsg"></div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocs, doc, updateDoc, serverTimestamp, addDoc, deleteDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyBnjs8LzKaylJE7p7Q1AjbGFr7Kla2P3Zs",
+  authDomain: "hai-one.firebaseapp.com",
+  projectId: "hai-one",
+  storageBucket: "hai-one.firebasestorage.app",
+  messagingSenderId: "147552434723",
+  appId: "1:147552434723:web:d1fe31b7d42fa45e460f96"
+});
+const auth = getAuth(app), db = getFirestore(app);
+const ADMIN = 'group.youtune@gmail.com';
+const $ = id => document.getElementById(id);
+let all = [], cur = 'pending';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+window.login = async () => {
+  $('lMsg').className = 'msg'; $('lMsg').textContent = 'جاري الدخول...';
+  try { await signInWithEmailAndPassword(auth, $('email').value.trim(), $('pass').value); }
+  catch (e) { $('lMsg').className = 'msg err'; $('lMsg').textContent = 'الإيميل أو كلمة السر غلط، أو الحساب مش مسجّل بعد.'; }
+};
+window.gLogin = async () => {
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch (e) { $('lMsg').className = 'msg err'; $('lMsg').textContent = 'ما زبط الدخول بـ Google، جرّب كمان مرة.'; }
+};
+window.logout = () => signOut(auth);
+let posts = [], extra = { works: [], partnerRequests: [], specialistRequests: [], chatReports: [] };
+async function loadCol(c) {
+  try { const snap = await getDocs(collection(db, c)); extra[c] = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)); } catch (e) { extra[c] = []; }
+}
+window.addWork = async () => {
+  const title = $('wTitle').value.trim(), desc = $('wDesc').value.trim(), url = $('wUrl').value.trim(), m = $('workMsg');
+  if (!title) { m.className = 'msg err'; m.textContent = 'اكتب اسم العمل.'; return; }
+  if (url && !/^https:\/\//i.test(url)) { m.className = 'msg err'; m.textContent = 'الرابط لازم يبدأ بـ https://'; return; }
+  m.className = 'msg'; m.textContent = 'جاري الإضافة...';
+  try { await addDoc(collection(db, 'works'), { title, desc, url, createdAt: serverTimestamp() }); $('wTitle').value = ''; $('wDesc').value = ''; $('wUrl').value = ''; m.textContent = 'تمت الإضافة ✅'; await loadCol('works'); render(); }
+  catch (e) { m.className = 'msg err'; m.textContent = 'ما زبطت الإضافة. تأكد إنك نشرت القواعد الجديدة بالفايربيس.'; }
+};
+window.delDoc = async (c, id) => {
+  if (!confirm('تحذف هاد العنصر؟')) return;
+  try { await deleteDoc(doc(db, c, id)); extra[c] = extra[c].filter(x => x.id !== id); render(); }
+  catch (e) { $('pMsg').className = 'msg err'; $('pMsg').textContent = 'ما زبط الحذف.'; }
+};
+window.markDone = async (c, id) => {
+  try { await updateDoc(doc(db, c, id), { status: 'done' }); const x = extra[c].find(r => r.id === id); if (x) x.status = 'done'; render(); }
+  catch (e) { $('pMsg').className = 'msg err'; $('pMsg').textContent = 'ما زبط التحديث.'; }
+};
+async function loadPosts() {
+  const snap = await getDocs(query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(50)));
+  posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+window.publish = async () => {
+  const text = $('pText').value.trim(), url = $('pUrl').value.trim();
+  const m = $('postMsg');
+  if (!text && !url) { m.className = 'msg err'; m.textContent = 'اكتب نص أو حط رابط.'; return; }
+  if (url && !/^https:\/\//i.test(url)) { m.className = 'msg err'; m.textContent = 'الرابط لازم يبدأ بـ https://'; return; }
+  m.className = 'msg'; m.textContent = 'جاري النشر...';
+  try {
+    await addDoc(collection(db, 'posts'), { text, url, createdAt: serverTimestamp() });
+    $('pText').value = ''; $('pUrl').value = '';
+    m.textContent = 'تم النشر ✅';
+    await loadPosts(); render();
+  } catch (e) { m.className = 'msg err'; m.textContent = 'ما زبط النشر، تأكد إنك داخل بإيميل الإدارة.'; }
+};
+window.delPost = async id => {
+  if (!confirm('تحذف هالمنشور؟')) return;
+  try { await deleteDoc(doc(db, 'posts', id)); posts = posts.filter(p => p.id !== id); render(); }
+  catch (e) { $('pMsg').className = 'msg err'; $('pMsg').textContent = 'ما زبط الحذف.'; }
+};
+window.show = (s, btn) => {
+  cur = s;
+  document.querySelectorAll('.tabs button[data-s]').forEach(b => b.classList.toggle('on', b === btn));
+  render();
+};
+window.setStatus = async (id, status) => {
+  try {
+    await updateDoc(doc(db, 'members', id), { status, reviewedAt: serverTimestamp() });
+    const m = all.find(x => x.id === id); if (m) m.status = status;
+    render();
+  } catch (e) { $('pMsg').className = 'msg err'; $('pMsg').textContent = 'ما زبط التحديث، جرّب كمان مرة.'; }
+};
+window.load = async () => {
+  $('pMsg').className = 'msg'; $('pMsg').textContent = 'جاري التحميل...';
+  try {
+    const snap = await getDocs(collection(db, 'members'));
+    all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    all.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    try { await loadPosts(); } catch (e) {}
+    await Promise.all(['works', 'partnerRequests', 'specialistRequests', 'chatReports'].map(loadCol));
+    const cnt = c => extra[c].filter(x => x.status === 'new').length;
+    document.querySelectorAll('.tabs button[data-s]').forEach(b => { const k = b.dataset.s; if (!b.dataset.t) b.dataset.t = b.textContent; let n = 0; if (k === 'myco' || k === 'pending') n = all.filter(m => (m.status || 'pending') === k).length; else if (k === 'partnerRequests' || k === 'specialistRequests') n = cnt(k); else if (k === 'chatReports') n = extra.chatReports.length; b.textContent = b.dataset.t + (n ? ' (' + n + ')' : ''); });
+    $('pMsg').textContent = '';
+    render();
+  } catch (e) { $('pMsg').className = 'msg err'; $('pMsg').textContent = 'ما قدرنا نقرأ الأعضاء. تأكد إنك داخل بإيميل الإدارة.'; }
+};
+function render() {
+  $('postBox').style.display = cur === 'posts' ? '' : 'none';
+  $('workBox').style.display = cur === 'works' ? '' : 'none';
+  const dt = x => x.createdAt?.seconds ? `<div class="d">🗓 ${new Date(x.createdAt.seconds * 1000).toLocaleString('ar-JO')}</div>` : '';
+  const lnk = u => u ? `<div class="d" dir="ltr"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></div>` : '';
+  const empty = '<div class="box sub">ما في إشي هون حالياً.</div>';
+  if (cur === 'works') { $('list').innerHTML = extra.works.map(w => `<div class="box m pp"><h3>${esc(w.title)}</h3>${w.desc ? `<div class="d">${esc(w.desc)}</div>` : ''}${lnk(w.url)}${dt(w)}<div class="row"><button class="no" onclick="delDoc('works','${w.id}')">🗑 حذف</button></div></div>`).join('') || empty; return; }
+  if (cur === 'partnerRequests' || cur === 'specialistRequests') {
+    $('list').innerHTML = extra[cur].map(r => { const fields = cur === 'partnerRequests' ? [['👤', r.name], ['📞', r.contact], ['🏷', r.type], ['📝', r.note]] : [['👤', r.name], ['🎓', r.specialty || r.spec], ['📜', r.degree || r.deg], ['📞', r.contact || r.con]];
+      const cert = r.certificateLink || r.cert;
+      return `<div class="box m pp">${r.status === 'new' ? '<div class="d" style="color:var(--b)">🆕 جديد</div>' : '<div class="d">✔ تمت المتابعة</div>'}${fields.filter(f => f[1]).map(f => `<div class="d">${f[0]} ${esc(f[1])}</div>`).join('')}${lnk(cert)}${dt(r)}<div class="row">${r.status === 'new' ? `<button class="ok" onclick="markDone('${cur}','${r.id}')">✔ تمت المتابعة</button>` : ''}<button class="no" onclick="delDoc('${cur}','${r.id}')">🗑 حذف</button></div></div>`; }).join('') || empty; return; }
+  if (cur === 'chatReports') {
+    $('list').innerHTML = extra.chatReports.map(r => { const body = Object.entries(r).filter(([k]) => !['id', 'createdAt', 'uid'].includes(k)).map(([k, v]) => `<div class="d"><b>${esc(k)}:</b> ${esc(typeof v === 'object' ? JSON.stringify(v) : v).slice(0, 3000)}</div>`).join('');
+      return `<div class="box m pp">${body}${dt(r)}<div class="row"><button class="no" onclick="delDoc('chatReports','${r.id}')">🗑 حذف</button></div></div>`; }).join('') || empty; return; }
+  if (cur === 'posts') {
+    $('list').innerHTML = posts.length ? posts.map(p => {
+      const date = p.createdAt?.seconds ? new Date(p.createdAt.seconds * 1000).toLocaleDateString('ar-JO') : '';
+      return `<div class="box m pp">${p.text ? `<div class="d">${esc(p.text)}</div>` : ''}
+        ${p.url ? `<div class="d" dir="ltr"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a></div>` : ''}
+        ${date ? `<div class="d">🗓 ${date}</div>` : ''}
+        <div class="row"><button class="no" onclick="delPost('${p.id}')">🗑 حذف</button></div></div>`;
+    }).join('') : '<div class="box sub">ما في منشورات لسا.</div>';
+    return;
+  }
+  const rows = all.filter(m => (m.status || 'pending') === cur);
+  if (!rows.length) { $('list').innerHTML = '<div class="box sub">ما في أحد هون حالياً.</div>'; return; }
+  $('list').innerHTML = rows.map(m => {
+    const wa = String(m.whatsapp || '').replace(/[^0-9]/g, '');
+    const date = m.createdAt?.seconds ? new Date(m.createdAt.seconds * 1000).toLocaleDateString('ar-JO') : '';
+    return `<div class="box m"><h3>${esc(m.name)}</h3>
+      <div class="d">📧 ${esc(m.email)}</div>
+      <div class="d">📱 ${wa ? `<a href="https://wa.me/${wa}" target="_blank">${esc(m.whatsapp)}</a>` : esc(m.whatsapp)}</div>
+      ${date ? `<div class="d">🗓 ${date}</div>` : ''}
+      <div class="row">
+        ${m.status !== 'approved' ? `<button class="ok" onclick="setStatus('${m.id}','approved')">✅ قبول</button>` : ''}
+        ${m.status !== 'rejected' ? `<button class="no" onclick="setStatus('${m.id}','rejected')">❌ رفض</button>` : ''}
+      </div></div>`;
+  }).join('');
+}
+onAuthStateChanged(auth, u => {
+  const ok = u && (u.email || '').toLowerCase() === ADMIN;
+  $('outBtn').style.display = u ? '' : 'none';
+  $('loginBox').style.display = ok ? 'none' : '';
+  $('panel').style.display = ok ? '' : 'none';
+  if (u && !ok) { $('lMsg').className = 'msg err'; $('lMsg').textContent = 'هذا الحساب مش حساب الإدارة.'; }
+  if (ok) load();
+});
+</script>
+</body>
+</html>
