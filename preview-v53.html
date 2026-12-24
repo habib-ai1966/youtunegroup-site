@@ -1060,16 +1060,7 @@ mb.appendChild(b);
 })();
 </script>
 <script id="v53js">
-(function(){
-var mb=document.querySelector('.mybar .wrap');
-if(mb){
-var s=document.createElement('button');s.type='button';s.className='mycol mybtn haibtn';s.id='shareBtn';
-s.setAttribute('onclick','shareSite()');
-s.dataset.en='↗️ Share the site';s.dataset.ar='↗️ شارك الموقع';
-s.innerHTML=(typeof ar!=='undefined'?ar:true)?s.dataset.ar:s.dataset.en;
-mb.appendChild(s);
-}
-})();
+(function(){var mb=document.querySelector('.mybar .wrap');if(mb){mb.style.alignItems='center';var A=(typeof ar!=='undefined'?ar:true);var CSS='display:block;box-sizing:border-box;width:64px;height:64px;border-radius:50%;border:2px solid #d4af37;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:0;cursor:pointer;position:relative;overflow:hidden;flex:0 0 auto;text-decoration:none;';var LBL='position:absolute;left:0;right:0;bottom:6px;display:block;text-align:center;font:800 10.5px Cairo,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;line-height:1.1;background:rgba(0,0,0,.45);padding:2px 0;';var LOGO=CSS+"background:#000 url('images/haione-gold-logo.jpg') center/contain no-repeat;";var my=mb.querySelector('a.mytl')||mb.querySelector('a');if(my){my.className='';my.style.cssText=CSS+'background:#fff;';var sv=my.querySelector('svg');if(sv){sv.removeAttribute('class');sv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;display:block;';}var ms=my.querySelector('span');if(ms)ms.style.cssText=LBL;}var hb=document.getElementById('haiBtn');if(hb){hb.className='';hb.style.cssText=LOGO;hb.setAttribute('aria-label','Meet HAI ONE');var hi=hb.querySelector('img');if(hi)hi.remove();var hs=hb.querySelector('span');if(hs){hs.dataset.en='Meet HAI ONE';hs.dataset.ar='قابل HAI ONE';hs.innerHTML=A?hs.dataset.ar:hs.dataset.en;hs.style.cssText=LBL;}}var s=document.createElement('button');s.type='button';s.id='shareBtn';s.setAttribute('onclick','shareSite()');s.setAttribute('aria-label','شارك الموقع / Share site');s.style.cssText=LOGO;var ss=document.createElement('span');ss.dataset.ar='شارك الموقع';ss.dataset.en='Share site';ss.style.cssText=LBL;ss.innerHTML=A?ss.dataset.ar:ss.dataset.en;s.appendChild(ss);if(hb)mb.insertBefore(s,hb);else mb.appendChild(s);}})();
 async function shareSite(){
 var url='https://youtunegroup.space/';
 var isAr=(typeof ar!=='undefined'?ar:true);
