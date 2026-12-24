@@ -424,7 +424,7 @@ nav.nsm .key small{font-size:11px}
 .soc a{padding:9px 18px;border-radius:30px;border:1px solid var(--line);font-weight:700}
 .mrow{justify-content:flex-start!important;gap:12px}
 .mav{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 40px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--a),var(--b));color:#000;font-weight:800;font-size:18px}
-.pact{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.pab{border:1px solid rgba(31,58,95,.25);background:rgba(255,255,255,.85);color:#1f3a5f;border-radius:999px;padding:5px 12px;font:700 14px Cairo,sans-serif;cursor:pointer}.pcm{margin-top:8px;border-top:1px solid rgba(0,0,0,.08);padding-top:8px}.cmi{font-size:14px;margin:4px 0;line-height:1.5}.cmi b{color:#1f3a5f}.cdel{border:none;background:none;cursor:pointer;font-size:12px}.cmf{display:flex;gap:6px;margin-top:6px}.cmf input{flex:1;border:1px solid #ccd;border-radius:999px;padding:6px 12px;font:14px Cairo,sans-serif}.cmf button,.cml{border:none;background:#c2185b;color:#fff;border-radius:999px;padding:6px 14px;font:700 14px Cairo,sans-serif;cursor:pointer}
+.hrt{font-style:normal;color:#c2185b;font-size:19px;line-height:1;font-weight:900}.pact{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.pab{border:1px solid rgba(31,58,95,.25);background:rgba(255,255,255,.85);color:#1f3a5f;border-radius:999px;padding:5px 12px;font:700 14px Cairo,sans-serif;cursor:pointer}.pcm{margin-top:8px;border-top:1px solid rgba(0,0,0,.08);padding-top:8px}.cmi{font-size:14px;margin:4px 0;line-height:1.5}.cmi b{color:#1f3a5f}.cdel{border:none;background:none;cursor:pointer;font-size:12px}.cmf{display:flex;gap:6px;margin-top:6px}.cmf input{flex:1;border:1px solid #ccd;border-radius:999px;padding:6px 12px;font:14px Cairo,sans-serif}.cmf button,.cml{border:none;background:#c2185b;color:#fff;border-radius:999px;padding:6px 14px;font:700 14px Cairo,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -789,6 +789,7 @@ function mediaHtml(p){
   if (/\.(jpe?g|png|gif|webp)(\?|$)/i.test(u)) return `<img src="${escH(u)}" alt="" loading="lazy">`;
   return '';
 }
+const actHtml = (id) => `<div class="pact"><button class="pab" id="lk-${id}" onclick="togLike('${id}')"><i class="hrt">♡</i> <span>0</span></button><button class="pab" id="cb-${id}" onclick="togCm('${id}')">💬 <span>0</span></button><button class="pab" onclick="sharePost('${id}')">↗️ ${escH(T('Share', 'مشاركة'))}</button></div><div class="pcm" id="cm-${id}" style="display:none"></div>`;
 async function loadPosts(){
   try {
     const snap = await getDocs(query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(30)));
@@ -800,7 +801,7 @@ async function loadPosts(){
       const mine = user && (p.authorUid === user.uid || (user.email || '').toLowerCase() === 'group.youtune@gmail.com');
       const by = p.authorName ? `<div class="pa">✍️ ${escH(p.authorName)}</div>` : `<div class="pa">✍️ HAI ONE</div>`;
       const del = mine ? `<button class="pdel" onclick="delPub('${d.id}')">🗑 ${escH(T('Delete', 'حذف'))}</button>` : '';
-      const act = `<div class="pact"><button class="pab" id="lk-${d.id}" onclick="togLike('${d.id}')">🤍 <span>0</span></button><button class="pab" id="cb-${d.id}" onclick="togCm('${d.id}')">💬 <span>0</span></button><button class="pab" onclick="sharePost('${d.id}')">↗️ ${escH(T('Share', 'مشاركة'))}</button></div><div class="pcm" id="cm-${d.id}" style="display:none"></div>`;
+      const act = actHtml(d.id);
       return `<div class="post" id="post-${d.id}">${media}<div class="pb">${by}${p.text ? `<div class="pt">${escH(p.text)}</div>` : ''}${link}${date ? `<div class="pd">${date}</div>` : ''}${act}${del}</div></div>`;
     }).join('');
     snap.docs.forEach(d => loadSocial(d.id));
@@ -812,7 +813,7 @@ const canAct = () => { if (!user || memStatus !== 'approved') { openAuth('login'
 async function loadSocial(id){
   try {
     const ls = await getDocs(collection(db, 'posts', id, 'likes'));
-    const b = $('lk-' + id); if (b) { const me = user && ls.docs.some(x => x.id === user.uid); b.dataset.on = me ? '1' : ''; b.innerHTML = (me ? '❤️' : '🤍') + ' <span>' + ls.size + '</span>'; }
+    const b = $('lk-' + id); if (b) { const me = user && ls.docs.some(x => x.id === user.uid); b.dataset.on = me ? '1' : ''; b.innerHTML = (me ? '❤️' : '<i class="hrt">♡</i>') + ' <span>' + ls.size + '</span>'; }
   } catch(e) {}
   try { const cs = await getDocs(collection(db, 'posts', id, 'comments')); const c = $('cb-' + id); if (c) c.querySelector('span').textContent = cs.size; } catch(e) {}
 }
@@ -848,6 +849,16 @@ window.sharePost = async (id) => {
   try { await navigator.clipboard.writeText(url); alert(T('Link copied ✅', 'انسخ الرابط ✅')); } catch(e) { window.prompt(T('Copy the link', 'انسخ الرابط'), url); }
 };
 loadPosts();
+window.addBars = () => {
+  document.querySelectorAll('#workList .post, .pinl .post').forEach(p => {
+    if (p.querySelector('.pact')) { if (p.id) loadSocial(p.id.replace(/^post-/, '')); return; }
+    let id = p.id ? p.id.replace(/^post-/, '') : '';
+    if (!id) { const t = p.querySelector('.wt'); const k = (t && (t.dataset.en || t.textContent)) || ''; id = 'w-' + k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40); if (id === 'w-') return; p.id = 'post-' + id; }
+    const pb = p.querySelector('.pb'); if (!pb) return;
+    pb.insertAdjacentHTML('beforeend', actHtml(id)); loadSocial(id);
+  });
+  const hm = (location.hash || '').match(/^#post-(w-.+)$/); if (hm) { const el = document.getElementById('post-' + hm[1]); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400); }
+};
 async function loadWorks(){
   try {
     const snap = await getDocs(query(collection(db, 'works'), orderBy('createdAt', 'desc'), limit(40)));
@@ -856,11 +867,11 @@ async function loadWorks(){
     $('workList').innerHTML = snap.docs.map(d => {
       const w = d.data(), u = safeUrl(w.url), media = mediaHtml(w);
       const link = (u && !media) ? `<a class="pl" href="${escH(u)}" target="_blank" rel="noopener">▶ ${escH(T('Watch', 'شاهد'))}</a>` : '';
-      return `<div class="post">${media}<div class="pb">${w.title ? `<div class="wt">${escH(w.title)}</div>` : ''}${w.desc ? `<div class="pt">${escH(w.desc)}</div>` : ''}${link}</div></div>`;
+      return `<div class="post" id="post-w-${d.id}">${media}<div class="pb">${w.title ? `<div class="wt">${escH(w.title)}</div>` : ''}${w.desc ? `<div class="pt">${escH(w.desc)}</div>` : ''}${link}</div></div>`;
     }).join('') + st;
   } catch(e) {}
 }
-loadWorks();
+loadWorks().finally(() => addBars());
 window.sendPartner = async () => {
   const v = id => ($(id).value || '').trim();
   const d = { name: v('ptName').slice(0, 100), contact: v('ptCon').slice(0, 150), type: v('ptType'), note: v('ptNote').slice(0, 1500) };
@@ -1031,7 +1042,7 @@ window.frAdd = async (uid) => {
 };
 window.frAccept = async (id) => { try { await updateDoc(doc(db, 'friendRequests', id), { status: 'accepted', acceptedAt: serverTimestamp() }); $('frMsg').textContent = ''; await loadFriends(); } catch(e){ frErr(e); } };
 window.frDel = async (id) => { try { await deleteDoc(doc(db, 'friendRequests', id)); $('frMsg').textContent = ''; await loadFriends(); } catch(e){ frErr(e); } };
-onAuthStateChanged(auth, u => { user = u; if (!u) { memStatus = null; aiChat = null; closeAi(); closeFriends(); frData = null; } if (!u && unsub) { unsub(); unsub = null; closeChat(); } refresh(u); loadPosts(); });
+onAuthStateChanged(auth, u => { user = u; if (!u) { memStatus = null; aiChat = null; closeAi(); closeFriends(); frData = null; } if (!u && unsub) { unsub(); unsub = null; closeChat(); } refresh(u); loadPosts(); if (window.addBars) addBars(); });
 </script>
 <div id="mycoAct" class="mymodal" style="display:none"><div class="mybox"><button class="myx" onclick="mycoLater()" aria-label="close">×</button><p data-en="✅ You're registered! To activate your membership, please join MyCo." data-ar="✅ تم تسجيلك! لتفعيل اشتراكك، يرجى الاشتراك مع MyCo.">✅ You're registered! To activate your membership, please join MyCo.</p><button class="btn p" onclick="mycoActivate()" data-en="Join MyCo and activate" data-ar="اشترك مع MyCo وفعّل اشتراكك">Join MyCo and activate</button></div></div>
 <script>
