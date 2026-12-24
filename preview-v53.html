@@ -1137,5 +1137,46 @@ window.prompt(isAr?'انسخ الرابط':'Copy the link',url);
 }
 }
 </script>
+<style id="v54css">
+#exModal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;z-index:40;padding:14px;overflow:auto}
+#exModal.on{display:block}
+#exBox{max-width:760px;margin:20px auto;background:#fdfcf7;border-radius:20px;padding:18px 16px 22px;position:relative;color:#1f3a5f;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#exBox h3{margin:0 0 10px;font:800 22px Cairo,sans-serif;text-align:center}
+#exX{position:absolute;top:10px;inset-inline-end:12px;border:none;background:none;font-size:28px;cursor:pointer;color:#1f3a5f}
+#exQ{width:100%;box-sizing:border-box;border:2px solid #d4af37;border-radius:999px;padding:10px 16px;font:600 16px Cairo,sans-serif;outline:none}
+.exCats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.exCats button{border:1px solid rgba(31,58,95,.3);background:#fff;color:#1f3a5f;border-radius:999px;padding:6px 14px;font:700 14px Cairo,sans-serif;cursor:pointer}
+.exCats button.on{background:#1f3a5f;color:#fff}
+#exRes .post{margin:10px 0}
+#exNone{text-align:center;color:#667;font:600 15px Cairo,sans-serif;margin:18px 0}
+</style>
+<script id="v54js">
+(function(){
+var A=function(){return (typeof ar!=='undefined'?ar:true)};
+var CATS=[['all','الكل','All'],['members','👥 الأعضاء','👥 Members'],['music','🎵 موسيقى','🎵 Music'],['video','🎬 فيديو','🎬 Video'],['series','📺 مسلسلات','📺 Series'],['photos','🖼️ صور','🖼️ Photos'],['ideas','💡 أفكار','💡 Ideas']];
+var cur='all';
+function kinds(p){var k=[],t=(p.textContent||'').toLowerCase(),h=p.innerHTML.toLowerCase();
+ if(p.querySelector('audio')||/\.mp3|suno|أغني|اغني|لحن|ألحان|كلمات|song|melod|lyric/.test(h+t))k.push('music');
+ if(p.querySelector('video,iframe')||/فيديو|كليب|video|reel|youtube|youtu\.be/.test(h+t))k.push('video');
+ if(/مسلسل|حلقة|series|episode/.test(t))k.push('series');
+ if(p.querySelector('img')||/صورة|صور|photo|image/.test(t))k.push('photos');
+ if(!p.querySelector('audio,video,iframe,img'))k.push('ideas');
+ return k;}
+function all(){return Array.prototype.slice.call(document.querySelectorAll('#postList .post, #workList .post'));}
+function norm(s){return (s||'').toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');}
+function run(){var q=norm(document.getElementById('exQ').value.trim()),r=document.getElementById('exRes');r.innerHTML='';var n=0;
+ all().forEach(function(p){if(cur!=='all'&&kinds(p).indexOf(cur)<0)return;if(q&&norm(p.textContent).indexOf(q)<0)return;var c=p.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});c.querySelectorAll('.pcm').forEach(function(e){e.remove()});c.querySelectorAll('video,audio').forEach(function(m){m.pause&&m.pause()});
+  var go=document.createElement('button');go.className='pab';go.style.marginTop='8px';go.textContent=A()?'↩️ روح للمنشور':'↩️ Go to post';go.onclick=function(){closeExplore();p.scrollIntoView({behavior:'smooth',block:'center'})};var pb=c.querySelector('.pb')||c;pb.appendChild(go);r.appendChild(c);n++;});
+ if(!n){r.innerHTML='<div id="exNone">'+(A()?'ما لقينا إشي، جرّب كلمة ثانية 🔎':'Nothing found, try another word 🔎')+'</div>';}}
+function build(){if(document.getElementById('exModal'))return;var m=document.createElement('div');m.id='exModal';m.innerHTML='<div id="exBox"><button id="exX" aria-label="close">×</button><h3 data-ar="🔍 اكتشف" data-en="🔍 Explore"></h3><input id="exQ" type="search" maxlength="80"><div class="exCats"></div><div id="exRes"></div></div>';document.body.appendChild(m);
+ var cats=m.querySelector('.exCats');CATS.forEach(function(c){var b=document.createElement('button');b.type='button';b.dataset.cat=c[0];b.dataset.ar=c[1];b.dataset.en=c[2];cats.appendChild(b);b.onclick=function(){if(c[0]==='members'){closeExplore();if(window.openFriends)window.openFriends();else if(window.openAuth)openAuth('login');return;}cur=c[0];cats.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});run();};});
+ m.querySelector('#exX').onclick=closeExplore;m.addEventListener('click',function(e){if(e.target===m)closeExplore()});m.querySelector('#exQ').addEventListener('input',run);}
+function texts(){var m=document.getElementById('exModal');m.querySelectorAll('[data-ar]').forEach(function(e){e.innerHTML=A()?e.dataset.ar:e.dataset.en});document.getElementById('exQ').placeholder=A()?'ابحث عن عضو، أغنية، فيديو، فكرة...':'Search members, songs, videos, ideas...';}
+window.openExplore=function(){build();texts();cur='all';document.querySelectorAll('.exCats button').forEach(function(x){x.classList.toggle('on',x.dataset.cat==='all')});document.getElementById('exQ').value='';run();document.getElementById('exModal').classList.add('on');setTimeout(function(){document.getElementById('exQ').focus()},50);};
+window.closeExplore=function(){var m=document.getElementById('exModal');if(m){m.querySelectorAll('video,audio').forEach(function(x){x.pause&&x.pause()});m.classList.remove('on');}};
+var sb=document.querySelector('.subbar .wrap');if(sb){var a=document.createElement('a');a.href='#';a.id='exBtn';a.dataset.ar='🔍 اكتشف';a.dataset.en='🔍 Explore';a.innerHTML=A()?a.dataset.ar:a.dataset.en;a.addEventListener('click',function(e){e.preventDefault();openExplore()});sb.insertBefore(a,sb.firstChild);}
+})();
+</script>
+
 </body>
 </html>
