@@ -422,6 +422,7 @@ nav.nsm .key small{font-size:11px}
 #partner .btn{width:100%;max-width:300px}
 .soc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .soc a{padding:9px 18px;border-radius:30px;border:1px solid var(--line);font-weight:700}
+.frs{font-size:13px;font-weight:700;color:var(--b);margin:0 4px;white-space:nowrap}.frnm{flex:1}.fra{display:flex;align-items:center;flex-wrap:wrap;gap:2px;justify-content:flex-end}#frBell{position:fixed;bottom:92px;right:24px;z-index:60;display:none;align-items:center;gap:4px;border:none;border-radius:999px;background:#c2185b;color:#fff;font:800 16px Cairo,sans-serif;padding:10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}#frBell b{background:#fff;color:#c2185b;border-radius:999px;padding:0 7px;font-size:14px}
 .mrow{justify-content:flex-start!important;gap:12px}
 .mav{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 40px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--a),var(--b));color:#000;font-weight:800;font-size:18px}
 .hrt{font-style:normal;color:#c2185b;font-size:19px;line-height:1;font-weight:900}.pact{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.pab{border:1px solid rgba(31,58,95,.25);background:rgba(255,255,255,.85);color:#1f3a5f;border-radius:999px;padding:5px 12px;font:700 14px Cairo,sans-serif;cursor:pointer}.pcm{margin-top:8px;border-top:1px solid rgba(0,0,0,.08);padding-top:8px}.cmi{font-size:14px;margin:4px 0;line-height:1.5}.cmi b{color:#1f3a5f}.cdel{border:none;background:none;cursor:pointer;font-size:12px}.cmf{display:flex;gap:6px;margin-top:6px}.cmf input{flex:1;border:1px solid #ccd;border-radius:999px;padding:6px 12px;font:14px Cairo,sans-serif}.cmf button,.cml{border:none;background:#c2185b;color:#fff;border-radius:999px;padding:6px 14px;font:700 14px Cairo,sans-serif;cursor:pointer}
@@ -988,6 +989,7 @@ async function refresh(u){
   $('pubWrap').style.display = (u && status === 'approved') ? '' : 'none';
   if ($('memBtn')) setTxt($('memBtn'), u ? '👤 Log out' : '👤 Members', u ? '👤 خروج' : '👤 الأعضاء');
   loadPosts();
+  checkFrReq();
 }
 
 // ===== Friends (mutual consent) =====
@@ -1012,9 +1014,34 @@ async function loadFriends(){
   } catch(e){ console.warn('friends', e); $('frBody').innerHTML = `<div class="frn">${escH(T('Friends are for approved members only.', 'الأصدقاء للأعضاء المقبولين فقط.'))}</div>`; }
 }
 function renderFriends(){
-  const list = frData.dir.filter(m => m.name && m.name.toLowerCase() !== 'myco').sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+  const { dir, inc, out } = frData, me = user.uid;
+  const st = {};
+  inc.forEach(r => { st[r.from] = r.status === 'accepted' ? { k: 'f', rid: r.id } : { k: 'in', rid: r.id }; });
+  out.forEach(r => { if (!st[r.to] || st[r.to].k !== 'f') st[r.to] = r.status === 'accepted' ? { k: 'f', rid: r.id } : { k: 'out', rid: r.id }; });
+  const list = dir.filter(m => m.name && m.name.toLowerCase() !== 'myco').sort((a, b) => a.name.localeCompare(b.name, 'ar'));
   const av = m => /^https:\/\//.test(m.photo) ? `<img class="mav" src="${escH(m.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="mav">${escH((m.name.trim()[0] || '؟').toUpperCase())}</span>`;
-  $('frBody').innerHTML = `<div class="frh">${escH(T('Members', 'الأعضاء'))} (${list.length})</div>` + (list.length ? list.map(m => `<div class="frr mrow">${av(m)}<span>${escH(m.name)}${m.id === user.uid ? ' ' + escH(T('(you)', '(أنت)')) : ''}</span></div>`).join('') : `<div class="frn">${escH(T('No members yet.', 'لا يوجد أعضاء بعد.'))}</div>`);
+  const b = (txt, fn, p) => `<button class="btn${p ? ' p' : ''}" onclick="${fn}">${escH(txt)}</button>`;
+  const acts = m => { if (m.id === me) return `<span class="frs">${escH(T('(you)', '(أنت)'))}</span>`; const x = st[m.id];
+    if (!x) return b(T('➕ Add friend', '➕ إضافة صديق'), `frAdd('${m.id}')`, 1);
+    if (x.k === 'f') return `<span class="frs">✅ ${escH(T('Friends', 'صديق'))}</span>` + b(T('Remove', 'إزالة'), `frDel('${x.rid}')`);
+    if (x.k === 'in') return b(T('Accept', 'قبول'), `frAccept('${x.rid}')`, 1) + b(T('Decline', 'رفض'), `frDel('${x.rid}')`);
+    return `<span class="frs">⏳ ${escH(T('Request sent', 'تم الطلب'))}</span>` + b(T('Cancel', 'إلغاء'), `frDel('${x.rid}')`); };
+  const row = m => `<div class="frr mrow">${av(m)}<span class="frnm">${escH(m.name)}</span><span class="fra">${acts(m)}</span></div>`;
+  const pend = list.filter(m => st[m.id] && st[m.id].k === 'in');
+  let h = '';
+  if (pend.length) h += `<div class="frh">🔔 ${escH(T('Friend requests', 'طلبات صداقة جديدة'))} (${pend.length})</div>` + pend.map(row).join('');
+  h += `<div class="frh">${escH(T('Members', 'الأعضاء'))} (${list.length})</div>` + (list.length ? list.filter(m => !pend.includes(m)).map(row).join('') : `<div class="frn">${escH(T('No members yet.', 'لا يوجد أعضاء بعد.'))}</div>`);
+  $('frBody').innerHTML = h;
+  setFrBadge(pend.length);
+}
+function setFrBadge(n){
+  let el = document.getElementById('frBell');
+  if (!el) { el = document.createElement('button'); el.id = 'frBell'; el.type = 'button'; el.onclick = () => openFriends(); document.body.appendChild(el); }
+  el.innerHTML = '🔔 ' + escH(T('Notifications', 'الإشعارات')) + (n > 0 ? '<b>' + n + '</b>' : ''); el.title = T('Notifications', 'الإشعارات'); el.style.display = (user && memStatus === 'approved') ? 'flex' : 'none';
+}
+async function checkFrReq(){
+  if (!user || memStatus !== 'approved') { setFrBadge(0); return; }
+  try { const q = await getDocs(query(collection(db, 'friendRequests'), where('to', '==', user.uid))); setFrBadge(q.docs.filter(d => d.data().status === 'pending').length); } catch(e) { setFrBadge(0); }
 }
 function renderFriendsOld(){
   const { dir, inc, out } = frData, me = user.uid;
@@ -1038,7 +1065,7 @@ const frErr = e => { console.warn('fr', e); $('frMsg').className = 'msg err'; $(
 window.frAdd = async (uid) => {
   const m = frData.dir.find(x => x.id === uid); if (!m || uid === user.uid) return;
   try { await setDoc(doc(db, 'friendRequests', user.uid + '_' + uid), { from: user.uid, fromName: myName(), to: uid, toName: (m.name || '').slice(0, 100), status: 'pending', createdAt: serverTimestamp() });
-    $('frMsg').className = 'msg'; $('frMsg').textContent = T('Request sent.', 'تم إرسال الطلب.'); await loadFriends(); } catch(e){ frErr(e); }
+    $('frMsg').className = 'msg'; $('frMsg').textContent = T('Request sent. They will get a notice.', 'انبعت الطلب، وبيوصله إشعار.'); await loadFriends(); } catch(e){ frErr(e); }
 };
 window.frAccept = async (id) => { try { await updateDoc(doc(db, 'friendRequests', id), { status: 'accepted', acceptedAt: serverTimestamp() }); $('frMsg').textContent = ''; await loadFriends(); } catch(e){ frErr(e); } };
 window.frDel = async (id) => { try { await deleteDoc(doc(db, 'friendRequests', id)); $('frMsg').textContent = ''; await loadFriends(); } catch(e){ frErr(e); } };
