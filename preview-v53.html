@@ -1147,7 +1147,7 @@ window.prompt(isAr?'انسخ الرابط':'Copy the link',url);
 .exCats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
 .exCats button{border:1px solid rgba(31,58,95,.3);background:#fff;color:#1f3a5f;border-radius:999px;padding:6px 14px;font:700 14px Cairo,sans-serif;cursor:pointer}
 .exCats button.on{background:#1f3a5f;color:#fff}
-#exRes .post{margin:10px 0}
+#exRes .post{margin:10px 0;color:#eef1f7}#exRes .post .pt,#exRes .post .wt{color:#eef1f7}
 #exNone{text-align:center;color:#667;font:600 15px Cairo,sans-serif;margin:18px 0}
 </style>
 <script id="v54js">
@@ -1165,7 +1165,7 @@ function kinds(p){var k=[],t=(p.textContent||'').toLowerCase(),h=p.innerHTML.toL
 function all(){return Array.prototype.slice.call(document.querySelectorAll('#postList .post, #workList .post'));}
 function norm(s){return (s||'').toLowerCase().replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');}
 function run(){var q=norm(document.getElementById('exQ').value.trim()),r=document.getElementById('exRes');r.innerHTML='';var n=0;
- all().forEach(function(p){if(cur!=='all'&&kinds(p).indexOf(cur)<0)return;if(q&&norm(p.textContent).indexOf(q)<0)return;var c=p.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});c.querySelectorAll('.pcm').forEach(function(e){e.remove()});c.querySelectorAll('video,audio').forEach(function(m){m.pause&&m.pause()});
+ all().forEach(function(p){if(cur!=='all'&&kinds(p).indexOf(cur)<0)return;if(q&&norm(p.textContent).indexOf(q)<0)return;var c=p.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});c.querySelectorAll('.pcm,.pact,.pdel').forEach(function(e){e.remove()});c.querySelectorAll('video,audio').forEach(function(m){m.pause&&m.pause()});
   var go=document.createElement('button');go.className='pab';go.style.marginTop='8px';go.textContent=A()?'↩️ روح للمنشور':'↩️ Go to post';go.onclick=function(){closeExplore();p.scrollIntoView({behavior:'smooth',block:'center'})};var pb=c.querySelector('.pb')||c;pb.appendChild(go);r.appendChild(c);n++;});
  if(!n){r.innerHTML='<div id="exNone">'+(A()?'ما لقينا إشي، جرّب كلمة ثانية 🔎':'Nothing found, try another word 🔎')+'</div>';}}
 function build(){if(document.getElementById('exModal'))return;var m=document.createElement('div');m.id='exModal';m.innerHTML='<div id="exBox"><button id="exX" aria-label="close">×</button><h3 data-ar="🔍 اكتشف" data-en="🔍 Explore"></h3><input id="exQ" type="search" maxlength="80"><div class="exCats"></div><div id="exRes"></div></div>';document.body.appendChild(m);
