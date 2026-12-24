@@ -424,6 +424,7 @@ nav.nsm .key small{font-size:11px}
 .soc a{padding:9px 18px;border-radius:30px;border:1px solid var(--line);font-weight:700}
 .mrow{justify-content:flex-start!important;gap:12px}
 .mav{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 40px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--a),var(--b));color:#000;font-weight:800;font-size:18px}
+.pact{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.pab{border:1px solid rgba(31,58,95,.25);background:rgba(255,255,255,.85);color:#1f3a5f;border-radius:999px;padding:5px 12px;font:700 14px Cairo,sans-serif;cursor:pointer}.pcm{margin-top:8px;border-top:1px solid rgba(0,0,0,.08);padding-top:8px}.cmi{font-size:14px;margin:4px 0;line-height:1.5}.cmi b{color:#1f3a5f}.cdel{border:none;background:none;cursor:pointer;font-size:12px}.cmf{display:flex;gap:6px;margin-top:6px}.cmf input{flex:1;border:1px solid #ccd;border-radius:999px;padding:6px 12px;font:14px Cairo,sans-serif}.cmf button,.cml{border:none;background:#c2185b;color:#fff;border-radius:999px;padding:6px 14px;font:700 14px Cairo,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -486,7 +487,7 @@ nav.nsm .key small{font-size:11px}
 </div></section>
 
 <section id="brainstorm" style="padding-top:40px"><div class="wrap">
-  <div class="card" style="max-width:720px;margin:auto"><div class="ic">💡</div><h3 data-en="Build your own success plan through brainstorming" data-ar="اصنع برنامج نجاحك بنفسك من خلال العصف الذهني">Build your own success plan through brainstorming</h3><p data-en="Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business." data-ar="جلسات عصف ذهني إبداعية لإيجاد حلول جديدة وعملية لأي مشكلة، شخصية أو لمشروعك.">Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business.</p><p id="bsTopic" class="bstopic" style="display:none"></p><div id="memLock" class="lockbox"><p data-en="🔒 Members only. Register for free and unlock brainstorming sessions with no fees at all." data-ar="🔒 للأعضاء فقط. سجّل مجاناً وادخل جلسات العصف الذهني بدون أي رسوم.">🔒 Members only. Register for free and unlock brainstorming sessions with no fees at all.</p><button class="btn p mbtn" onclick="openAuth('signup')" data-en="Register" data-ar="سجّل الآن">Register</button><button class="btn s mbtn" onclick="openAuth('login')" data-en="Log in" data-ar="دخول">Log in</button></div><div id="memPending" class="lockbox" style="display:none"><p data-en="⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon." data-ar="⏳ شكراً لتسجيلك! عضويتك بانتظار الموافقة، وسنتواصل معك على واتساب قريباً.">⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon.</p></div><div id="memMyco" class="lockbox" style="display:none"><p data-en="✅ You're registered! To activate your membership, please join MyCo." data-ar="✅ تم تسجيلك! لتفعيل اشتراكك، يرجى الاشتراك مع MyCo.">✅ You're registered! To activate your membership, please join MyCo.</p><button class="btn p mbtn" onclick="mycoActivate()" data-en="Join MyCo and activate" data-ar="اشترك مع MyCo وفعّل اشتراكك">Join MyCo and activate</button></div><div id="memOnly" style="display:none"><ul class="opts"><li><a href="https://wa.me/962776536414?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20HAI%20ONE%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%3A%20%D8%B9%D8%B5%D9%81%20%D8%B0%D9%87%D9%86%D9%8A%20%D9%85%D8%B9%20HAI%20ONE%20/%20Hi%2C%20I%27d%20like%20to%20book%3A%20Brainstorm%20with%20HAI%20ONE" id="waHai" target="_blank" data-en="💬 Brainstorm with HAI ONE" data-ar="💬 عصف ذهني مع HAI ONE">💬 Brainstorm with HAI ONE</a></li><li><a href="#brainstorm" data-chat="room" data-en="💬 Brainstorm with several members" data-ar="💬 عصف ذهني مع عدة أعضاء">💬 Brainstorm with several members</a></li><li><a href="#brainstorm" data-chat="ai" data-en="💬 Brainstorm with AI" data-ar="💬 عصف ذهني مع الذكاء الاصطناعي">💬 Brainstorm with AI</a></li><li><a href="#brainstorm" data-chat="mix" data-en="💬 Brainstorm with a human + AI" data-ar="💬 عصف ذهني مع إنسان + ذكاء اصطناعي">💬 Brainstorm with a human + AI</a></li><li><a href="#brainstorm" onclick="event.preventDefault();openFriends()" data-en="👥 Members" data-ar="👥 الأعضاء">👥 Members</a></li></ul><p class="optnote" data-en="Pick a topic from the You Tune menu, then choose the session type." data-ar="اختر موضوعك من قائمة دوزن، ثم اختر نوع الجلسة.">Pick a topic from the You Tune menu, then choose the session type.</p></div></div>
+  <div class="card" style="max-width:720px;margin:auto"><div class="ic">💡</div><h3 data-en="Build your own success plan through brainstorming" data-ar="اصنع برنامج نجاحك بنفسك من خلال العصف الذهني">Build your own success plan through brainstorming</h3><p data-en="Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business." data-ar="جلسات عصف ذهني إبداعية لإيجاد حلول جديدة وعملية لأي مشكلة، شخصية أو لمشروعك.">Creative brainstorming sessions that find fresh, practical solutions to any problem, personal or business.</p><p id="bsTopic" class="bstopic" style="display:none"></p><div id="memLock" class="lockbox"><p data-en="🔒 Members only. Register for free and unlock brainstorming sessions with no fees at all." data-ar="🔒 للأعضاء فقط. سجّل مجاناً وادخل جلسات العصف الذهني بدون أي رسوم.">🔒 Members only. Register for free and unlock brainstorming sessions with no fees at all.</p><button class="btn p mbtn" onclick="openAuth('signup')" data-en="Register" data-ar="سجّل الآن">Register</button><button class="btn s mbtn" onclick="openAuth('login')" data-en="Log in" data-ar="دخول">Log in</button></div><div id="memPending" class="lockbox" style="display:none"><p data-en="⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon." data-ar="⏳ شكراً لتسجيلك! عضويتك بانتظار الموافقة، وسنتواصل معك على واتساب قريباً.">⏳ Thanks for registering! Your membership is waiting for approval. We will contact you on WhatsApp soon.</p></div><div id="memMyco" class="lockbox" style="display:none"><p data-en="✅ You're registered! To activate your membership, please join MyCo." data-ar="✅ تم تسجيلك! لتفعيل اشتراكك، يرجى الاشتراك مع MyCo.">✅ You're registered! To activate your membership, please join MyCo.</p><button class="btn p mbtn" onclick="mycoActivate()" data-en="Join MyCo and activate" data-ar="اشترك مع MyCo وفعّل اشتراكك">Join MyCo and activate</button></div><div id="memOnly" style="display:none"><ul class="opts"><li><a href="https://myco.com/invite/OSongRxwYh" target="_blank" rel="noopener" data-en="💬 Brainstorm with MyCo" data-ar="💬 عصف ذهني مع مايكو">💬 Brainstorm with MyCo</a></li><li><a href="#brainstorm" data-chat="ai" data-en="💬 Brainstorm with HAI ONE AI" data-ar="💬 عصف ذهني مع HAI ONE AI">💬 Brainstorm with HAI ONE AI</a></li><li><a href="https://wa.me/962776536414?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20HAI%20ONE%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AC%D9%84%D8%B3%D8%A9%3A%20%D8%B9%D8%B5%D9%81%20%D8%B0%D9%87%D9%86%D9%8A%20%D9%85%D8%B9%20%D8%A3%D8%AD%D8%AF%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%B5%D9%8A%D9%86%20%2F%20Hi%2C%20I%27d%20like%20to%20book%3A%20Brainstorm%20with%20a%20specialist" id="waHai" target="_blank" data-en="💬 Brainstorm with a specialist" data-ar="💬 عصف ذهني مع أحد المختصين">💬 Brainstorm with a specialist</a></li><li><a href="#brainstorm" data-chat="room" data-en="💬 Brainstorm with a group of members" data-ar="💬 عصف ذهني مع مجموعة من الأعضاء">💬 Brainstorm with a group of members</a></li><li><a href="#brainstorm" onclick="event.preventDefault();openFriends()" data-en="👥 Members" data-ar="👥 الأعضاء">👥 Members</a></li></ul><p class="optnote" data-en="Pick a topic from the You Tune menu, then choose the session type." data-ar="اختر موضوعك من قائمة دوزن، ثم اختر نوع الجلسة.">Pick a topic from the You Tune menu, then choose the session type.</p></div></div>
 </div></section>
 
 
@@ -799,10 +800,53 @@ async function loadPosts(){
       const mine = user && (p.authorUid === user.uid || (user.email || '').toLowerCase() === 'group.youtune@gmail.com');
       const by = p.authorName ? `<div class="pa">✍️ ${escH(p.authorName)}</div>` : `<div class="pa">✍️ HAI ONE</div>`;
       const del = mine ? `<button class="pdel" onclick="delPub('${d.id}')">🗑 ${escH(T('Delete', 'حذف'))}</button>` : '';
-      return `<div class="post">${media}<div class="pb">${by}${p.text ? `<div class="pt">${escH(p.text)}</div>` : ''}${link}${date ? `<div class="pd">${date}</div>` : ''}${del}</div></div>`;
+      const act = `<div class="pact"><button class="pab" id="lk-${d.id}" onclick="togLike('${d.id}')">🤍 <span>0</span></button><button class="pab" id="cb-${d.id}" onclick="togCm('${d.id}')">💬 <span>0</span></button><button class="pab" onclick="sharePost('${d.id}')">↗️ ${escH(T('Share', 'مشاركة'))}</button></div><div class="pcm" id="cm-${d.id}" style="display:none"></div>`;
+      return `<div class="post" id="post-${d.id}">${media}<div class="pb">${by}${p.text ? `<div class="pt">${escH(p.text)}</div>` : ''}${link}${date ? `<div class="pd">${date}</div>` : ''}${act}${del}</div></div>`;
     }).join('');
+    snap.docs.forEach(d => loadSocial(d.id));
+    const hm = (location.hash || '').match(/^#post-(.+)$/); if (hm) { const el = document.getElementById('post-' + hm[1]); if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }), 400); }
   } catch(e) {}
 }
+const isAdmin = () => user && (user.email || '').toLowerCase() === 'group.youtune@gmail.com';
+const canAct = () => { if (!user || memStatus !== 'approved') { openAuth('login'); return false; } return true; };
+async function loadSocial(id){
+  try {
+    const ls = await getDocs(collection(db, 'posts', id, 'likes'));
+    const b = $('lk-' + id); if (b) { const me = user && ls.docs.some(x => x.id === user.uid); b.dataset.on = me ? '1' : ''; b.innerHTML = (me ? '❤️' : '🤍') + ' <span>' + ls.size + '</span>'; }
+  } catch(e) {}
+  try { const cs = await getDocs(collection(db, 'posts', id, 'comments')); const c = $('cb-' + id); if (c) c.querySelector('span').textContent = cs.size; } catch(e) {}
+}
+window.togLike = async (id) => {
+  if (!canAct()) return;
+  const b = $('lk-' + id), on = b && b.dataset.on === '1', r = doc(db, 'posts', id, 'likes', user.uid);
+  try { if (on) await deleteDoc(r); else await setDoc(r, { createdAt: serverTimestamp() }); } catch(e) { alert(T('Could not save your like.', 'ما انحفظ الإعجاب.')); }
+  loadSocial(id);
+};
+async function renderCm(id){
+  const box = $('cm-' + id); if (!box) return;
+  let list = '';
+  try {
+    const cs = await getDocs(query(collection(db, 'posts', id, 'comments'), orderBy('createdAt'), limit(100)));
+    list = cs.docs.map(x => { const c = x.data(); const del = user && (c.authorUid === user.uid || isAdmin()) ? ` <button class="cdel" onclick="delCm('${id}','${x.id}')">🗑</button>` : '';
+      return `<div class="cmi"><b>${escH(c.authorName || T('Member', 'عضو'))}</b> ${escH(c.text)}${del}</div>`; }).join('');
+    const c = $('cb-' + id); if (c) c.querySelector('span').textContent = cs.size;
+  } catch(e) {}
+  const form = (user && memStatus === 'approved') ? `<div class="cmf"><input id="ci-${id}" maxlength="500" placeholder="${escH(T('Write a comment...', 'اكتب تعليقك...'))}"><button onclick="sendCm('${id}')">${escH(T('Send', 'إرسال'))}</button></div>` : `<button class="cml" onclick="openAuth('login')">${escH(T('Log in to comment', 'سجّل دخولك لتعلّق'))}</button>`;
+  box.innerHTML = (list || `<div class="cmi sub">${escH(T('No comments yet.', 'ما في تعليقات لسا.'))}</div>`) + form;
+}
+window.togCm = (id) => { const box = $('cm-' + id); if (!box) return; const open = box.style.display !== 'none'; box.style.display = open ? 'none' : 'block'; if (!open) renderCm(id); };
+window.sendCm = async (id) => {
+  if (!canAct()) return;
+  const i = $('ci-' + id), t = ((i && i.value) || '').trim().slice(0, 500); if (!t) return;
+  try { await addDoc(collection(db, 'posts', id, 'comments'), { text: t, authorName: (memName || user.displayName || T('Member', 'عضو')).slice(0, 100), authorUid: user.uid, createdAt: serverTimestamp() }); renderCm(id); }
+  catch(e) { alert(T('Could not send the comment.', 'ما انبعت التعليق.')); }
+};
+window.delCm = async (id, cid) => { if (!confirm(T('Delete this comment?', 'تحذف التعليق؟'))) return; try { await deleteDoc(doc(db, 'posts', id, 'comments', cid)); renderCm(id); } catch(e) { alert(T('Could not delete.', 'ما زبط الحذف.')); } };
+window.sharePost = async (id) => {
+  const url = 'https://youtunegroup.space/#post-' + id;
+  if (navigator.share) { try { await navigator.share({ title: 'YouTune Group | مجموعة دوزانك', text: T('A post on You Tune Group 🎵', 'منشور على مجموعة دوزانك 🎵'), url }); return; } catch(e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); alert(T('Link copied ✅', 'انسخ الرابط ✅')); } catch(e) { window.prompt(T('Copy the link', 'انسخ الرابط'), url); }
+};
 loadPosts();
 async function loadWorks(){
   try {
@@ -987,7 +1031,7 @@ window.frAdd = async (uid) => {
 };
 window.frAccept = async (id) => { try { await updateDoc(doc(db, 'friendRequests', id), { status: 'accepted', acceptedAt: serverTimestamp() }); $('frMsg').textContent = ''; await loadFriends(); } catch(e){ frErr(e); } };
 window.frDel = async (id) => { try { await deleteDoc(doc(db, 'friendRequests', id)); $('frMsg').textContent = ''; await loadFriends(); } catch(e){ frErr(e); } };
-onAuthStateChanged(auth, u => { user = u; if (!u) { memStatus = null; aiChat = null; closeAi(); closeFriends(); frData = null; } if (!u && unsub) { unsub(); unsub = null; closeChat(); } refresh(u); });
+onAuthStateChanged(auth, u => { user = u; if (!u) { memStatus = null; aiChat = null; closeAi(); closeFriends(); frData = null; } if (!u && unsub) { unsub(); unsub = null; closeChat(); } refresh(u); loadPosts(); });
 </script>
 <div id="mycoAct" class="mymodal" style="display:none"><div class="mybox"><button class="myx" onclick="mycoLater()" aria-label="close">×</button><p data-en="✅ You're registered! To activate your membership, please join MyCo." data-ar="✅ تم تسجيلك! لتفعيل اشتراكك، يرجى الاشتراك مع MyCo.">✅ You're registered! To activate your membership, please join MyCo.</p><button class="btn p" onclick="mycoActivate()" data-en="Join MyCo and activate" data-ar="اشترك مع MyCo وفعّل اشتراكك">Join MyCo and activate</button></div></div>
 <script>
