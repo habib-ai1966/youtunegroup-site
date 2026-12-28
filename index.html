@@ -462,7 +462,7 @@ nav.nsm .key small{font-size:11px}
 </div></header>
 
 <section id="clouds"><div class="wrap"><div class="clds">
-  <button class="cld cloudy" onclick="tuneGo()"><b data-en="Let's tune" data-ar="يلا دوزن">Let's tune</b><span data-en="Free brainstorming, no subscription<br>you are the leader" data-ar="عصف ذهني مجاني، بدون اشتراك<br>أنت القائد">Free brainstorming, no subscription<br>you are the leader</span></button>
+  <button class="cld cloudy" onclick="tuneGo()"><b data-en="Let's tune" data-ar="يلا دوزن">Let's tune</b><span data-en="Free brainstorming<br>no subscription<br>you are the leader" data-ar="عصف ذهني مجاني<br>بدون اشتراك<br>أنت القائد">Free brainstorming<br>no subscription<br>you are the leader</span><em class="tgo" data-en="Start" data-ar="ابدأ">Start</em></button>
   <button class="cld sm cloudy" onclick="openDonate()"><b data-en="💛 Donate" data-ar="💛 تبرّع">💛 Donate</b></button>
 </div></div></section>
 <section id="message" class="rsec"><div class="wrap"><div class="cstack">
@@ -1524,6 +1524,15 @@ section.rsec>.wrap>h2,section.rsec h2.st,section.rsec>.wrap>.sh{margin-bottom:34
 @media(max-width:600px){.pgrid{grid-template-columns:minmax(0,1fr)!important}.pgrid>.post{min-width:0!important}.post.pcloud{margin-left:34px!important;margin-right:34px!important}}
 @media(max-width:600px){.pgrid>.post.pcloud{width:auto!important;box-sizing:border-box}.post.pcloud{margin-left:20px!important;margin-right:20px!important;padding:18px 14px!important}}
 @media(max-width:900px){.cldsvg{filter:none!important}.rsec .cloud,#clouds .cloudy,.post.pcloud,#brainstorm .card,.bcloud{animation:none!important}}
+</style>
+<style id="v74">
+#clouds .cld.cloudy>b{color:#2FBF00!important;text-shadow:0 0 8px rgba(124,255,46,.45);font-size:32px!important;font-weight:700;margin-bottom:6px}
+#clouds .cld.sm.cloudy>b{color:#1b1a2e!important;text-shadow:none;font-size:24px!important}
+#clouds .cld .tgo{display:block;font-style:normal;color:#2FBF00;font-size:16px;font-weight:700;line-height:1.2;padding:8px 0 2px;text-shadow:0 0 6px rgba(124,255,46,.55);animation:rhint 1.6s ease-in-out infinite}
+@media(max-width:600px){#clouds .cld.cloudy>b{font-size:27px!important}#clouds .cld.sm.cloudy>b{font-size:22px!important}}
+@media(prefers-reduced-motion:reduce){#clouds .cld .tgo{animation:none}}
+#clouds .cld.cloudy>span{font-size:19px!important;line-height:1.75!important;color:#3b3a52!important;font-weight:500}
+@media(max-width:600px){#clouds .cld.cloudy>b{font-size:30px!important}#clouds .cld.cloudy>span{font-size:18px!important}}
 </style>
 </body>
 </html>
