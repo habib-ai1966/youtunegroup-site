@@ -1770,24 +1770,27 @@ var MAP=[['Enchanted','clip'],['Saeed Ana','clip'],['Al-Hawa ad','clip'],['The B
 var CATS=[['clip','🎬 Video Tune','🎬 Video Tune'],['music','🎵 Music Tune','🎵 Music Tune'],['lyrics','✍️ Lyrics Tune','✍️ Lyrics Tune'],['drama','🎭 Drama Tune','🎭 Drama Tune'],['kids','🧒 Kids Tune','🧒 Kids Tune'],['books','📚 Writing Tune','📚 Writing Tune'],['web','💻 Programming Tune','💻 Programming Tune']];
 var posts=[];function cat(){posts=[].slice.call(L.children).filter(function(p){return p.classList&&p.classList.contains('post')});posts.forEach(function(p){if(p.dataset.cat)return;var t=p.querySelector('.wt');var en=t?((t.dataset.en||'')+' '+t.textContent):'';var c='clip';MAP.forEach(function(m){if(en.indexOf(m[0])>=0)c=m[1]});p.dataset.cat=c;});}cat();
 var sel=document.createElement('select');sel.className='wsel';sel.setAttribute('aria-label','Media Tune');
-var empty=document.createElement('div');empty.className='wempty';var curC='clip';
+var empty=document.createElement('div');empty.className='wempty';
+var CTA={clip:['🎬 Have an idea for a video? Come, let\'s tune your video together.','🎬 عندك فكرة فيديو؟ تعالَ ندوزن الفيديو الذي تريده معاً.'],music:['🎵 Want a melody of your own? Come, let\'s tune your melody together.','🎵 تريد لحناً خاصاً بك؟ تعالَ ندوزن لحنك معاً.'],lyrics:['✍️ Want lyrics of your own? Come, let\'s tune your words together.','✍️ تريد كلمات خاصة بك؟ تعالَ ندوزن كلماتك معاً.'],drama:['🎭 Have a story? Come, let\'s tune it into drama together.','🎭 عندك قصة؟ تعالَ ندوزنها دراما معاً.'],kids:['🧒 Want something special for children? Come, let\'s tune it together.','🧒 تريد عملاً مميزاً للأطفال؟ تعالَ ندوزنه معاً.'],books:['📚 Want to write your book? Come, let\'s tune it together.','📚 تريد أن تكتب كتابك؟ تعالَ ندوزنه معاً.'],web:['💻 Need a website or an app? Come, let\'s tune it together.','💻 تحتاج موقعاً أو تطبيقاً؟ تعالَ ندوزنه معاً.']};
+var cta=document.createElement('div');cta.className='wcta';var ctaP=document.createElement('p');var ctaB=document.createElement('button');ctaB.type='button';ctaB.addEventListener('click',function(){if(window.openSvc)window.openSvc()});cta.appendChild(ctaP);cta.appendChild(ctaB);
+function setCta(c){var t=CTA[c];if(!t){cta.style.display='none';return;}cta.style.display='';ctaP.textContent=A()?t[1]:t[0];ctaB.textContent=A()?'🎬 اطلب خدمة':'🎬 Request a service';}var curC='clip';
 function lab(c){return A()?c[2]:c[1]}
 function fill(){sel.innerHTML='';CATS.forEach(function(c){var o=document.createElement('option');o.value=c[0];o.textContent=lab(c);sel.appendChild(o)});sel.value=curC;}
-var busy=false;function show(c){if(c==='home'){home();return;}busy=true;cat();curC=c;sel.value=c;if(window._wg){_wg.style.display='none';_wb.style.display='';sel.style.display='';}posts.forEach(function(p){p.style.display=(p.dataset.cat===c)?'':'none'});var n=posts.filter(function(p){return p.dataset.cat===c}).length;
+var busy=false;function show(c){if(c==='home'){home();return;}busy=true;cat();curC=c;sel.value=c;setCta(c);if(window._wg){_wg.style.display='none';_wb.style.display='';sel.style.display='';}posts.forEach(function(p){p.style.display=(p.dataset.cat===c)?'':'none'});var n=posts.filter(function(p){return p.dataset.cat===c}).length;
  empty.style.display='none';
  if(c==='lyrics'){empty.style.display='';empty.textContent=A()?'✍️ كلمات من تأليفنا، للعرض فقط وليست للبيع.':'✍️ Lyrics we wrote, for display only, not for sale.'}
  else if(!n){empty.style.display='';empty.textContent=c==='web'?(A()?'💻 هذا الموقع نفسه من صنعنا. تريد موقعاً أو تطبيقاً؟ تواصل معنا.':'💻 This very website is our work. Want a website or app? Talk to us.'):(A()?'قريباً… أعمال جديدة في الطريق ✨':'Coming soon… new work on the way ✨')}
  setTimeout(function(){busy=false;window.dispatchEvent(new Event('resize'))},50);}
 new MutationObserver(function(){if(!busy)show(curC)}).observe(L,{childList:true});
 sel.addEventListener('change',function(){show(sel.value)});
-fill();L.parentNode.insertBefore(sel,L);L.parentNode.insertBefore(empty,L);
+fill();L.parentNode.insertBefore(sel,L);L.parentNode.insertBefore(empty,L);L.parentNode.insertBefore(cta,L);
 var COL={clip:'#ff3d7f,#ff8a00',music:'#7b5cff,#14d3c3',lyrics:'#1d6b00,#8bc34a',drama:'#6a1b9a,#e91e63',kids:'#ff9800,#ffd600',books:'#0d47a1,#42a5f5',web:'#263238,#00bfa5'};
 var AR={clip:'فيديو',music:'أغاني',lyrics:'كلمات',drama:'دراما',kids:'أطفال',books:'كتب',web:'برمجة'};
 var g=document.createElement('div');g.className='wgrid';window._wg=g;
 var bk=document.createElement('button');bk.type='button';bk.className='wback';window._wb=bk;bk.addEventListener('click',function(){home()});
 function fillG(){g.innerHTML='';CATS.forEach(function(c){var t=document.createElement('button');t.type='button';t.className='wtile';t.style.background='linear-gradient(135deg,'+COL[c[0]]+')';var parts=c[1].split(' ');var em=parts.shift();t.innerHTML='<span class="we">'+em+'</span><b>'+parts.join(' ')+'</b>';t.addEventListener('click',function(){show(c[0]);var bd=document.getElementById('shBody');if(bd)bd.scrollTop=0;});g.appendChild(t)});bk.textContent=A()?'↩ All tunes':'↩ All tunes';}
 fillG();L.parentNode.insertBefore(g,sel);L.parentNode.insertBefore(bk,sel);
-function home(){cat();curC='home';g.style.display='';bk.style.display='none';sel.style.display='none';empty.style.display='none';posts.forEach(function(p){p.style.display='none'});}
+function home(){cat();curC='home';cta.style.display='none';g.style.display='';bk.style.display='none';sel.style.display='none';empty.style.display='none';posts.forEach(function(p){p.style.display='none'});}
 new MutationObserver(function(){fillG()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
 home();
 window.mtGo=function(c){if(c)show(c);else home();if(window.openSheet)window.openSheet('works');};
@@ -1859,7 +1862,9 @@ html body .rsec .cico,html body #clouds .cld .tgo{color:#1d6b00!important;text-s
 html body nav .keys .kmt{margin-inline-start:12px!important}</style><style id="v102doors">header .hdoors{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:620px;margin:20px auto 8px;padding:0 12px}
 header .hdoor{flex:1 1 240px;max-width:300px;border:none;border-radius:22px;padding:16px 14px;color:#fff;font:900 21px/1.3 Cairo,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;gap:4px}
 header .hdoor small{font:700 14px/1.5 Cairo,sans-serif;opacity:.95}
-header .hd1{background:linear-gradient(135deg,#7b5cff,#14d3c3)}header .hd2{background:linear-gradient(135deg,#ff3d7f,#ffb100)}</style><script id="v93menujs">(function(){
+header .hd1{background:linear-gradient(135deg,#7b5cff,#14d3c3)}header .hd2{background:linear-gradient(135deg,#ff3d7f,#ffb100)}</style><style id="v103cta">.wcta{max-width:520px;margin:4px auto 22px;padding:16px 16px 18px;border-radius:22px;background:rgba(255,253,248,.96);text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.wcta p{margin:0 0 12px!important;color:#1f3a5f!important;font:800 18px/1.6 Cairo,sans-serif!important;text-shadow:none!important}
+.wcta button{border:0;border-radius:999px;padding:11px 24px;background:linear-gradient(90deg,#ff3d7f,#ffb100);color:#fff;font:800 17px Cairo,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}</style><script id="v93menujs">(function(){
 var nav=document.querySelector('nav .wrap');if(!nav)return;
 var A=function(){return document.body.classList.contains('ar')};
 var b=document.createElement('button');b.type='button';b.className='key kmenu';b.setAttribute('aria-label','Menu');
