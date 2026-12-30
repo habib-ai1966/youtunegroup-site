@@ -1361,8 +1361,10 @@ if(hd){
 hd.appendChild(mk('h1','hx','Tune yourself from within','دوزن حالك من جوّا'));
 hd.appendChild(mk('p','hp','and everything around you falls into tune','وكل ما حولك يصبح على الدوزان'));
 hd.appendChild(mk('p','hp2',"Need income? Income needs a program, and ready-made programs don't fit everyone.<br>However simple your skills, you have the energy to make what you want.<br>Be the leader and discover your program. The guide is within you… set it free.",'تحتاج دخلاً؟ الدخل يحتاج برنامجاً، والبرامج الجاهزة لا تناسب الجميع.<br>مهما كانت مهاراتك بسيطة، فيك طاقة تكفي لتصنع ما تريد.<br>كن القائد، واكتشف برنامجك. المرشد بداخلك… أطلِقه.'));
-var cta=mk('button','hcta','🧭 Start your free session','🧭 ابدأ جلستك المجانية');cta.type='button';cta.addEventListener('click',function(){if(window.tuneGo)window.tuneGo()});hd.appendChild(cta);
-var ch=document.createElement('div');ch.className='hchips';[['💼 A plan for your project or income','💼 خطة لمشروعك أو مصدر دخلك'],['✔ No fees','✔ بدون رسوم'],['✔ You lead','✔ أنت القائد']].forEach(function(c){ch.appendChild(mk('span','',c[0],c[1]))});hd.appendChild(ch);
+var dr=document.createElement('div');dr.className='hdoors';
+var d1=mk('button','hdoor hd1','🧠 Think with us<small>Free · We don\'t think for you. We think with you.</small>','🧠 فكّر معنا<small>مجاناً · لا نفكّر عنك، نفكّر معك</small>');d1.type='button';d1.addEventListener('click',function(){if(window.tuneGo)window.tuneGo()});
+var d2=mk('button','hdoor hd2','🎬 Request a service<small>Paid · songs, video, websites, books</small>','🎬 اطلب خدمة<small>مدفوعة · أغانٍ، فيديو، مواقع، كتب</small>');d2.type='button';d2.addEventListener('click',function(){if(window.openSvc)window.openSvc()});
+dr.appendChild(d1);dr.appendChild(d2);hd.appendChild(dr);
 var bx=document.createElement('div');bx.className='hbox';
 var ta=document.createElement('textarea');ta.id='heroText';ta.maxLength=1000;ta.dataset.phEn='Write your post here...';ta.dataset.phAr='اكتب منشورك هنا...';ta.placeholder=A?ta.dataset.phAr:ta.dataset.phEn;
 var bt=mk('button','','✍️ Post','✍️ انشر');bt.type='button';bt.addEventListener('click',v51Post);
@@ -1854,7 +1856,10 @@ html body nav .kmt small{color:#c2185b!important;font-weight:900!important}
 .bfbtn{display:flex;flex-direction:column;gap:10px;align-items:center}.bfbtn a{display:block;width:100%;max-width:340px;box-sizing:border-box;padding:12px 16px;border-radius:999px;background:linear-gradient(90deg,#ff9900,#ffb84d);color:#111!important;font:800 16px Cairo,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}</style><style id="v100fix">html body .dn{direction:ltr;display:flex!important;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}html body .dn .v{display:flex;align-items:center;gap:8px;margin:0!important}
 html body .rsec .cloud h3,html body #clouds .cld.cloudy>b{color:#1d6b00!important;text-shadow:none!important}
 html body .rsec .cico,html body #clouds .cld .tgo{color:#1d6b00!important;text-shadow:none!important}
-html body nav .keys .kmt{margin-inline-start:12px!important}</style><script id="v93menujs">(function(){
+html body nav .keys .kmt{margin-inline-start:12px!important}</style><style id="v102doors">header .hdoors{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:620px;margin:20px auto 8px;padding:0 12px}
+header .hdoor{flex:1 1 240px;max-width:300px;border:none;border-radius:22px;padding:16px 14px;color:#fff;font:900 21px/1.3 Cairo,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;gap:4px}
+header .hdoor small{font:700 14px/1.5 Cairo,sans-serif;opacity:.95}
+header .hd1{background:linear-gradient(135deg,#7b5cff,#14d3c3)}header .hd2{background:linear-gradient(135deg,#ff3d7f,#ffb100)}</style><script id="v93menujs">(function(){
 var nav=document.querySelector('nav .wrap');if(!nav)return;
 var A=function(){return document.body.classList.contains('ar')};
 var b=document.createElement('button');b.type='button';b.className='key kmenu';b.setAttribute('aria-label','Menu');
