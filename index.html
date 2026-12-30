@@ -945,7 +945,7 @@ const aiOk = async () => { if (!user) { openAuth('login'); return false; } const
 function aiLine(who, text, me){ const d = document.createElement('div'); d.className = 'cm' + (me ? ' me' : ''); d.innerHTML = `<b>${escH(who)}</b>${escH(text)}`; $('alog').appendChild(d); $('alog').scrollTop = $('alog').scrollHeight; return d; }
 window.openAi = async () => {
   if (!(await aiOk())) return;
-  $('aiModal').classList.add('on');
+  const am = $('aiModal'); am.style.pointerEvents = 'none'; am.classList.add('on'); setTimeout(() => { am.style.pointerEvents = ''; }, 500);
   $('ain').placeholder = T('Describe your problem or idea...', 'احكيلي المشكلة أو الفكرة...');
   if (window.bsTopic && !$('ain').value) $('ain').value = topicLine() + ' ';
   if (aiBlk()) aiLock();
