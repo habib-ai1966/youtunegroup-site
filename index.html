@@ -941,10 +941,10 @@ window.sendChat = async () => {
 };
 $('cin').addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
 const aiErr = (el, e) => { console.warn('AI', e); el.className = 'msg err'; el.textContent = T('The AI could not answer right now. Try again in a minute.', 'الذكاء ما قدر يرد هلأ، جرّب بعد دقيقة.') + ' [' + String((e && (e.code || e.message)) || e).slice(0,300) + ']'; };
-const aiOk = () => { if (!user) { openAuth('login'); return false; } if (memStatus !== 'approved') { alert(T('AI brainstorm is for approved members only.', 'العصف الذهني مع الذكاء للأعضاء المقبولين فقط.')); return false; } return true; };
+const aiOk = async () => { if (!user) { openAuth('login'); return false; } const okS = () => memStatus === 'approved' || isAdmin(); if (!okS()) { try { await refresh(user); } catch(e){ console.warn('aiOk refresh', e); } } if (!okS()) { alert(T('AI brainstorm is for approved members only.', 'العصف الذهني مع الذكاء للأعضاء المقبولين فقط.')); return false; } return true; };
 function aiLine(who, text, me){ const d = document.createElement('div'); d.className = 'cm' + (me ? ' me' : ''); d.innerHTML = `<b>${escH(who)}</b>${escH(text)}`; $('alog').appendChild(d); $('alog').scrollTop = $('alog').scrollHeight; return d; }
-window.openAi = () => {
-  if (!aiOk()) return;
+window.openAi = async () => {
+  if (!(await aiOk())) return;
   $('aiModal').classList.add('on');
   $('ain').placeholder = T('Describe your problem or idea...', 'احكيلي المشكلة أو الفكرة...');
   if (window.bsTopic && !$('ain').value) $('ain').value = topicLine() + ' ';
@@ -963,7 +963,7 @@ async function aiStrike(){
   catch (e) { console.warn('report', e); }
 }
 window.sendAi = async () => {
-  const t = $('ain').value.trim(); if (!t || !aiOk()) return; if (aiBlk()) { aiLock(); return; }
+  const t = $('ain').value.trim(); if (!t || !(await aiOk())) return; if (aiBlk()) { aiLock(); return; }
   $('ain').value = ''; $('amsg').textContent = ''; aiLine(T('You', 'أنت'), t, true);
   const w = aiLine('🤖 HAI ONE', '...'); $('aiSend').disabled = true;
   try { if (!aiChat) aiChat = []; const contents = [...aiChat.slice(-20), { role: 'user', parts: [{ text: t }] }]; let out = await aiGenerate(contents); const bad = out.includes('[[X]]'); out = out.replace(/\[\[X\]\]/g, '').trim(); aiChat = [...contents, { role: 'model', parts: [{ text: out }] }]; w.innerHTML = `<b>🤖 HAI ONE</b>${escH(out)}`; if (bad) await aiStrike(); }
@@ -1005,7 +1005,7 @@ $('svcIn').addEventListener('keydown', e => { if (e.key === 'Enter') sendSvc(); 
 
 $('ain').addEventListener('input', () => { const n = $('aiNote'); if (n) n.style.display = 'none'; });
 window.askAiRoom = async () => {
-  if (!aiOk()) return;
+  if (!(await aiOk())) return;
   const t = $('cin').value.trim();
   const ctx = [...$('clog').querySelectorAll('.cm')].slice(-20).map(x => x.innerText.replace('\n', ': ')).join('\n');
   $('askAiBtn').disabled = true; $('cmsg').className = 'msg'; $('cmsg').textContent = T('AI is thinking...', 'الذكاء عم يفكر...');
