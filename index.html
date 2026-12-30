@@ -607,6 +607,7 @@ FOURTH: FLEXIBILITY &amp; EVOLUTION
   </div>
   <input id="aEmail" type="email" data-ph-en="Email" data-ph-ar="الإيميل" placeholder="Email">
   <input id="aPass" type="password" data-ph-en="Password (6+ characters)" data-ph-ar="كلمة السر (6 أحرف أو أكثر)" placeholder="Password (6+ characters)">
+  <label class="chk"><input type="checkbox" id="aKeep" checked><span data-en="Keep me signed in" data-ar="ابقني مسجّلاً">Keep me signed in</span></label>
   <div id="suTerms"><label class="chk"><input type="checkbox" id="aTerms"><span data-en="I have read and agree to the &lt;a onclick=&quot;event.preventDefault();openTerms()&quot;&gt;Terms and Privacy Policy&lt;/a&gt;" data-ar="قرأت وأوافق على &lt;a onclick=&quot;event.preventDefault();openTerms()&quot;&gt;الشروط وسياسة الخصوصية&lt;/a&gt;">I have read and agree to the <a onclick="event.preventDefault();openTerms()">Terms and Privacy Policy</a></span></label><label class="chk"><input type="checkbox" id="aAdult"><span data-en="I confirm that I am 18 or older" data-ar="أؤكد أن عمري 18 سنة أو أكثر">I confirm that I am 18 or older</span></label></div>
   <button class="btn p mbtn" id="aGo" onclick="authGo()" data-en="Register" data-ar="سجّل">Register</button>
   <div class="msg" id="aMsg"></div>
@@ -646,7 +647,7 @@ document.addEventListener('click',ddClose);
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail, setPersistence, browserLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, updateDoc, serverTimestamp, collection, getDocs, query, orderBy, limit, onSnapshot, addDoc, limitToLast, where, deleteDoc, writeBatch } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js";
@@ -729,6 +730,7 @@ function errText(e){
   if (c.includes('invalid-credential') || c.includes('wrong-password') || c.includes('user-not-found')) return ['Wrong email or password.', 'الإيميل أو كلمة السر غلط.'];
   return ['Something went wrong. Please try again.', 'صار خطأ، جرّب كمان مرة.'];
 }
+const applyKeep = async () => { try { const k = $('aKeep'); await setPersistence(auth, (k && !k.checked) ? browserSessionPersistence : browserLocalPersistence); } catch(e){ console.warn('persist', e); } };
 window.authGo = async () => {
   const email = $('aEmail').value.trim(), pass = $('aPass').value;
   try {
@@ -738,13 +740,13 @@ window.authGo = async () => {
       if (!$('aTerms').checked) return msg('Please read and accept the Terms and Privacy Policy.', 'يرجى قراءة الشروط وسياسة الخصوصية والموافقة عليها.', true);
       if (!$('aAdult').checked) return msg('Membership is for ages 18 and over only.', 'العضوية لمن عمره 18 سنة فأكثر فقط.', true);
       msg('Registering...', 'جاري التسجيل...');
-      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      await applyKeep(); const cred = await createUserWithEmailAndPassword(auth, email, pass);
       await setDoc(doc(db, 'members', cred.user.uid), { name, email, whatsapp: wa, status: 'myco', adult: true, acceptedTermsAt: serverTimestamp(), createdAt: serverTimestamp() });
       await refresh(cred.user);
       msg('Registered! Welcome.', 'تم التسجيل! أهلا فيك.'); closeAuth();
     } else {
       msg('Logging in...', 'جاري الدخول...');
-      await signInWithEmailAndPassword(auth, email, pass);
+      await applyKeep(); await signInWithEmailAndPassword(auth, email, pass);
       closeAuth();
     }
   } catch (e) { const [en, a] = errText(e); msg(en, a, true); }
@@ -754,6 +756,7 @@ window.googleGo = async () => {
     if (mode === 'signup' && !$('aAdult').checked) return msg('Membership is for ages 18 and over only.', 'العضوية لمن عمره 18 سنة فأكثر فقط.', true);
     if (mode === 'signup' && !$('aTerms').checked) return msg('Please read and accept the Terms and Privacy Policy.', 'يرجى قراءة الشروط وسياسة الخصوصية والموافقة عليها.', true);
     msg('Opening Google...', 'جاري فتح جوجل...');
+    await applyKeep();
     const cred = await signInWithPopup(auth, new GoogleAuthProvider());
     const ref = doc(db, 'members', cred.user.uid);
     const d = await getDoc(ref);
