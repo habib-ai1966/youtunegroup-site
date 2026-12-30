@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /preview-
+Disallow: /1-admin.html
+Sitemap: https://youtunegroup.space/sitemap.xml
