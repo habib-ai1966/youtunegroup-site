@@ -347,7 +347,7 @@ p,li,h1,h2,h3,span,b,a{overflow-wrap:break-word}
 .frr .btn{padding:6px 12px;margin:0 2px;font-size:13px}
 .frn{font-size:13px;color:var(--mut);padding:4px 2px}
 
-.mybar{position:relative;z-index:2}
+.mybar{position:relative;z-index:2;margin-top:12px;min-height:100px}
 .mybar .wrap{direction:ltr;display:flex;justify-content:flex-end;padding:4px 12px 0}
 .mybar .mybtn{color:#1f3a5f!important;background:rgba(255,255,255,.88);padding:4px 12px 4px 6px;border-radius:999px;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.18);font-size:13px;gap:6px}
 .mybar .mycoic{width:22px;height:22px}
@@ -1364,7 +1364,7 @@ if(mb){
 var b=document.createElement('button');b.type='button';b.className='mycol mybtn haibtn';b.id='haiBtn';
 var ic=document.createElement('img');ic.className='mycoic haic';ic.src='/images/yt-logo-new.jpg';ic.alt='HAI ONE';
 b.appendChild(ic);b.appendChild(mk('span','','Meet HAI ONE','قابل HAI ONE'));
-b.addEventListener('click',function(){if(window.openAi)window.openAi()});
+b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(window.hGuard)window.hGuard();if(window.openAi)window.openAi()});
 mb.appendChild(b);
 }
 })();
@@ -1752,5 +1752,12 @@ section.rsec>.wrap>h2,section.rsec h2.st,section.rsec>.wrap>.sh{margin-bottom:34
 @media(max-width:600px){#clouds .cld.cloudy>b{font-size:30px!important}#clouds .cld.cloudy>span{font-size:18px!important}}
 #brainstorm #memOnly .bsrain{margin-top:44px!important}
 </style>
+<script id="v82guard">
+(function(){var until=0;
+window.hGuard=function(){until=Date.now()+800;try{ddClose()}catch(e){}document.querySelectorAll('.modal.on').forEach(function(m){if(m.id!=='aiModal'&&m.id!=='authModal')m.classList.remove('on')});};
+function blk(e){if(Date.now()>until)return;var t=e.target;if(t.closest&&(t.closest('#aiModal')||t.closest('#authModal')||t.closest('#haiBtn')))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}
+['click','touchend','pointerup'].forEach(function(ev){document.addEventListener(ev,blk,true)});
+})();
+</script>
 </body>
 </html>
