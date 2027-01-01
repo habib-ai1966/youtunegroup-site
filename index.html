@@ -983,13 +983,16 @@ async function aiStrike(){
   try { await addDoc(collection(db, 'chatReports'), { uid: user.uid, name: memName || user.displayName || '', email: user.email || '', strikes: n, transcript: (aiChat || []).map(m => (m.role === 'user' ? 'العضو: ' : 'الذكاء: ') + ((m.parts && m.parts[0] && m.parts[0].text) || '')).join('\n\n').slice(0, 20000), createdAt: serverTimestamp() }); }
   catch (e) { console.warn('report', e); }
 }
+const AI_MAXC = 3;
+async function aiQueueEnter(w){ let qid = null; try { qid = 'q' + Date.now() + '_' + Math.random().toString(36).slice(2, 8); await setDoc(doc(db, 'aiQueue', qid), { u: user.uid, at: serverTimestamp() }); for (let i = 0; i < 80; i++) { const s = await getDocs(query(collection(db, 'aiQueue'), where('at', '>', new Date(Date.now() - 90000)), orderBy('at'), limit(40))); const pos = s.docs.map(d => d.id).indexOf(qid); if (pos < AI_MAXC) return qid; const n = pos - AI_MAXC + 1; w.innerHTML = `<b>🤖 HAI ONE</b>${escH(T('⏳ I\'m talking with other members right now. You are number ' + n + ' in line, I\'ll be with you in a few seconds 🙂', '⏳ HAI ONE بيحكي هلأ مع أعضاء تانيين. إنت بالدور رقم ' + n + '، ثواني وبرجعلك 🙂'))}`; await new Promise(r => setTimeout(r, 3000)); } } catch (e) { console.warn('queue', e); } return qid; }
+function aiQueueLeave(qid){ if (qid) deleteDoc(doc(db, 'aiQueue', qid)).catch(() => {}); }
 window.sendAi = async () => {
   const t = $('ain').value.trim(); if (!t || !(await aiOk())) return; if (aiBlk()) { aiLock(); return; }
   $('ain').value = ''; $('amsg').textContent = ''; aiLine(T('You', 'أنت'), t, true);
-  const w = aiLine('🤖 HAI ONE', '...'); $('aiSend').disabled = true;
-  try { if (!aiChat) aiChat = []; const contents = [...aiChat.slice(-20), { role: 'user', parts: [{ text: t }] }]; let out = await aiGenerateB(contents); const bad = out.includes('[[X]]'); out = out.replace(/\[\[X\]\]/g, '').trim(); aiChat = [...contents, { role: 'model', parts: [{ text: out }] }]; w.innerHTML = `<b>🤖 HAI ONE</b>${escH(out)}`; aiSave(); if (bad) await aiStrike(); }
+  const w = aiLine('🤖 HAI ONE', '...'); $('aiSend').disabled = true; let qid = null;
+  try { qid = await aiQueueEnter(w); w.innerHTML = `<b>🤖 HAI ONE</b>...`; if (!aiChat) aiChat = []; const contents = [...aiChat.slice(-20), { role: 'user', parts: [{ text: t }] }]; let out = await aiGenerateB(contents); const bad = out.includes('[[X]]'); out = out.replace(/\[\[X\]\]/g, '').trim(); aiChat = [...contents, { role: 'model', parts: [{ text: out }] }]; w.innerHTML = `<b>🤖 HAI ONE</b>${escH(out)}`; aiSave(); if (bad) await aiStrike(); }
   catch (e) { w.remove(); aiErr($('amsg'), e); }
-  finally { $('aiSend').disabled = aiBlk(); window.lastToTop && lastToTop($('alog')); }
+  finally { aiQueueLeave(qid); $('aiSend').disabled = aiBlk(); window.lastToTop && lastToTop($('alog')); }
 };
 $('ain').addEventListener('keydown', e => { if (e.key === 'Enter') sendAi(); });
 let aiCid = null;
